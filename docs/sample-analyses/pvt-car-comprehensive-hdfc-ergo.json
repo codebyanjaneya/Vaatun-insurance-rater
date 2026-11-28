@@ -1,0 +1,2680 @@
+{
+  "document": "pvt-car-comprehensive-hdfc-ergo.pdf",
+  "sha256": "c5d88a11b7341baef97ec531e5239e7afe803877eb31555a82b4bfdd5964ca70",
+  "status": "rated",
+  "extraction": {
+    "status": "ok",
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "prompt_version": "2026-11-28.3",
+    "privacy": "redact",
+    "attempts": 0,
+    "error": null,
+    "issues": [
+      {
+        "field": "rto_state",
+        "page": 3,
+        "detail": "value rejected: label 'RTO' and the value are printed, but not adjacent"
+      },
+      {
+        "field": "addons",
+        "page": 3,
+        "detail": "value rejected: 'Zero Depreciation' is not an add-on cover list"
+      },
+      {
+        "field": "addons",
+        "page": 3,
+        "detail": "value rejected: 'Engine and Gear box Protection' is not an add-on cover list"
+      },
+      {
+        "field": "addons",
+        "page": 3,
+        "detail": "value rejected: 'Cost of Consumables' is not an add-on cover list"
+      },
+      {
+        "field": "cpa_opted",
+        "page": 1,
+        "detail": "value rejected: 'Compulsory Deductible' does not describe compulsory personal accident cover for the owner-driver"
+      },
+      {
+        "field": "cpa_opted",
+        "page": 3,
+        "detail": "value rejected: 'L.L. for Employees of Insured' does not describe compulsory personal accident cover for the owner-driver"
+      }
+    ],
+    "model_warnings": [],
+    "document_type": "motor_policy",
+    "usage": {
+      "api_calls": 0,
+      "failed_calls": 0,
+      "batches": 3,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "est_cost_usd": 0.0,
+      "provider_seconds": 0.0,
+      "ocr_seconds": 2.15,
+      "total_seconds": 2.51,
+      "pages_total": 9,
+      "pages_sent": 6,
+      "images_sent": 0,
+      "cached_calls": 6
+    },
+    "incomplete": [],
+    "stop_reason": null,
+    "retry_after_s": null,
+    "recovery": []
+  },
+  "facts": {
+    "document": "pvt-car-comprehensive-hdfc-ergo.pdf",
+    "insurer": {
+      "values": [
+        {
+          "value": "HDFC ERGO General Insurance Company Limited",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "HDFC ERGO General Insurance Company Limited",
+              "quote": "HDFC ERGO General Insurance Company Limited"
+            }
+          ]
+        },
+        {
+          "value": "HDFC ERGO General Insurance Company Limited",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "HDFC ERGO General Insurance Company Limited",
+              "quote": "HDFC ERGO General Insurance Company Limited"
+            }
+          ]
+        },
+        {
+          "value": "HDFC ERGO General Insurance Company Limited",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 4,
+              "row": null,
+              "field": "HDFC ERGO General Insurance Company Limited",
+              "quote": "HDFC ERGO General Insurance Company Limited"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "source": "extracted",
+      "note": null
+    },
+    "previous_insurer": {
+      "values": [
+        {
+          "value": "TATA AIG GENERAL INSURANCE CO.LTD.",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "TATA AIG GENERAL INSURANCE CO.LTD.",
+              "quote": "3/8/2026 of TATA AIG GENERAL INSURANCE CO.LTD."
+            }
+          ]
+        },
+        {
+          "value": "TATA AIG GENERAL INSURANCE CO.LTD.",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "2026 of",
+              "quote": "2026 of TATA AIG GENERAL INSURANCE CO.LTD."
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "brand_new": {
+      "values": [],
+      "confidence": "high",
+      "source": "extracted",
+      "note": "No field indicating new or used vehicle is printed."
+    },
+    "policy_type": {
+      "values": [
+        {
+          "value": "comprehensive",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "PRIVATE CAR COMPREHENSIVE POLICY",
+              "quote": "PRIVATE CAR COMPREHENSIVE POLICY"
+            }
+          ]
+        },
+        {
+          "value": "comprehensive",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "Total Package Premium (a+b)",
+              "quote": "Total Package Premium (a+b)"
+            }
+          ]
+        },
+        {
+          "value": "comprehensive",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 4,
+              "row": null,
+              "field": "Product Name",
+              "quote": "Product Name PRIVATE CAR COMPREHENSIVE POLICY"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "source": "extracted",
+      "note": null
+    },
+    "vehicle_category": {
+      "values": [
+        {
+          "value": "private_car",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "PRIVATE CAR COMPREHENSIVE POLICY",
+              "quote": "PRIVATE CAR COMPREHENSIVE POLICY"
+            }
+          ]
+        },
+        {
+          "value": "private_car",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "For Private Car Package",
+              "quote": "For Private Car Package"
+            }
+          ]
+        },
+        {
+          "value": "private_car",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 4,
+              "row": null,
+              "field": "Product Name",
+              "quote": "Product Name PRIVATE CAR COMPREHENSIVE POLICY"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "source": "extracted",
+      "note": null
+    },
+    "make": {
+      "values": [
+        {
+          "value": "MAHINDRA",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Make",
+              "quote": "Make MAHINDRA"
+            },
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "Make",
+              "quote": "Make MAHINDRA"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "model": {
+      "values": [
+        {
+          "value": "BOLERO NEO-N10 (R)",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Model",
+              "quote": "Model BOLERO NEO-N10 (R)"
+            },
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "Model",
+              "quote": "Model BOLERO NEO-N10 (R)"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "variant": {
+      "values": [],
+      "confidence": "high",
+      "source": "manual_fixture",
+      "note": null
+    },
+    "fuel": {
+      "values": [],
+      "confidence": "high",
+      "source": "extracted",
+      "note": "No fuel type field is printed."
+    },
+    "cc": {
+      "values": [
+        {
+          "value": 1493,
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Cubic Capacity / Watt",
+              "quote": "Cubic Capacity / Watt 1493"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "mfg_year": {
+      "values": [
+        {
+          "value": 2023,
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Year of Manufacture",
+              "quote": "Year of Manufacture 2023"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "mfg_month": {
+      "values": [],
+      "confidence": "high",
+      "source": "extracted",
+      "note": "Only the year 2023 is printed for 'Year of Manufacture'; no month is provided.; Year of Manufacture field is redacted."
+    },
+    "registration_number": {
+      "values": [
+        {
+          "value": "HR-26",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Registration No",
+              "quote": "Registration No HR-26"
+            }
+          ]
+        },
+        {
+          "value": "HR-26",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "RTO",
+              "quote": "RTO HR-26"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "rto_code": {
+      "values": [],
+      "confidence": "high",
+      "source": "manual_fixture",
+      "note": null
+    },
+    "rto_location": {
+      "values": [
+        {
+          "value": "GURGAON",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "RTO",
+              "quote": "RTO GURGAON"
+            },
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "RTO",
+              "quote": "RTO GURGAON"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "rto_state": {
+      "values": [],
+      "confidence": "high",
+      "source": "extracted",
+      "note": "page 3: label 'RTO' and the value are printed, but not adjacent"
+    },
+    "ncb_percent": {
+      "values": [
+        {
+          "value": "35",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Less: No Claim Bonus",
+              "quote": "Less: No Claim Bonus (35%)"
+            }
+          ]
+        },
+        {
+          "value": "25",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "NCB",
+              "quote": "NCB 25%"
+            }
+          ]
+        },
+        {
+          "value": "35",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "Less: No Claim Bonus",
+              "quote": "Less: No Claim Bonus (35%)"
+            }
+          ]
+        },
+        {
+          "value": "25",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "NCB",
+              "quote": "NCB 25%"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "od_premium": {
+      "values": [
+        {
+          "value": "8053",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Net Own Damage Premium (a)",
+              "quote": "Net Own Damage Premium (a) 8053"
+            }
+          ]
+        },
+        {
+          "value": "8053",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "Net Own Damage Premium",
+              "quote": "Net Own Damage Premium(a) 8053"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "tp_premium": {
+      "values": [
+        {
+          "value": "3816",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Net Liability Premium (b)",
+              "quote": "Net Liability Premium (b) 3816"
+            }
+          ]
+        },
+        {
+          "value": "3816",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "Net Liability Premium",
+              "quote": "Net Liability Premium (b) 3816"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "net_premium": {
+      "values": [
+        {
+          "value": "11869",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Total Package Premium (a+b)",
+              "quote": "Total Package Premium (a+b) 11869"
+            }
+          ]
+        },
+        {
+          "value": "11869",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "Total Package Premium",
+              "quote": "Total Package Premium (a+b) 11869"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "gross_premium": {
+      "values": [
+        {
+          "value": "14005",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Total Premium",
+              "quote": "Total Premium 14005"
+            }
+          ]
+        },
+        {
+          "value": "14005",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "Total Premium",
+              "quote": "Total Premium 14005"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "policy_start": {
+      "values": [
+        {
+          "value": "2026-03-29",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Period of Insurance",
+              "quote": "Period of Insurance From 29 Mar, 2026 00:01 hrs"
+            }
+          ]
+        },
+        {
+          "value": "2026-03-29",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "From Date & Time",
+              "quote": "From Date & Time 29/03/2026 00:01 hrs"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "issue_date": {
+      "values": [
+        {
+          "value": "2026-03-26",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Issue Date",
+              "quote": "Issue Date 26/03/2026"
+            }
+          ]
+        },
+        {
+          "value": "2026-03-26",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "Issuance Date",
+              "quote": "Issuance Date 26 Mar 2026"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "od_term_years": {
+      "values": [
+        {
+          "value": 1,
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Policy Year",
+              "quote": "Policy Year Year 1"
+            }
+          ]
+        },
+        {
+          "value": 1,
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "Policy Year",
+              "quote": "Policy Year Year 1"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "addons": {
+      "values": [
+        {
+          "value": [
+            "Zero Depreciation",
+            "Engine and Gear Box Protection",
+            "Cost of Consumables",
+            "Return to Invoice",
+            "Emergency Assistance Wider",
+            "Loss of Personal Belonging",
+            "Enhanced Roadside Assistance Cover"
+          ],
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Add on Coverages",
+              "quote": "Zero Depreciation (IR"
+            },
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Add on Coverages",
+              "quote": "Engine and Gear Box Protection (IR"
+            },
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Add on Coverages",
+              "quote": "Cost of Consumables (IR"
+            },
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Add on Coverages",
+              "quote": "Return to Invoice - A. Purchase invoice value -"
+            },
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Add on Coverages",
+              "quote": "Emergency Assistance Wider (IR"
+            },
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Add on Coverages",
+              "quote": "Loss of Personal Belonging - IR"
+            },
+            {
+              "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": null,
+              "field": "Add on Coverages",
+              "quote": "Enhanced Roadside Assistance Cover (IR"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "source": "extracted",
+      "note": null
+    },
+    "cpa_opted": {
+      "values": [],
+      "confidence": "high",
+      "source": "extracted",
+      "note": "page 1: not owner-driver CPA; page 3: not owner-driver CPA"
+    }
+  },
+  "rating": {
+    "engine_version": "0.1.0",
+    "document": "pvt-car-comprehensive-hdfc-ergo.pdf",
+    "insurer_id": "hdfc_ergo",
+    "grid_source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+    "status": "ambiguous",
+    "od": {
+      "applicability": "undetermined",
+      "rate_pct": null,
+      "premium_basis": null,
+      "note": "see candidates",
+      "citations": []
+    },
+    "tp": {
+      "applicability": "undetermined",
+      "rate_pct": null,
+      "premium_basis": null,
+      "note": "see candidates",
+      "citations": []
+    },
+    "grid_applicability": {
+      "status": "covered",
+      "detail": "policy dates fall within the explicitly stated grid period; the grid states no end date",
+      "windows": [
+        {
+          "start": "2025-02-01",
+          "end": null,
+          "basis": "explicit",
+          "citation": {
+            "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+            "kind": "pdf",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": "page header",
+            "field": null,
+            "quote": "Effective from 1st Feb'25"
+          }
+        }
+      ],
+      "policy_dates": {
+        "issue_date": [
+          "2026-03-26"
+        ],
+        "policy_start": [
+          "2026-03-29"
+        ]
+      }
+    },
+    "candidates": [
+      {
+        "outcome": "rate",
+        "od": {
+          "applicability": "applicable",
+          "rate_pct": "15.0000",
+          "premium_basis": "whole package premium (interpretation)",
+          "note": null,
+          "citations": [
+            {
+              "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+              "kind": "pdf",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": "Zone 2 rate table · row '<10k' · column 'Package / Petrol / NCB & N-NCB'",
+              "field": null,
+              "quote": "15.0000%"
+            }
+          ]
+        },
+        "tp": {
+          "applicability": "applicable",
+          "rate_pct": "15.0000",
+          "premium_basis": "whole package premium (interpretation)",
+          "note": "Package % read as applying to the whole package premium",
+          "citations": [
+            {
+              "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+              "kind": "pdf",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": "Zone 2 rate table · row '<10k' · column 'Package / Petrol / NCB & N-NCB'",
+              "field": null,
+              "quote": "15.0000%"
+            }
+          ]
+        },
+        "reason": null,
+        "assumptions": [
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_od_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_od_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_od_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_od_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_od_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_od_premium"
+          }
+        ],
+        "trace": [
+          {
+            "order": 1,
+            "stage": "mapping",
+            "description": "Registration state → Zone 2 (zone map)",
+            "data": {},
+            "citations": [
+              {
+                "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+                "kind": "policy",
+                "sheet": null,
+                "cells": null,
+                "page": 1,
+                "row": null,
+                "field": "Registration No",
+                "quote": "Registration No HR-26"
+              },
+              {
+                "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+                "kind": "policy",
+                "sheet": null,
+                "cells": null,
+                "page": 3,
+                "row": null,
+                "field": "RTO",
+                "quote": "RTO HR-26"
+              },
+              {
+                "source": "Statutory vehicle registration-mark state codes (CMVR / MoRTH)",
+                "kind": "reference",
+                "sheet": null,
+                "cells": null,
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "HR = Haryana"
+              },
+              {
+                "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+                "kind": "pdf",
+                "sheet": null,
+                "cells": null,
+                "page": 2,
+                "row": "zone map · State Name 'Haryana' · Zone-2 column",
+                "field": null,
+                "quote": "Haryana"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "stage": "mapping",
+            "description": "Fuel petrol → Petrol columns",
+            "data": {},
+            "citations": []
+          },
+          {
+            "order": 3,
+            "stage": "lookup",
+            "description": "policy od premium 8053 → slab '<10k'; Zone 2 · Package / Petrol / NCB & N-NCB = 15%",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+                "kind": "pdf",
+                "sheet": null,
+                "cells": null,
+                "page": 1,
+                "row": "Zone 2 rate table · row '<10k' · column 'Package / Petrol / NCB & N-NCB'",
+                "field": null,
+                "quote": "15.0000%"
+              },
+              {
+                "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+                "kind": "pdf",
+                "sheet": null,
+                "cells": null,
+                "page": 1,
+                "row": "footnote",
+                "field": null,
+                "quote": "Slab will be calculated basis comprehensive + SAOD GWP on PVT CAR (SATP premium is excluded for slab achievement)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "outcome": "rate",
+        "od": {
+          "applicability": "applicable",
+          "rate_pct": "15.0000",
+          "premium_basis": "OD premium (interpretation)",
+          "note": null,
+          "citations": [
+            {
+              "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+              "kind": "pdf",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": "Zone 2 rate table · row '<10k' · column 'Package / Petrol / NCB & N-NCB'",
+              "field": null,
+              "quote": "15.0000%"
+            }
+          ]
+        },
+        "tp": {
+          "applicability": "not_published",
+          "rate_pct": null,
+          "premium_basis": null,
+          "note": "grid publishes no TP rate",
+          "citations": []
+        },
+        "reason": null,
+        "assumptions": [
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_od_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_od_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_od_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_od_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_od_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_od_premium"
+          }
+        ],
+        "trace": [
+          {
+            "order": 1,
+            "stage": "mapping",
+            "description": "Registration state → Zone 2 (zone map)",
+            "data": {},
+            "citations": [
+              {
+                "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+                "kind": "policy",
+                "sheet": null,
+                "cells": null,
+                "page": 1,
+                "row": null,
+                "field": "Registration No",
+                "quote": "Registration No HR-26"
+              },
+              {
+                "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+                "kind": "policy",
+                "sheet": null,
+                "cells": null,
+                "page": 3,
+                "row": null,
+                "field": "RTO",
+                "quote": "RTO HR-26"
+              },
+              {
+                "source": "Statutory vehicle registration-mark state codes (CMVR / MoRTH)",
+                "kind": "reference",
+                "sheet": null,
+                "cells": null,
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "HR = Haryana"
+              },
+              {
+                "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+                "kind": "pdf",
+                "sheet": null,
+                "cells": null,
+                "page": 2,
+                "row": "zone map · State Name 'Haryana' · Zone-2 column",
+                "field": null,
+                "quote": "Haryana"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "stage": "mapping",
+            "description": "Fuel petrol → Petrol columns",
+            "data": {},
+            "citations": []
+          },
+          {
+            "order": 3,
+            "stage": "lookup",
+            "description": "policy od premium 8053 → slab '<10k'; Zone 2 · Package / Petrol / NCB & N-NCB = 15%",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+                "kind": "pdf",
+                "sheet": null,
+                "cells": null,
+                "page": 1,
+                "row": "Zone 2 rate table · row '<10k' · column 'Package / Petrol / NCB & N-NCB'",
+                "field": null,
+                "quote": "15.0000%"
+              },
+              {
+                "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+                "kind": "pdf",
+                "sheet": null,
+                "cells": null,
+                "page": 1,
+                "row": "footnote",
+                "field": null,
+                "quote": "Slab will be calculated basis comprehensive + SAOD GWP on PVT CAR (SATP premium is excluded for slab achievement)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "outcome": "rate",
+        "od": {
+          "applicability": "applicable",
+          "rate_pct": "17.5000",
+          "premium_basis": "whole package premium (interpretation)",
+          "note": null,
+          "citations": [
+            {
+              "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+              "kind": "pdf",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": "Zone 2 rate table · row '>10-50k' · column 'Package / Petrol / NCB & N-NCB'",
+              "field": null,
+              "quote": "17.5000%"
+            }
+          ]
+        },
+        "tp": {
+          "applicability": "applicable",
+          "rate_pct": "17.5000",
+          "premium_basis": "whole package premium (interpretation)",
+          "note": "Package % read as applying to the whole package premium",
+          "citations": [
+            {
+              "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+              "kind": "pdf",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": "Zone 2 rate table · row '>10-50k' · column 'Package / Petrol / NCB & N-NCB'",
+              "field": null,
+              "quote": "17.5000%"
+            }
+          ]
+        },
+        "reason": null,
+        "assumptions": [
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_net_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_gross_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_net_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_gross_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_net_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_gross_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_net_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_gross_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_net_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_gross_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_net_premium"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "policy_gross_premium"
+          }
+        ],
+        "trace": [
+          {
+            "order": 1,
+            "stage": "mapping",
+            "description": "Registration state → Zone 2 (zone map)",
+            "data": {},
+            "citations": [
+              {
+                "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+                "kind": "policy",
+                "sheet": null,
+                "cells": null,
+                "page": 1,
+                "row": null,
+                "field": "Registration No",
+                "quote": "Registration No HR-26"
+              },
+              {
+                "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+                "kind": "policy",
+                "sheet": null,
+                "cells": null,
+                "page": 3,
+                "row": null,
+                "field": "RTO",
+                "quote": "RTO HR-26"
+              },
+              {
+                "source": "Statutory vehicle registration-mark state codes (CMVR / MoRTH)",
+                "kind": "reference",
+                "sheet": null,
+                "cells": null,
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "HR = Haryana"
+              },
+              {
+                "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+                "kind": "pdf",
+                "sheet": null,
+                "cells": null,
+                "page": 2,
+                "row": "zone map · State Name 'Haryana' · Zone-2 column",
+                "field": null,
+                "quote": "Haryana"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "stage": "mapping",
+            "description": "Fuel petrol → Petrol columns",
+            "data": {},
+            "citations": []
+          },
+          {
+            "order": 3,
+            "stage": "lookup",
+            "description": "policy net premium 11869 → slab '>10-50k'; Zone 2 · Package / Petrol / NCB & N-NCB = 17.5%",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+                "kind": "pdf",
+                "sheet": null,
+                "cells": null,
+                "page": 1,
+                "row": "Zone 2 rate table · row '>10-50k' · column 'Package / Petrol / NCB & N-NCB'",
+                "field": null,
+                "quote": "17.5000%"
+              },
+              {
+                "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+                "kind": "pdf",
+                "sheet": null,
+                "cells": null,
+                "page": 1,
+                "row": "footnote",
+                "field": null,
+                "quote": "Slab will be calculated basis comprehensive + SAOD GWP on PVT CAR (SATP premium is excluded for slab achievement)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "outcome": "rate",
+        "od": {
+          "applicability": "applicable",
+          "rate_pct": "17.5000",
+          "premium_basis": "OD premium (interpretation)",
+          "note": null,
+          "citations": [
+            {
+              "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+              "kind": "pdf",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": "Zone 2 rate table · row '>10-50k' · column 'Package / Petrol / NCB & N-NCB'",
+              "field": null,
+              "quote": "17.5000%"
+            }
+          ]
+        },
+        "tp": {
+          "applicability": "not_published",
+          "rate_pct": null,
+          "premium_basis": null,
+          "note": "grid publishes no TP rate",
+          "citations": []
+        },
+        "reason": null,
+        "assumptions": [
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_net_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_gross_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_net_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_gross_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_net_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_gross_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_net_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_gross_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_net_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_gross_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_net_premium"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "policy_gross_premium"
+          }
+        ],
+        "trace": [
+          {
+            "order": 1,
+            "stage": "mapping",
+            "description": "Registration state → Zone 2 (zone map)",
+            "data": {},
+            "citations": [
+              {
+                "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+                "kind": "policy",
+                "sheet": null,
+                "cells": null,
+                "page": 1,
+                "row": null,
+                "field": "Registration No",
+                "quote": "Registration No HR-26"
+              },
+              {
+                "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+                "kind": "policy",
+                "sheet": null,
+                "cells": null,
+                "page": 3,
+                "row": null,
+                "field": "RTO",
+                "quote": "RTO HR-26"
+              },
+              {
+                "source": "Statutory vehicle registration-mark state codes (CMVR / MoRTH)",
+                "kind": "reference",
+                "sheet": null,
+                "cells": null,
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "HR = Haryana"
+              },
+              {
+                "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+                "kind": "pdf",
+                "sheet": null,
+                "cells": null,
+                "page": 2,
+                "row": "zone map · State Name 'Haryana' · Zone-2 column",
+                "field": null,
+                "quote": "Haryana"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "stage": "mapping",
+            "description": "Fuel petrol → Petrol columns",
+            "data": {},
+            "citations": []
+          },
+          {
+            "order": 3,
+            "stage": "lookup",
+            "description": "policy net premium 11869 → slab '>10-50k'; Zone 2 · Package / Petrol / NCB & N-NCB = 17.5%",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+                "kind": "pdf",
+                "sheet": null,
+                "cells": null,
+                "page": 1,
+                "row": "Zone 2 rate table · row '>10-50k' · column 'Package / Petrol / NCB & N-NCB'",
+                "field": null,
+                "quote": "17.5000%"
+              },
+              {
+                "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+                "kind": "pdf",
+                "sheet": null,
+                "cells": null,
+                "page": 1,
+                "row": "footnote",
+                "field": null,
+                "quote": "Slab will be calculated basis comprehensive + SAOD GWP on PVT CAR (SATP premium is excluded for slab achievement)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "outcome": "undeterminable",
+        "od": {
+          "applicability": "undetermined",
+          "rate_pct": null,
+          "premium_basis": null,
+          "note": null,
+          "citations": [
+            {
+              "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+              "kind": "pdf",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": "footnote",
+              "field": null,
+              "quote": "Slab will be calculated basis comprehensive + SAOD GWP on PVT CAR (SATP premium is excluded for slab achievement)"
+            }
+          ]
+        },
+        "tp": {
+          "applicability": "undetermined",
+          "rate_pct": null,
+          "premium_basis": null,
+          "note": null,
+          "citations": [
+            {
+              "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+              "kind": "pdf",
+              "sheet": null,
+              "cells": null,
+              "page": 1,
+              "row": "footnote",
+              "field": null,
+              "quote": "Slab will be calculated basis comprehensive + SAOD GWP on PVT CAR (SATP premium is excluded for slab achievement)"
+            }
+          ]
+        },
+        "reason": "slab may be the broker's aggregate GWP ('slab achievement'), which a policy document cannot show",
+        "assumptions": [
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "broker_aggregate_gwp"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "broker_aggregate_gwp"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "broker_aggregate_gwp"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "broker_aggregate_gwp"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "broker_aggregate_gwp"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "broker_aggregate_gwp"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "broker_aggregate_gwp"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "broker_aggregate_gwp"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "broker_aggregate_gwp"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "broker_aggregate_gwp"
+          },
+          {
+            "interp_rate_base": "od_premium_only",
+            "interp_slab_basis": "broker_aggregate_gwp"
+          },
+          {
+            "interp_rate_base": "whole_package_premium",
+            "interp_slab_basis": "broker_aggregate_gwp"
+          }
+        ],
+        "trace": [
+          {
+            "order": 1,
+            "stage": "mapping",
+            "description": "Registration state → Zone 2 (zone map)",
+            "data": {},
+            "citations": [
+              {
+                "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+                "kind": "policy",
+                "sheet": null,
+                "cells": null,
+                "page": 1,
+                "row": null,
+                "field": "Registration No",
+                "quote": "Registration No HR-26"
+              },
+              {
+                "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+                "kind": "policy",
+                "sheet": null,
+                "cells": null,
+                "page": 3,
+                "row": null,
+                "field": "RTO",
+                "quote": "RTO HR-26"
+              },
+              {
+                "source": "Statutory vehicle registration-mark state codes (CMVR / MoRTH)",
+                "kind": "reference",
+                "sheet": null,
+                "cells": null,
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "HR = Haryana"
+              },
+              {
+                "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+                "kind": "pdf",
+                "sheet": null,
+                "cells": null,
+                "page": 2,
+                "row": "zone map · State Name 'Haryana' · Zone-2 column",
+                "field": null,
+                "quote": "Haryana"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "stage": "mapping",
+            "description": "Fuel petrol → Petrol columns",
+            "data": {},
+            "citations": []
+          }
+        ]
+      }
+    ],
+    "fact_issues": [
+      {
+        "field": "brand_new",
+        "kind": "missing",
+        "detail": "No field indicating new or used vehicle is printed.",
+        "citations": []
+      },
+      {
+        "field": "fuel",
+        "kind": "missing",
+        "detail": "No fuel type field is printed.",
+        "citations": []
+      },
+      {
+        "field": "mfg_month",
+        "kind": "missing",
+        "detail": "Only the year 2023 is printed for 'Year of Manufacture'; no month is provided.; Year of Manufacture field is redacted.",
+        "citations": []
+      },
+      {
+        "field": "rto_state",
+        "kind": "missing",
+        "detail": "page 3: label 'RTO' and the value are printed, but not adjacent",
+        "citations": []
+      },
+      {
+        "field": "ncb_percent",
+        "kind": "conflict",
+        "detail": "conflicting values: [Decimal('35'), Decimal('25')]",
+        "citations": [
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Less: No Claim Bonus",
+            "quote": "Less: No Claim Bonus (35%)"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Less: No Claim Bonus",
+            "quote": "Less: No Claim Bonus (35%)"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "NCB",
+            "quote": "NCB 25%"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "NCB",
+            "quote": "NCB 25%"
+          }
+        ]
+      },
+      {
+        "field": "cpa_opted",
+        "kind": "missing",
+        "detail": "page 1: not owner-driver CPA; page 3: not owner-driver CPA",
+        "citations": []
+      }
+    ],
+    "decisive_unknowns": [
+      "interp_rate_base",
+      "interp_slab_basis"
+    ],
+    "clarifications": [],
+    "unresolved_interpretations": [
+      "interp_rate_base: od_premium_only, whole_package_premium — raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf · page 1 · rate tables · header 'Package'",
+      "interp_slab_basis: policy_od_premium, policy_net_premium, policy_gross_premium, broker_aggregate_gwp — raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf · page 1 · footnote"
+    ],
+    "warnings": [
+      "HDFC zone: registration state taken from the statutory registration-code table (external reference); the policy does not print the state"
+    ],
+    "confidence": {
+      "level": "low",
+      "explanation": [
+        "outcome depends on: interp_rate_base (interpretation), interp_slab_basis (interpretation)",
+        "slab may be the broker's aggregate GWP ('slab achievement'), which a policy document cannot show"
+      ]
+    },
+    "trace": [
+      {
+        "order": 1,
+        "stage": "facts",
+        "description": "Received policy facts for pvt-car-comprehensive-hdfc-ergo.pdf",
+        "data": {
+          "facts": {
+            "insurer": [
+              "HDFC ERGO General Insurance Company Limited"
+            ],
+            "previous_insurer": [
+              "TATA AIG GENERAL INSURANCE CO.LTD."
+            ],
+            "policy_type": [
+              "comprehensive"
+            ],
+            "vehicle_category": [
+              "private_car"
+            ],
+            "make": [
+              "MAHINDRA"
+            ],
+            "model": [
+              "BOLERO NEO-N10 (R)"
+            ],
+            "cc": [
+              1493
+            ],
+            "mfg_year": [
+              2023
+            ],
+            "registration_number": [
+              "HR-26"
+            ],
+            "rto_location": [
+              "GURGAON"
+            ],
+            "ncb_percent": [
+              "35",
+              "25"
+            ],
+            "od_premium": [
+              "8053"
+            ],
+            "tp_premium": [
+              "3816"
+            ],
+            "net_premium": [
+              "11869"
+            ],
+            "gross_premium": [
+              "14005"
+            ],
+            "policy_start": [
+              "2026-03-29"
+            ],
+            "issue_date": [
+              "2026-03-26"
+            ],
+            "od_term_years": [
+              1
+            ],
+            "addons": [
+              [
+                "Zero Depreciation",
+                "Engine and Gear Box Protection",
+                "Cost of Consumables",
+                "Return to Invoice",
+                "Emergency Assistance Wider",
+                "Loss of Personal Belonging",
+                "Enhanced Roadside Assistance Cover"
+              ]
+            ]
+          }
+        },
+        "citations": [
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "HDFC ERGO General Insurance Company Limited",
+            "quote": "HDFC ERGO General Insurance Company Limited"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "HDFC ERGO General Insurance Company Limited",
+            "quote": "HDFC ERGO General Insurance Company Limited"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 4,
+            "row": null,
+            "field": "HDFC ERGO General Insurance Company Limited",
+            "quote": "HDFC ERGO General Insurance Company Limited"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "TATA AIG GENERAL INSURANCE CO.LTD.",
+            "quote": "3/8/2026 of TATA AIG GENERAL INSURANCE CO.LTD."
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "2026 of",
+            "quote": "2026 of TATA AIG GENERAL INSURANCE CO.LTD."
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "PRIVATE CAR COMPREHENSIVE POLICY",
+            "quote": "PRIVATE CAR COMPREHENSIVE POLICY"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Total Package Premium (a+b)",
+            "quote": "Total Package Premium (a+b)"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 4,
+            "row": null,
+            "field": "Product Name",
+            "quote": "Product Name PRIVATE CAR COMPREHENSIVE POLICY"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "PRIVATE CAR COMPREHENSIVE POLICY",
+            "quote": "PRIVATE CAR COMPREHENSIVE POLICY"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "For Private Car Package",
+            "quote": "For Private Car Package"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 4,
+            "row": null,
+            "field": "Product Name",
+            "quote": "Product Name PRIVATE CAR COMPREHENSIVE POLICY"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Make",
+            "quote": "Make MAHINDRA"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Make",
+            "quote": "Make MAHINDRA"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Model",
+            "quote": "Model BOLERO NEO-N10 (R)"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Model",
+            "quote": "Model BOLERO NEO-N10 (R)"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Cubic Capacity / Watt",
+            "quote": "Cubic Capacity / Watt 1493"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Year of Manufacture",
+            "quote": "Year of Manufacture 2023"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Registration No",
+            "quote": "Registration No HR-26"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "RTO",
+            "quote": "RTO HR-26"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "RTO",
+            "quote": "RTO GURGAON"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "RTO",
+            "quote": "RTO GURGAON"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Less: No Claim Bonus",
+            "quote": "Less: No Claim Bonus (35%)"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "NCB",
+            "quote": "NCB 25%"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Less: No Claim Bonus",
+            "quote": "Less: No Claim Bonus (35%)"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "NCB",
+            "quote": "NCB 25%"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Net Own Damage Premium (a)",
+            "quote": "Net Own Damage Premium (a) 8053"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Net Own Damage Premium",
+            "quote": "Net Own Damage Premium(a) 8053"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Net Liability Premium (b)",
+            "quote": "Net Liability Premium (b) 3816"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Net Liability Premium",
+            "quote": "Net Liability Premium (b) 3816"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Total Package Premium (a+b)",
+            "quote": "Total Package Premium (a+b) 11869"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Total Package Premium",
+            "quote": "Total Package Premium (a+b) 11869"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Total Premium",
+            "quote": "Total Premium 14005"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Total Premium",
+            "quote": "Total Premium 14005"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Period of Insurance",
+            "quote": "Period of Insurance From 29 Mar, 2026 00:01 hrs"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "From Date & Time",
+            "quote": "From Date & Time 29/03/2026 00:01 hrs"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Issue Date",
+            "quote": "Issue Date 26/03/2026"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Issuance Date",
+            "quote": "Issuance Date 26 Mar 2026"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Policy Year",
+            "quote": "Policy Year Year 1"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Policy Year",
+            "quote": "Policy Year Year 1"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Add on Coverages",
+            "quote": "Zero Depreciation (IR"
+          }
+        ]
+      },
+      {
+        "order": 2,
+        "stage": "validation",
+        "description": "6 fact issue(s) recorded",
+        "data": {
+          "issues": [
+            {
+              "field": "brand_new",
+              "kind": "missing",
+              "detail": "No field indicating new or used vehicle is printed."
+            },
+            {
+              "field": "fuel",
+              "kind": "missing",
+              "detail": "No fuel type field is printed."
+            },
+            {
+              "field": "mfg_month",
+              "kind": "missing",
+              "detail": "Only the year 2023 is printed for 'Year of Manufacture'; no month is provided.; Year of Manufacture field is redacted."
+            },
+            {
+              "field": "rto_state",
+              "kind": "missing",
+              "detail": "page 3: label 'RTO' and the value are printed, but not adjacent"
+            },
+            {
+              "field": "ncb_percent",
+              "kind": "conflict",
+              "detail": "conflicting values: [Decimal('35'), Decimal('25')]"
+            },
+            {
+              "field": "cpa_opted",
+              "kind": "missing",
+              "detail": "page 1: not owner-driver CPA; page 3: not owner-driver CPA"
+            }
+          ]
+        },
+        "citations": []
+      },
+      {
+        "order": 3,
+        "stage": "routing",
+        "description": "Insurer 'HDFC ERGO General Insurance Company Limited' → HDFC ERGO General Insurance grid",
+        "data": {
+          "insurer_id": "hdfc_ergo"
+        },
+        "citations": [
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "HDFC ERGO General Insurance Company Limited",
+            "quote": "HDFC ERGO General Insurance Company Limited"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "HDFC ERGO General Insurance Company Limited",
+            "quote": "HDFC ERGO General Insurance Company Limited"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 4,
+            "row": null,
+            "field": "HDFC ERGO General Insurance Company Limited",
+            "quote": "HDFC ERGO General Insurance Company Limited"
+          },
+          {
+            "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+            "kind": "pdf",
+            "sheet": null,
+            "cells": null,
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "sha256 d0900bf67631151a…"
+          }
+        ]
+      },
+      {
+        "order": 4,
+        "stage": "grid_validity",
+        "description": "Grid applicability: covered — policy dates fall within the explicitly stated grid period; the grid states no end date",
+        "data": {
+          "windows": [
+            {
+              "start": "2025-02-01",
+              "end": "None",
+              "basis": "explicit"
+            }
+          ],
+          "policy_dates": {
+            "issue_date": [
+              "2026-03-26"
+            ],
+            "policy_start": [
+              "2026-03-29"
+            ]
+          }
+        },
+        "citations": [
+          {
+            "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+            "kind": "pdf",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": "page header",
+            "field": null,
+            "quote": "Effective from 1st Feb'25"
+          }
+        ]
+      },
+      {
+        "order": 5,
+        "stage": "enumeration",
+        "description": "Evaluating 48 scenario(s) over decisive dimensions",
+        "data": {
+          "dimensions": {
+            "business_type": [
+              "rollover (derived)"
+            ],
+            "fuel": [
+              "petrol (unknown)",
+              "diesel (unknown)",
+              "cng (unknown)",
+              "lpg (unknown)",
+              "electric (unknown)",
+              "hybrid (unknown)"
+            ],
+            "gross_premium": [
+              "14005 (fact)"
+            ],
+            "has_ncb": [
+              "True (fact)"
+            ],
+            "hdfc_zone": [
+              "Zone 2 (external)"
+            ],
+            "interp_rate_base": [
+              "od_premium_only (interpretation)",
+              "whole_package_premium (interpretation)"
+            ],
+            "interp_slab_basis": [
+              "policy_od_premium (interpretation)",
+              "policy_net_premium (interpretation)",
+              "policy_gross_premium (interpretation)",
+              "broker_aggregate_gwp (interpretation)"
+            ],
+            "net_premium": [
+              "11869 (fact)"
+            ],
+            "od_premium": [
+              "8053 (fact)"
+            ],
+            "policy_type": [
+              "comprehensive (fact)"
+            ]
+          }
+        },
+        "citations": [
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "TATA AIG GENERAL INSURANCE CO.LTD.",
+            "quote": "3/8/2026 of TATA AIG GENERAL INSURANCE CO.LTD."
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "2026 of",
+            "quote": "2026 of TATA AIG GENERAL INSURANCE CO.LTD."
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "HDFC ERGO General Insurance Company Limited",
+            "quote": "HDFC ERGO General Insurance Company Limited"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "HDFC ERGO General Insurance Company Limited",
+            "quote": "HDFC ERGO General Insurance Company Limited"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 4,
+            "row": null,
+            "field": "HDFC ERGO General Insurance Company Limited",
+            "quote": "HDFC ERGO General Insurance Company Limited"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
+            "field": "Registration No",
+            "quote": "Registration No HR-26"
+          },
+          {
+            "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "RTO",
+            "quote": "RTO HR-26"
+          },
+          {
+            "source": "Statutory vehicle registration-mark state codes (CMVR / MoRTH)",
+            "kind": "reference",
+            "sheet": null,
+            "cells": null,
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "HR = Haryana"
+          },
+          {
+            "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+            "kind": "pdf",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": "zone map · State Name 'Haryana' · Zone-2 column",
+            "field": null,
+            "quote": "Haryana"
+          },
+          {
+            "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+            "kind": "pdf",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": "rate tables · header 'Package'",
+            "field": null,
+            "quote": null
+          },
+          {
+            "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+            "kind": "pdf",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": "rate tables · header 'Package'",
+            "field": null,
+            "quote": null
+          },
+          {
+            "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+            "kind": "pdf",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": "footnote",
+            "field": null,
+            "quote": "Slab will be calculated basis comprehensive + SAOD GWP on PVT CAR (SATP premium is excluded for slab achievement)"
+          },
+          {
+            "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+            "kind": "pdf",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": "footnote",
+            "field": null,
+            "quote": "Slab will be calculated basis comprehensive + SAOD GWP on PVT CAR (SATP premium is excluded for slab achievement)"
+          },
+          {
+            "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+            "kind": "pdf",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": "footnote",
+            "field": null,
+            "quote": "Slab will be calculated basis comprehensive + SAOD GWP on PVT CAR (SATP premium is excluded for slab achievement)"
+          },
+          {
+            "source": "raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf",
+            "kind": "pdf",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": "footnote",
+            "field": null,
+            "quote": "Slab will be calculated basis comprehensive + SAOD GWP on PVT CAR (SATP premium is excluded for slab achievement)"
+          }
+        ]
+      },
+      {
+        "order": 6,
+        "stage": "ambiguity",
+        "description": "5 distinct outcomes depending on ['interp_rate_base', 'interp_slab_basis']",
+        "data": {
+          "candidates": [
+            {
+              "outcome": "rate",
+              "od": "15%",
+              "tp": "15%",
+              "reason": null,
+              "scenarios": 6
+            },
+            {
+              "outcome": "rate",
+              "od": "15%",
+              "tp": "—",
+              "reason": null,
+              "scenarios": 6
+            },
+            {
+              "outcome": "rate",
+              "od": "17.5%",
+              "tp": "17.5%",
+              "reason": null,
+              "scenarios": 12
+            },
+            {
+              "outcome": "rate",
+              "od": "17.5%",
+              "tp": "—",
+              "reason": null,
+              "scenarios": 12
+            },
+            {
+              "outcome": "undeterminable",
+              "od": "—",
+              "tp": "—",
+              "reason": "slab may be the broker's aggregate GWP ('slab achievement'), which a policy document cannot show",
+              "scenarios": 12
+            }
+          ]
+        },
+        "citations": []
+      },
+      {
+        "order": 7,
+        "stage": "result",
+        "description": "Status ambiguous: OD undetermined —, TP undetermined —",
+        "data": {},
+        "citations": []
+      }
+    ]
+  }
+}

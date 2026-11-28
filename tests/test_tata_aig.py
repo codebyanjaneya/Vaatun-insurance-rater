@@ -1,0 +1,47 @@
+from datetime import date
+from decimal import Decimal as D
+
+from conftest import make_facts
+from rater import rate_policy
+from rater.schemas import Applicability as A, Status
+
+BASE = "pvt-car-satp-tata-aig"
+
+
+def tata(**kw):
+    return rate_policy(make_facts(BASE, **kw))
+
+
+def test_location_that_is_not_a_cluster_header_is_unsupported():
+    r = tata(rto_location="KANPUR")
+    assert r.status == Status.unsupported and "no RTO→cluster mapping" in r.candidates[0].reason
+
+
+def test_type_dependent_rate_is_ambiguous_not_guessed():
+    r = tata(brand_new=True, fuel="diesel")                  # Brand New Diesel SATP differs by Type in DELHI
+    assert r.status == Status.ambiguous
+    assert "tata_type" in r.decisive_unknowns
+    assert len({c.tp.rate_pct for c in r.candidates}) > 1
+
+
+def test_package_type_invariant_resolves_with_tp_not_payable():
+    r = tata(policy_type="comprehensive", fuel="diesel", ncb_percent=D(20), addons=["Zero Dep"])
+    assert r.status == Status.resolved
+    assert r.od.applicability == A.applicable and r.od.premium_basis.startswith("OD premium")
+    assert r.tp.applicability == A.not_payable
+
+
+def test_package_with_unknown_ncb_enumerates_both():
+    r = tata(policy_type="comprehensive", fuel="diesel", ncb_percent=None, addons=["Zero Dep"])
+    assert any(s.stage == "enumeration" and len(s.data["dimensions"]["has_ncb"]) == 2 for s in r.trace)
+
+
+def test_zero_rate_cluster_reports_zero_with_warning():
+    r = tata(rto_location="HARYANA")
+    assert r.status == Status.resolved and r.tp.rate_pct == D("0") and r.warnings
+
+
+def test_policy_before_effective_date_is_not_resolved():
+    r = tata(policy_start=date(2025, 10, 1))
+    assert r.status == Status.ambiguous and r.grid_applicability.status == "not_covered"
+    assert r.tp.rate_pct == D("38")                          # rate shown, applicability flagged

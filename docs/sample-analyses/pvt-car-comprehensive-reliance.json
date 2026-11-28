@@ -1,0 +1,3328 @@
+{
+  "document": "pvt-car-comprehensive-reliance.pdf",
+  "sha256": "c96ad51804c7195838f7faca446c068e48604e990be6c9a6d412cf7c0518efbb",
+  "status": "rated",
+  "extraction": {
+    "status": "ok",
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "prompt_version": "2026-11-28.3",
+    "privacy": "redact",
+    "attempts": 0,
+    "error": null,
+    "issues": [
+      {
+        "field": "policy_type",
+        "page": 10,
+        "detail": "value rejected: quote not found in local OCR text of the page"
+      },
+      {
+        "field": "vehicle_category",
+        "page": 10,
+        "detail": "value rejected: quote not found in local OCR text of the page"
+      },
+      {
+        "field": "ncb_percent",
+        "page": 3,
+        "detail": "value rejected: value is printed next to a different field's label ('The Preceding Year')"
+      },
+      {
+        "field": "ncb_percent",
+        "page": 3,
+        "detail": "value rejected: value is printed next to a different field's label ('Preceding Two Consecutive Years')"
+      },
+      {
+        "field": "ncb_percent",
+        "page": 3,
+        "detail": "value rejected: value is printed next to a different field's label ('Preceding Three Consecutive Years')"
+      },
+      {
+        "field": "ncb_percent",
+        "page": 3,
+        "detail": "value rejected: value is printed next to a different field's label ('Preceding Four Consecutive Years')"
+      },
+      {
+        "field": "ncb_percent",
+        "page": 3,
+        "detail": "value rejected: value is printed next to a different field's label ('Preceding Five ConsecutiveYears')"
+      },
+      {
+        "field": "ncb_percent",
+        "page": 13,
+        "detail": "value rejected: value is printed next to a different field's label ('NOCLAIM BONUSallowedunderpreviouspolicy ')"
+      },
+      {
+        "field": "net_premium",
+        "page": 2,
+        "detail": "value rejected: label 'TOTAL PREMIUM PAYABLE (₹)' does not describe 'net_premium'"
+      },
+      {
+        "field": "policy_start",
+        "page": 5,
+        "detail": "value rejected: value is printed in a previous-policy section, not for this policy"
+      },
+      {
+        "field": "addons",
+        "page": 3,
+        "detail": "value rejected: 'Special Conditions' is not an add-on cover list"
+      },
+      {
+        "field": "addons",
+        "page": 3,
+        "detail": "value rejected: 'Special Conditions' is not an add-on cover list"
+      },
+      {
+        "field": "addons",
+        "page": 3,
+        "detail": "value rejected: 'Special Conditions' is not an add-on cover list"
+      },
+      {
+        "field": "cpa_opted",
+        "page": 3,
+        "detail": "value rejected: 'IMPORTANT NOTICE' does not describe compulsory personal accident cover for the owner-driver"
+      },
+      {
+        "field": "cpa_opted",
+        "page": 9,
+        "detail": "value rejected: 'Type of Cover' does not describe compulsory personal accident cover for the owner-driver"
+      }
+    ],
+    "model_warnings": [],
+    "document_type": "motor_policy",
+    "usage": {
+      "api_calls": 1,
+      "failed_calls": 0,
+      "batches": 11,
+      "input_tokens": 2855,
+      "output_tokens": 72,
+      "est_cost_usd": 0.002572,
+      "provider_seconds": 0.0,
+      "ocr_seconds": 7.27,
+      "total_seconds": 118.05,
+      "pages_total": 15,
+      "pages_sent": 13,
+      "images_sent": 0,
+      "cached_calls": 13
+    },
+    "incomplete": [],
+    "stop_reason": null,
+    "retry_after_s": null,
+    "recovery": [
+      "recovery asked page 2 for net_premium",
+      "recovery stopped: provider quota exhausted (Groq quota exhausted: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m344t172ec9vf4afaewcwptb` s)",
+      "recovery proposed values for: net_premium (validated like primary extraction)"
+    ]
+  },
+  "facts": {
+    "document": "pvt-car-comprehensive-reliance.pdf",
+    "insurer": {
+      "values": [
+        {
+          "value": "Reliance General Insurance Company Limited",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Reliance General Insurance Company Limited.",
+              "quote": "Reliance General Insurance Company Limited."
+            }
+          ]
+        },
+        {
+          "value": "Reliance General Insurance Company Limited",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "Registered & Corporate Office",
+              "quote": "Reliance General Insurance Company Limited, 6th Floor, Oberoi Commerz"
+            }
+          ]
+        },
+        {
+          "value": "Reliance General Insurance Company Limited",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 5,
+              "row": null,
+              "field": "Reliance General Insurance Company Limited.",
+              "quote": "Reliance General Insurance Company Limited."
+            }
+          ]
+        },
+        {
+          "value": "Reliance General Insurance Company Limited",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 7,
+              "row": null,
+              "field": "Registered & Corporate Office",
+              "quote": "Registered & Corporate Office: Reliance General Insurance Company Limited, 6"
+            }
+          ]
+        },
+        {
+          "value": "Reliance General Insurance Company Limited",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 9,
+              "row": null,
+              "field": "Reliance General Insurance Company Limited.",
+              "quote": "Reliance General Insurance Company Limited."
+            }
+          ]
+        },
+        {
+          "value": "Reliance General Insurance Company Limited",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 10,
+              "row": null,
+              "field": "Reliance General Insurance Company Limited.",
+              "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
+            }
+          ]
+        },
+        {
+          "value": "Reliance General Insurance Company Limited",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 11,
+              "row": null,
+              "field": "Reliance General Insurance Company Limited.",
+              "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
+            }
+          ]
+        },
+        {
+          "value": "Reliance General Insurance Company Limited",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 12,
+              "row": null,
+              "field": "Reliance General Insurance Company Limited.",
+              "quote": "Reliance General Insurance Company Limited."
+            }
+          ]
+        },
+        {
+          "value": "Reliance General Insurance Company Ltd.",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 13,
+              "row": null,
+              "field": "Full Name of previous insurer",
+              "quote": "Full Name of previous insurer Reliance General Insurance Company Ltd."
+            }
+          ]
+        },
+        {
+          "value": "Reliance General Insurance Company Limited",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 14,
+              "row": null,
+              "field": "Reliance General Insurance Company Limited.",
+              "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "source": "extracted",
+      "note": null
+    },
+    "previous_insurer": {
+      "values": [
+        {
+          "value": "Reliance General Insurance Company Ltd.",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 13,
+              "row": null,
+              "field": "Full Name of previous insurer",
+              "quote": "Full Name of previous insurer Reliance General Insurance Company Ltd."
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "brand_new": {
+      "values": [],
+      "confidence": "high",
+      "source": "manual_fixture",
+      "note": null
+    },
+    "policy_type": {
+      "values": [
+        {
+          "value": "comprehensive",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Reliance Private Car Package Policy- Schedule",
+              "quote": "Reliance Private Car Package Policy- Schedule"
+            }
+          ]
+        },
+        {
+          "value": "comprehensive",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "Deductible under Section-I",
+              "quote": "Deductible under Section-I : (i) Compulsory deductible ₹ 1000/- (ii) 5% Available Kilometer limit or Grace Limit, whichever is lower."
+            }
+          ]
+        },
+        {
+          "value": "comprehensive",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 5,
+              "row": null,
+              "field": "Vehicle Own Damage + Third Party Coverage",
+              "quote": "Vehicle Own Damage + Third Party Coverage"
+            }
+          ]
+        },
+        {
+          "value": "comprehensive",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 9,
+              "row": null,
+              "field": "Type of Cover",
+              "quote": "Type of Cover Package Policy"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "source": "extracted",
+      "note": null
+    },
+    "vehicle_category": {
+      "values": [
+        {
+          "value": "private_car",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Reliance Private Car Package Policy- Schedule",
+              "quote": "Reliance Private Car Package Policy- Schedule"
+            }
+          ]
+        },
+        {
+          "value": "private_car",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 3,
+              "row": null,
+              "field": "Assistance Cover Annexure",
+              "quote": "https://www.reliancegeneral.co.in/downloads/reliance-pvt-car-assistance-cover-annexure.pdf"
+            }
+          ]
+        },
+        {
+          "value": "private_car",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 5,
+              "row": null,
+              "field": "Private Car Liability",
+              "quote": "Private Car Liability"
+            }
+          ]
+        },
+        {
+          "value": "private_car",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 9,
+              "row": null,
+              "field": "Type of Vehicle",
+              "quote": "Type of Vehicle Four wheeler"
+            }
+          ]
+        },
+        {
+          "value": "private_car",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 12,
+              "row": null,
+              "field": "Private Car",
+              "quote": "Private Car :"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "source": "extracted",
+      "note": null
+    },
+    "make": {
+      "values": [
+        {
+          "value": "RENAULT",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Make / Model & Variant",
+              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+            },
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 5,
+              "row": null,
+              "field": "Make / Model & Variant",
+              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+            },
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 10,
+              "row": null,
+              "field": "Make of Vehicle",
+              "quote": "Make of Vehicle RENAULT"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "model": {
+      "values": [
+        {
+          "value": "KWID",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Make / Model & Variant",
+              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+            },
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 5,
+              "row": null,
+              "field": "Make / Model & Variant",
+              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "variant": {
+      "values": [
+        {
+          "value": "1.0 RXT O",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Make / Model & Variant",
+              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+            },
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 5,
+              "row": null,
+              "field": "Make / Model & Variant",
+              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "fuel": {
+      "values": [],
+      "confidence": "high",
+      "source": "extracted",
+      "note": "No fuel type field printed on page 2."
+    },
+    "cc": {
+      "values": [
+        {
+          "value": 999,
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "CC / HP",
+              "quote": "CC / HP 999"
+            }
+          ]
+        },
+        {
+          "value": 999,
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 5,
+              "row": null,
+              "field": "CC / HP / Wat",
+              "quote": "CC / HP / Wat 999"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "mfg_year": {
+      "values": [
+        {
+          "value": 2020,
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Mfg. Month & Year",
+              "quote": "Mfg. Month & Year OCT-2020"
+            }
+          ]
+        },
+        {
+          "value": 2020,
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 5,
+              "row": null,
+              "field": "Mfg. Month & Year",
+              "quote": "Mfg. Month & Year OCT-2020"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "mfg_month": {
+      "values": [
+        {
+          "value": 10,
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Mfg. Month & Year",
+              "quote": "Mfg. Month & Year OCT-2020"
+            }
+          ]
+        },
+        {
+          "value": 10,
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 5,
+              "row": null,
+              "field": "Mfg. Month & Year",
+              "quote": "Mfg. Month & Year OCT-2020"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "registration_number": {
+      "values": [
+        {
+          "value": "UP-16",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Registration No.",
+              "quote": "Registration No. UP16"
+            }
+          ]
+        },
+        {
+          "value": "UP-16",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 5,
+              "row": null,
+              "field": "Registration No.",
+              "quote": "Registration No. UP16"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "rto_code": {
+      "values": [],
+      "confidence": "high",
+      "source": "manual_fixture",
+      "note": null
+    },
+    "rto_location": {
+      "values": [
+        {
+          "value": "UTTAR PRADESH - Noida",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "RTO Location",
+              "quote": "RTO Location UTTAR PRADESH - Noida"
+            },
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 5,
+              "row": null,
+              "field": "RTO Location",
+              "quote": "RTO Location UTTAR PRADESH - Noida"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "rto_state": {
+      "values": [
+        {
+          "value": "UTTAR PRADESH",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "RTO Location",
+              "quote": "RTO Location UTTAR PRADESH - Noida"
+            }
+          ]
+        },
+        {
+          "value": "UTTAR PRADESH",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 5,
+              "row": null,
+              "field": "RTO Location",
+              "quote": "RTO Location UTTAR PRADESH - Noida"
+            }
+          ]
+        },
+        {
+          "value": "Uttar Pradesh",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 9,
+              "row": null,
+              "field": "State",
+              "quote": "State UTTAR PRADESH"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "ncb_percent": {
+      "values": [
+        {
+          "value": "25",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Deduct 25 % for NCB",
+              "quote": "Deduct 25 % for NCB -350.00"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "od_premium": {
+      "values": [
+        {
+          "value": "4714.0",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "TOTAL OWN DAMAGE PREMIUM",
+              "quote": "TOTAL OWN DAMAGE PREMIUM 4714.00"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "tp_premium": {
+      "values": [
+        {
+          "value": "2519.0",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "TOTAL LIABILITY PREMIUM",
+              "quote": "TOTAL LIABILITY PREMIUM 2,519.00"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "net_premium": {
+      "values": [
+        {
+          "value": "7233.00",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "TOTAL PACKAGE PREMIUM (Sec I +II + III)",
+              "quote": "TOTAL PACKAGE PREMIUM (Sec I +II + III) 7,233.00"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "gross_premium": {
+      "values": [
+        {
+          "value": "8535.00",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "TOTAL PREMIUM PAYABLE (₹)",
+              "quote": "TOTAL PREMIUM PAYABLE (₹) 8,535.00"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "policy_start": {
+      "values": [
+        {
+          "value": "2025-12-23",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Period of Insurance",
+              "quote": "From 00:00 Hrs on 23-Dec-2025 to Midnight of 22-Dec-2026"
+            }
+          ]
+        },
+        {
+          "value": "2025-12-23",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 9,
+              "row": null,
+              "field": "Period of Insurance",
+              "quote": "Period of Insurance : From 00:00 Hrs on 23-Dec-2025 to Mid"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "issue_date": {
+      "values": [
+        {
+          "value": "2025-12-12",
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "GSTIN",
+              "quote": "GSTIN 12 Dec 2025 06:00"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    },
+    "od_term_years": {
+      "values": [],
+      "confidence": "high",
+      "source": "extracted",
+      "note": "Field not printed on page 2"
+    },
+    "addons": {
+      "values": [
+        {
+          "value": [
+            "Nil Depreciation",
+            "Consumable Expenses",
+            "Engine Protector",
+            "Loss of Personal Belongings",
+            "Key Protect cover",
+            "Emergency Medical Assistance",
+            "Assistance cover- 24/7 RSA"
+          ],
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Add on Covers",
+              "quote": "Nil Depreciation"
+            },
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Add on Covers",
+              "quote": "Consumable Expenses"
+            },
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Add on Covers",
+              "quote": "Engine Protector"
+            },
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Add on Covers",
+              "quote": "Loss of Personal Belongings"
+            },
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Add on Covers",
+              "quote": "Key Protect cover"
+            },
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Add on Covers",
+              "quote": "Emergency Medical Assistance"
+            },
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Add on Covers",
+              "quote": "Assistance cover- 24/7 RSA"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "source": "extracted",
+      "note": null
+    },
+    "cpa_opted": {
+      "values": [
+        {
+          "value": true,
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 2,
+              "row": null,
+              "field": "Compulsory PA cover to Owner Driver",
+              "quote": "Compulsory PA cover to Owner Driver 375.00"
+            }
+          ]
+        },
+        {
+          "value": true,
+          "citations": [
+            {
+              "source": "pvt-car-comprehensive-reliance.pdf",
+              "kind": "policy",
+              "sheet": null,
+              "cells": null,
+              "page": 12,
+              "row": null,
+              "field": "Personal Accident Cover for Owner Driver",
+              "quote": "Personal Accident Cover for Owner Driver. Please give details of nomination"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "source": "extracted",
+      "note": null
+    }
+  },
+  "rating": {
+    "engine_version": "0.1.0",
+    "document": "pvt-car-comprehensive-reliance.pdf",
+    "insurer_id": "reliance",
+    "grid_source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+    "status": "ambiguous",
+    "od": {
+      "applicability": "undetermined",
+      "rate_pct": null,
+      "premium_basis": null,
+      "note": "see candidates",
+      "citations": []
+    },
+    "tp": {
+      "applicability": "undetermined",
+      "rate_pct": null,
+      "premium_basis": null,
+      "note": "see candidates",
+      "citations": []
+    },
+    "grid_applicability": {
+      "status": "label_conflict",
+      "detail": "only a period label inside the grid content (not an effective-date statement) is available; it is inconsistent with the policy dates. Also: file-name period label only does not cover the policy dates (FEB 26 (file name; FEB'26 - Grid!A1 \"PO Grid for FEB '26 FY 25-26\" is the CV grid))",
+      "windows": [
+        {
+          "start": "2026-01-01",
+          "end": "2026-01-31",
+          "basis": "content_label",
+          "citation": {
+            "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+            "kind": "xlsx",
+            "sheet": "PRIVATE CAR COMP, SAOD & STP",
+            "cells": "A1",
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "Jan-26"
+          }
+        },
+        {
+          "start": "2026-02-01",
+          "end": "2026-02-28",
+          "basis": "file_label",
+          "citation": {
+            "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+            "kind": "xlsx",
+            "sheet": null,
+            "cells": null,
+            "page": null,
+            "row": null,
+            "field": "file name",
+            "quote": "FEB 26 (file name; FEB'26 - Grid!A1 \"PO Grid for FEB '26 FY 25-26\" is the CV grid)"
+          }
+        }
+      ],
+      "policy_dates": {
+        "issue_date": [
+          "2025-12-12"
+        ],
+        "policy_start": [
+          "2025-12-23"
+        ]
+      }
+    },
+    "candidates": [
+      {
+        "outcome": "rate",
+        "od": {
+          "applicability": "applicable",
+          "rate_pct": "17.5000",
+          "premium_basis": "OD premium (H2)",
+          "note": null,
+          "citations": [
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "C11",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Petrol/Bifuel/Comp=22.5000"
+            },
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "H3",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "Payout for < 1000 CC, PO will be 5% lesser than the above Grid"
+            },
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "H2",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "payout will made on OD Premium"
+            }
+          ]
+        },
+        "tp": {
+          "applicability": "not_payable",
+          "rate_pct": "0.0000",
+          "premium_basis": null,
+          "note": "grid pays only on OD premium",
+          "citations": [
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "H2",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "payout will made on OD Premium"
+            }
+          ]
+        },
+        "reason": null,
+        "assumptions": [
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          }
+        ],
+        "trace": [
+          {
+            "order": 1,
+            "stage": "mapping",
+            "description": "RTO UP16 → Region_City 'Delhi', Zone 'NORTH'",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "RTO List",
+                "cells": "A1253:E1253",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "UP16 → Delhi (NORTH)"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "stage": "mapping",
+            "description": "Region_City 'Delhi' is named in PC row 'Delhi' (zone NORTH)",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "A11:F11",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "stage": "lookup",
+            "description": "PRIVATE CAR COMP, SAOD & STP 'Delhi' × 'Petrol/Bifuel/Comp' = 22.5%",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "C11",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Petrol/Bifuel/Comp=22.5000"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "stage": "footnote",
+            "description": "PRIVATE CAR COMP, SAOD & STP!H3 applies: 22.5% → 17.5% (percentage_points reading)",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "H3",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "Payout for < 1000 CC, PO will be 5% lesser than the above Grid"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "outcome": "rate",
+        "od": {
+          "applicability": "applicable",
+          "rate_pct": "21.3750",
+          "premium_basis": "OD premium (H2)",
+          "note": null,
+          "citations": [
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "C11",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Petrol/Bifuel/Comp=22.5000"
+            },
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "H3",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "Payout for < 1000 CC, PO will be 5% lesser than the above Grid"
+            },
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "H2",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "payout will made on OD Premium"
+            }
+          ]
+        },
+        "tp": {
+          "applicability": "not_payable",
+          "rate_pct": "0.0000",
+          "premium_basis": null,
+          "note": "grid pays only on OD premium",
+          "citations": [
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "H2",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "payout will made on OD Premium"
+            }
+          ]
+        },
+        "reason": null,
+        "assumptions": [
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          }
+        ],
+        "trace": [
+          {
+            "order": 1,
+            "stage": "mapping",
+            "description": "RTO UP16 → Region_City 'Delhi', Zone 'NORTH'",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "RTO List",
+                "cells": "A1253:E1253",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "UP16 → Delhi (NORTH)"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "stage": "mapping",
+            "description": "Region_City 'Delhi' is named in PC row 'Delhi' (zone NORTH)",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "A11:F11",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "stage": "lookup",
+            "description": "PRIVATE CAR COMP, SAOD & STP 'Delhi' × 'Petrol/Bifuel/Comp' = 22.5%",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "C11",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Petrol/Bifuel/Comp=22.5000"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "stage": "footnote",
+            "description": "PRIVATE CAR COMP, SAOD & STP!H3 applies: 22.5% → 21.375% (relative reading)",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "H3",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "Payout for < 1000 CC, PO will be 5% lesser than the above Grid"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "outcome": "rate",
+        "od": {
+          "applicability": "applicable",
+          "rate_pct": "5.0000",
+          "premium_basis": "OD premium (H2)",
+          "note": null,
+          "citations": [
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "D11",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Diesel/EV/Comp=10.0000"
+            },
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "H3",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "Payout for < 1000 CC, PO will be 5% lesser than the above Grid"
+            },
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "H2",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "payout will made on OD Premium"
+            }
+          ]
+        },
+        "tp": {
+          "applicability": "not_payable",
+          "rate_pct": "0.0000",
+          "premium_basis": null,
+          "note": "grid pays only on OD premium",
+          "citations": [
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "H2",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "payout will made on OD Premium"
+            }
+          ]
+        },
+        "reason": null,
+        "assumptions": [
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          }
+        ],
+        "trace": [
+          {
+            "order": 1,
+            "stage": "mapping",
+            "description": "RTO UP16 → Region_City 'Delhi', Zone 'NORTH'",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "RTO List",
+                "cells": "A1253:E1253",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "UP16 → Delhi (NORTH)"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "stage": "mapping",
+            "description": "Region_City 'Delhi' is named in PC row 'Delhi' (zone NORTH)",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "A11:F11",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "stage": "lookup",
+            "description": "PRIVATE CAR COMP, SAOD & STP 'Delhi' × 'Diesel/EV/Comp' = 10%",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "D11",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Diesel/EV/Comp=10.0000"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "stage": "footnote",
+            "description": "PRIVATE CAR COMP, SAOD & STP!H3 applies: 10% → 5% (percentage_points reading)",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "H3",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "Payout for < 1000 CC, PO will be 5% lesser than the above Grid"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "outcome": "rate",
+        "od": {
+          "applicability": "applicable",
+          "rate_pct": "9.5000",
+          "premium_basis": "OD premium (H2)",
+          "note": null,
+          "citations": [
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "D11",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Diesel/EV/Comp=10.0000"
+            },
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "H3",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "Payout for < 1000 CC, PO will be 5% lesser than the above Grid"
+            },
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "H2",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "payout will made on OD Premium"
+            }
+          ]
+        },
+        "tp": {
+          "applicability": "not_payable",
+          "rate_pct": "0.0000",
+          "premium_basis": null,
+          "note": "grid pays only on OD premium",
+          "citations": [
+            {
+              "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+              "kind": "xlsx",
+              "sheet": "PRIVATE CAR COMP, SAOD & STP",
+              "cells": "H2",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "payout will made on OD Premium"
+            }
+          ]
+        },
+        "reason": null,
+        "assumptions": [
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          }
+        ],
+        "trace": [
+          {
+            "order": 1,
+            "stage": "mapping",
+            "description": "RTO UP16 → Region_City 'Delhi', Zone 'NORTH'",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "RTO List",
+                "cells": "A1253:E1253",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "UP16 → Delhi (NORTH)"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "stage": "mapping",
+            "description": "Region_City 'Delhi' is named in PC row 'Delhi' (zone NORTH)",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "A11:F11",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+              }
+            ]
+          },
+          {
+            "order": 3,
+            "stage": "lookup",
+            "description": "PRIVATE CAR COMP, SAOD & STP 'Delhi' × 'Diesel/EV/Comp' = 10%",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "D11",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Diesel/EV/Comp=10.0000"
+              }
+            ]
+          },
+          {
+            "order": 4,
+            "stage": "footnote",
+            "description": "PRIVATE CAR COMP, SAOD & STP!H3 applies: 10% → 9.5% (relative reading)",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "H3",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "Payout for < 1000 CC, PO will be 5% lesser than the above Grid"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "outcome": "undeterminable",
+        "od": {
+          "applicability": "undetermined",
+          "rate_pct": null,
+          "premium_basis": null,
+          "note": null,
+          "citations": []
+        },
+        "tp": {
+          "applicability": "undetermined",
+          "rate_pct": null,
+          "premium_basis": null,
+          "note": null,
+          "citations": []
+        },
+        "reason": "fuel 'cng' is not named in the column headers 'Petrol/Bifuel/Comp' / 'Diesel/EV/Comp'",
+        "assumptions": [
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          }
+        ],
+        "trace": [
+          {
+            "order": 1,
+            "stage": "mapping",
+            "description": "RTO UP16 → Region_City 'Delhi', Zone 'NORTH'",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "RTO List",
+                "cells": "A1253:E1253",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "UP16 → Delhi (NORTH)"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "stage": "mapping",
+            "description": "Region_City 'Delhi' is named in PC row 'Delhi' (zone NORTH)",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "A11:F11",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "outcome": "undeterminable",
+        "od": {
+          "applicability": "undetermined",
+          "rate_pct": null,
+          "premium_basis": null,
+          "note": null,
+          "citations": []
+        },
+        "tp": {
+          "applicability": "undetermined",
+          "rate_pct": null,
+          "premium_basis": null,
+          "note": null,
+          "citations": []
+        },
+        "reason": "fuel 'hybrid' is not named in the column headers 'Petrol/Bifuel/Comp' / 'Diesel/EV/Comp'",
+        "assumptions": [
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          }
+        ],
+        "trace": [
+          {
+            "order": 1,
+            "stage": "mapping",
+            "description": "RTO UP16 → Region_City 'Delhi', Zone 'NORTH'",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "RTO List",
+                "cells": "A1253:E1253",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "UP16 → Delhi (NORTH)"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "stage": "mapping",
+            "description": "Region_City 'Delhi' is named in PC row 'Delhi' (zone NORTH)",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "A11:F11",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "outcome": "undeterminable",
+        "od": {
+          "applicability": "undetermined",
+          "rate_pct": null,
+          "premium_basis": null,
+          "note": null,
+          "citations": []
+        },
+        "tp": {
+          "applicability": "undetermined",
+          "rate_pct": null,
+          "premium_basis": null,
+          "note": null,
+          "citations": []
+        },
+        "reason": "fuel 'lpg' is not named in the column headers 'Petrol/Bifuel/Comp' / 'Diesel/EV/Comp'",
+        "assumptions": [
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          }
+        ],
+        "trace": [
+          {
+            "order": 1,
+            "stage": "mapping",
+            "description": "RTO UP16 → Region_City 'Delhi', Zone 'NORTH'",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "RTO List",
+                "cells": "A1253:E1253",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "UP16 → Delhi (NORTH)"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "stage": "mapping",
+            "description": "Region_City 'Delhi' is named in PC row 'Delhi' (zone NORTH)",
+            "data": {},
+            "citations": [
+              {
+                "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+                "kind": "xlsx",
+                "sheet": "PRIVATE CAR COMP, SAOD & STP",
+                "cells": "A11:F11",
+                "page": null,
+                "row": null,
+                "field": null,
+                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fact_issues": [
+      {
+        "field": "fuel",
+        "kind": "missing",
+        "detail": "No fuel type field printed on page 2.",
+        "citations": []
+      },
+      {
+        "field": "rto_state",
+        "kind": "conflict",
+        "detail": "conflicting values: ['UTTAR PRADESH', 'Uttar Pradesh']",
+        "citations": [
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "RTO Location",
+            "quote": "RTO Location UTTAR PRADESH - Noida"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "RTO Location",
+            "quote": "RTO Location UTTAR PRADESH - Noida"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 9,
+            "row": null,
+            "field": "State",
+            "quote": "State UTTAR PRADESH"
+          }
+        ]
+      },
+      {
+        "field": "od_term_years",
+        "kind": "missing",
+        "detail": "Field not printed on page 2",
+        "citations": []
+      }
+    ],
+    "decisive_unknowns": [
+      "fuel",
+      "interp_H3"
+    ],
+    "clarifications": [
+      "What is the vehicle's fuel type (petrol, diesel, CNG, LPG, electric or hybrid)?"
+    ],
+    "unresolved_interpretations": [
+      "interp_H3: percentage_points, relative — raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx · PRIVATE CAR COMP, SAOD & STP!H3"
+    ],
+    "warnings": [],
+    "confidence": {
+      "level": "low",
+      "explanation": [
+        "outcome depends on: fuel (unknown), interp_H3 (interpretation)",
+        "fuel 'cng' is not named in the column headers 'Petrol/Bifuel/Comp' / 'Diesel/EV/Comp'",
+        "fuel 'hybrid' is not named in the column headers 'Petrol/Bifuel/Comp' / 'Diesel/EV/Comp'",
+        "fuel 'lpg' is not named in the column headers 'Petrol/Bifuel/Comp' / 'Diesel/EV/Comp'",
+        "grid applicability label_conflict: only a period label inside the grid content (not an effective-date statement) is available; it is inconsistent with the policy dates. Also: file-name period label only does not cover the policy dates (FEB 26 (file name; FEB'26 - Grid!A1 \"PO Grid for FEB '26 FY 25-26\" is the CV grid))"
+      ]
+    },
+    "trace": [
+      {
+        "order": 1,
+        "stage": "facts",
+        "description": "Received policy facts for pvt-car-comprehensive-reliance.pdf",
+        "data": {
+          "facts": {
+            "insurer": [
+              "Reliance General Insurance Company Limited",
+              "Reliance General Insurance Company Ltd."
+            ],
+            "previous_insurer": [
+              "Reliance General Insurance Company Ltd."
+            ],
+            "policy_type": [
+              "comprehensive"
+            ],
+            "vehicle_category": [
+              "private_car"
+            ],
+            "make": [
+              "RENAULT"
+            ],
+            "model": [
+              "KWID"
+            ],
+            "variant": [
+              "1.0 RXT O"
+            ],
+            "cc": [
+              999
+            ],
+            "mfg_year": [
+              2020
+            ],
+            "mfg_month": [
+              10
+            ],
+            "registration_number": [
+              "UP-16"
+            ],
+            "rto_location": [
+              "UTTAR PRADESH - Noida"
+            ],
+            "rto_state": [
+              "UTTAR PRADESH",
+              "Uttar Pradesh"
+            ],
+            "ncb_percent": [
+              "25"
+            ],
+            "od_premium": [
+              "4714.0"
+            ],
+            "tp_premium": [
+              "2519.0"
+            ],
+            "net_premium": [
+              "7233.00"
+            ],
+            "gross_premium": [
+              "8535.00"
+            ],
+            "policy_start": [
+              "2025-12-23"
+            ],
+            "issue_date": [
+              "2025-12-12"
+            ],
+            "addons": [
+              [
+                "Nil Depreciation",
+                "Consumable Expenses",
+                "Engine Protector",
+                "Loss of Personal Belongings",
+                "Key Protect cover",
+                "Emergency Medical Assistance",
+                "Assistance cover- 24/7 RSA"
+              ]
+            ],
+            "cpa_opted": [
+              true
+            ]
+          }
+        },
+        "citations": [
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Registered & Corporate Office",
+            "quote": "Reliance General Insurance Company Limited, 6th Floor, Oberoi Commerz"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 7,
+            "row": null,
+            "field": "Registered & Corporate Office",
+            "quote": "Registered & Corporate Office: Reliance General Insurance Company Limited, 6"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 9,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 10,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 11,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 12,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 13,
+            "row": null,
+            "field": "Full Name of previous insurer",
+            "quote": "Full Name of previous insurer Reliance General Insurance Company Ltd."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 14,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 13,
+            "row": null,
+            "field": "Full Name of previous insurer",
+            "quote": "Full Name of previous insurer Reliance General Insurance Company Ltd."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Reliance Private Car Package Policy- Schedule",
+            "quote": "Reliance Private Car Package Policy- Schedule"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Deductible under Section-I",
+            "quote": "Deductible under Section-I : (i) Compulsory deductible ₹ 1000/- (ii) 5% Available Kilometer limit or Grace Limit, whichever is lower."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "Vehicle Own Damage + Third Party Coverage",
+            "quote": "Vehicle Own Damage + Third Party Coverage"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 9,
+            "row": null,
+            "field": "Type of Cover",
+            "quote": "Type of Cover Package Policy"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Reliance Private Car Package Policy- Schedule",
+            "quote": "Reliance Private Car Package Policy- Schedule"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Assistance Cover Annexure",
+            "quote": "https://www.reliancegeneral.co.in/downloads/reliance-pvt-car-assistance-cover-annexure.pdf"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "Private Car Liability",
+            "quote": "Private Car Liability"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 9,
+            "row": null,
+            "field": "Type of Vehicle",
+            "quote": "Type of Vehicle Four wheeler"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 12,
+            "row": null,
+            "field": "Private Car",
+            "quote": "Private Car :"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Make / Model & Variant",
+            "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "Make / Model & Variant",
+            "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 10,
+            "row": null,
+            "field": "Make of Vehicle",
+            "quote": "Make of Vehicle RENAULT"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Make / Model & Variant",
+            "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "Make / Model & Variant",
+            "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Make / Model & Variant",
+            "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "Make / Model & Variant",
+            "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "CC / HP",
+            "quote": "CC / HP 999"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "CC / HP / Wat",
+            "quote": "CC / HP / Wat 999"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Mfg. Month & Year",
+            "quote": "Mfg. Month & Year OCT-2020"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "Mfg. Month & Year",
+            "quote": "Mfg. Month & Year OCT-2020"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Mfg. Month & Year",
+            "quote": "Mfg. Month & Year OCT-2020"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "Mfg. Month & Year",
+            "quote": "Mfg. Month & Year OCT-2020"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Registration No.",
+            "quote": "Registration No. UP16"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "Registration No.",
+            "quote": "Registration No. UP16"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "RTO Location",
+            "quote": "RTO Location UTTAR PRADESH - Noida"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "RTO Location",
+            "quote": "RTO Location UTTAR PRADESH - Noida"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "RTO Location",
+            "quote": "RTO Location UTTAR PRADESH - Noida"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "RTO Location",
+            "quote": "RTO Location UTTAR PRADESH - Noida"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 9,
+            "row": null,
+            "field": "State",
+            "quote": "State UTTAR PRADESH"
+          }
+        ]
+      },
+      {
+        "order": 2,
+        "stage": "validation",
+        "description": "3 fact issue(s) recorded",
+        "data": {
+          "issues": [
+            {
+              "field": "fuel",
+              "kind": "missing",
+              "detail": "No fuel type field printed on page 2."
+            },
+            {
+              "field": "rto_state",
+              "kind": "conflict",
+              "detail": "conflicting values: ['UTTAR PRADESH', 'Uttar Pradesh']"
+            },
+            {
+              "field": "od_term_years",
+              "kind": "missing",
+              "detail": "Field not printed on page 2"
+            }
+          ]
+        },
+        "citations": []
+      },
+      {
+        "order": 3,
+        "stage": "routing",
+        "description": "Insurer 'Reliance General Insurance Company Limited' → Reliance General Insurance grid",
+        "data": {
+          "insurer_id": "reliance"
+        },
+        "citations": [
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Registered & Corporate Office",
+            "quote": "Reliance General Insurance Company Limited, 6th Floor, Oberoi Commerz"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 7,
+            "row": null,
+            "field": "Registered & Corporate Office",
+            "quote": "Registered & Corporate Office: Reliance General Insurance Company Limited, 6"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 9,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 10,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 11,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 12,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 14,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 13,
+            "row": null,
+            "field": "Full Name of previous insurer",
+            "quote": "Full Name of previous insurer Reliance General Insurance Company Ltd."
+          },
+          {
+            "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+            "kind": "xlsx",
+            "sheet": null,
+            "cells": null,
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "sha256 50cd340b3ea5917d…"
+          }
+        ]
+      },
+      {
+        "order": 4,
+        "stage": "grid_validity",
+        "description": "Grid applicability: label_conflict — only a period label inside the grid content (not an effective-date statement) is available; it is inconsistent with the policy dates. Also: file-name period label only does not cover the policy dates (FEB 26 (file name; FEB'26 - Grid!A1 \"PO Grid for FEB '26 FY 25-26\" is the CV grid))",
+        "data": {
+          "windows": [
+            {
+              "start": "2026-01-01",
+              "end": "2026-01-31",
+              "basis": "content_label"
+            },
+            {
+              "start": "2026-02-01",
+              "end": "2026-02-28",
+              "basis": "file_label"
+            }
+          ],
+          "policy_dates": {
+            "issue_date": [
+              "2025-12-12"
+            ],
+            "policy_start": [
+              "2025-12-23"
+            ]
+          }
+        },
+        "citations": [
+          {
+            "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+            "kind": "xlsx",
+            "sheet": "PRIVATE CAR COMP, SAOD & STP",
+            "cells": "A1",
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "Jan-26"
+          },
+          {
+            "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+            "kind": "xlsx",
+            "sheet": null,
+            "cells": null,
+            "page": null,
+            "row": null,
+            "field": "file name",
+            "quote": "FEB 26 (file name; FEB'26 - Grid!A1 \"PO Grid for FEB '26 FY 25-26\" is the CV grid)"
+          }
+        ]
+      },
+      {
+        "order": 5,
+        "stage": "enumeration",
+        "description": "Evaluating 96 scenario(s) over decisive dimensions",
+        "data": {
+          "dimensions": {
+            "addons": [
+              "('Nil Depreciation', 'Consumable Expenses', 'Engine Protector', 'Loss of Personal Belongings', 'Key Protect cover', 'Emergency Medical Assistance', 'Assistance cover- 24/7 RSA') (fact)"
+            ],
+            "business_type": [
+              "renewal (derived)"
+            ],
+            "cc": [
+              "999 (fact)"
+            ],
+            "cpa_opted": [
+              "True (fact)"
+            ],
+            "fuel": [
+              "petrol (unknown)",
+              "diesel (unknown)",
+              "cng (unknown)",
+              "lpg (unknown)",
+              "electric (unknown)",
+              "hybrid (unknown)"
+            ],
+            "interp_A47": [
+              "percentage_points (interpretation)",
+              "relative (interpretation)"
+            ],
+            "interp_H3": [
+              "percentage_points (interpretation)",
+              "relative (interpretation)"
+            ],
+            "interp_H4": [
+              "percentage_points (interpretation)",
+              "relative (interpretation)"
+            ],
+            "interp_H6": [
+              "percentage_points (interpretation)",
+              "relative (interpretation)"
+            ],
+            "policy_type": [
+              "comprehensive (fact)"
+            ],
+            "rto_code": [
+              "UP16 (fact)"
+            ]
+          }
+        },
+        "citations": [
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 13,
+            "row": null,
+            "field": "Full Name of previous insurer",
+            "quote": "Full Name of previous insurer Reliance General Insurance Company Ltd."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 3,
+            "row": null,
+            "field": "Registered & Corporate Office",
+            "quote": "Reliance General Insurance Company Limited, 6th Floor, Oberoi Commerz"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 5,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 7,
+            "row": null,
+            "field": "Registered & Corporate Office",
+            "quote": "Registered & Corporate Office: Reliance General Insurance Company Limited, 6"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 9,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 10,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 11,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 12,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited."
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 14,
+            "row": null,
+            "field": "Reliance General Insurance Company Limited.",
+            "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
+          },
+          {
+            "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+            "kind": "xlsx",
+            "sheet": "Enabler, PO Guidelines & T&C",
+            "cells": "A47",
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "3.CPA is mandatoryfor all policies,Else 1% PO shall be deducted from the overall PO."
+          },
+          {
+            "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+            "kind": "xlsx",
+            "sheet": "Enabler, PO Guidelines & T&C",
+            "cells": "A47",
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "3.CPA is mandatoryfor all policies,Else 1% PO shall be deducted from the overall PO."
+          },
+          {
+            "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+            "kind": "xlsx",
+            "sheet": "PRIVATE CAR COMP, SAOD & STP",
+            "cells": "H3",
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "Payout for < 1000 CC, PO will be 5% lesser than the above Grid"
+          },
+          {
+            "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+            "kind": "xlsx",
+            "sheet": "PRIVATE CAR COMP, SAOD & STP",
+            "cells": "H3",
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "Payout for < 1000 CC, PO will be 5% lesser than the above Grid"
+          },
+          {
+            "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+            "kind": "xlsx",
+            "sheet": "PRIVATE CAR COMP, SAOD & STP",
+            "cells": "H4",
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "Standlone ZD policies 2.5%will be redused from the above Grid"
+          },
+          {
+            "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+            "kind": "xlsx",
+            "sheet": "PRIVATE CAR COMP, SAOD & STP",
+            "cells": "H4",
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "Standlone ZD policies 2.5%will be redused from the above Grid"
+          },
+          {
+            "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+            "kind": "xlsx",
+            "sheet": "PRIVATE CAR COMP, SAOD & STP",
+            "cells": "H6",
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "Addon Bundle (Tyre / RTI) if Sourced, 2.5% Additional Payout Shall be offered"
+          },
+          {
+            "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
+            "kind": "xlsx",
+            "sheet": "PRIVATE CAR COMP, SAOD & STP",
+            "cells": "H6",
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "Addon Bundle (Tyre / RTI) if Sourced, 2.5% Additional Payout Shall be offered"
+          }
+        ]
+      },
+      {
+        "order": 6,
+        "stage": "ambiguity",
+        "description": "7 distinct outcomes depending on ['fuel', 'interp_H3']",
+        "data": {
+          "candidates": [
+            {
+              "outcome": "rate",
+              "od": "17.5%",
+              "tp": "0%",
+              "reason": null,
+              "scenarios": 8
+            },
+            {
+              "outcome": "rate",
+              "od": "21.375%",
+              "tp": "0%",
+              "reason": null,
+              "scenarios": 8
+            },
+            {
+              "outcome": "rate",
+              "od": "5%",
+              "tp": "0%",
+              "reason": null,
+              "scenarios": 16
+            },
+            {
+              "outcome": "rate",
+              "od": "9.5%",
+              "tp": "0%",
+              "reason": null,
+              "scenarios": 16
+            },
+            {
+              "outcome": "undeterminable",
+              "od": "—",
+              "tp": "—",
+              "reason": "fuel 'cng' is not named in the column headers 'Petrol/Bifuel/Comp' / 'Diesel/EV/Comp'",
+              "scenarios": 16
+            },
+            {
+              "outcome": "undeterminable",
+              "od": "—",
+              "tp": "—",
+              "reason": "fuel 'hybrid' is not named in the column headers 'Petrol/Bifuel/Comp' / 'Diesel/EV/Comp'",
+              "scenarios": 16
+            },
+            {
+              "outcome": "undeterminable",
+              "od": "—",
+              "tp": "—",
+              "reason": "fuel 'lpg' is not named in the column headers 'Petrol/Bifuel/Comp' / 'Diesel/EV/Comp'",
+              "scenarios": 16
+            }
+          ]
+        },
+        "citations": []
+      },
+      {
+        "order": 7,
+        "stage": "result",
+        "description": "Status ambiguous: OD undetermined —, TP undetermined —",
+        "data": {},
+        "citations": []
+      }
+    ]
+  }
+}

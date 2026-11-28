@@ -1,0 +1,26 @@
+{
+  "document": "sample-policies/pvt-car-comprehensive-reliance.pdf",
+  "facts": {
+    "insurer": [{"value": "Reliance General Insurance Company Limited", "page": 2, "field": "header"}],
+    "previous_insurer": [{"value": "Reliance General Insurance Company Ltd.", "page": 13, "field": "44. Full Name of previous insurer"}],
+    "policy_type": [{"value": "comprehensive", "page": 2, "field": "title", "quote": "Reliance Private Car Package Policy- Schedule"}],
+    "vehicle_category": [{"value": "private_car", "page": 2, "field": "title", "quote": "Reliance Private Car Package Policy- Schedule"}],
+    "make": [{"value": "RENAULT", "page": 2, "field": "Make / Model & Variant"}],
+    "model": [{"value": "KWID 1.0 RXT O", "page": 2, "field": "Make / Model & Variant"}],
+    "fuel": {"missing": "fuel not stated: schedule (p2) has no fuel field; proposal Q23 (p11) unticked; CNG/LPG kit IDV 0.00"},
+    "cc": [{"value": 999, "page": 2, "field": "CC / HP"}],
+    "mfg_year": [{"value": 2020, "page": 2, "field": "Mfg. Month & Year", "quote": "OCT-2020"}],
+    "mfg_month": [{"value": 10, "page": 2, "field": "Mfg. Month & Year", "quote": "OCT-2020"}],
+    "registration_number": [{"value": "UP16CS5830", "page": 2, "field": "Registration No."}],
+    "rto_location": [{"value": "UTTAR PRADESH - Noida", "page": 2, "field": "RTO Location"}],
+    "ncb_percent": [{"value": "25", "page": 2, "field": "Deduct 25 % for NCB"}],
+    "od_premium": [{"value": "4714.00", "page": 2, "field": "TOTAL OWN DAMAGE PREMIUM"}],
+    "tp_premium": [{"value": "2519.00", "page": 2, "field": "TOTAL LIABILITY PREMIUM"}],
+    "net_premium": [{"value": "7233.00", "page": 2, "field": "TOTAL PACKAGE PREMIUM (Sec I + II + III)"}],
+    "gross_premium": [{"value": "8535.00", "page": 2, "field": "TOTAL PREMIUM PAYABLE"}],
+    "policy_start": [{"value": "2025-12-23", "page": 2, "field": "Period of Insurance", "quote": "From 00:00 Hrs on 23-Dec-2025"}],
+    "issue_date": [{"value": "2025-12-12", "page": 2, "field": "Tax Invoice No. & Date", "quote": "12 Dec 2025 06:00"}],
+    "addons": [{"value": ["Nil Depreciation", "Consumable Expenses", "Engine Protector", "Loss of Personal Belongings", "Key Protect cover", "Emergency Medical Assistance", "Assistance cover- 24/7 RSA"], "page": 2, "field": "Add on Cover/s Opted"}],
+    "cpa_opted": [{"value": true, "page": 2, "field": "Compulsory PA cover to Owner Driver", "quote": "375.00"}]
+  }
+}

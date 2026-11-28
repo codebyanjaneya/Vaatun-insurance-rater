@@ -1,0 +1,640 @@
+{
+  "engine_version": "0.1.0",
+  "document": "sample-policies/pvt-car-satp-go-digit.pdf",
+  "insurer_id": "go_digit",
+  "grid_source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+  "status": "resolved",
+  "od": {
+    "applicability": "not_applicable",
+    "rate_pct": null,
+    "premium_basis": null,
+    "note": "stand-alone TP policy has no OD component",
+    "citations": []
+  },
+  "tp": {
+    "applicability": "applicable",
+    "rate_pct": "29.5000",
+    "premium_basis": "not stated in the workbook ('Max CD2' column)",
+    "note": "'Max CD2' is labelled as a maximum",
+    "citations": [
+      {
+        "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+        "kind": "xlsx",
+        "sheet": "4W SATP",
+        "cells": "E293",
+        "page": null,
+        "row": null,
+        "field": null,
+        "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'} → Max CD2=29.5000"
+      }
+    ]
+  },
+  "grid_applicability": {
+    "status": "label_consistent",
+    "detail": "only a file-name period label only is available; it is consistent with the policy dates but does not establish applicability",
+    "windows": [
+      {
+        "start": "2026-03-01",
+        "end": "2026-03-31",
+        "basis": "file_label",
+        "citation": {
+          "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+          "kind": "xlsx",
+          "sheet": null,
+          "cells": null,
+          "page": null,
+          "row": null,
+          "field": "file name",
+          "quote": "Mar'26 (no effective date stated inside the 4W sheets)"
+        }
+      }
+    ],
+    "policy_dates": {
+      "issue_date": [
+        "2026-03-24"
+      ],
+      "policy_start": [
+        "2026-03-25"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "outcome": "rate",
+      "od": {
+        "applicability": "not_applicable",
+        "rate_pct": null,
+        "premium_basis": null,
+        "note": "stand-alone TP policy has no OD component",
+        "citations": []
+      },
+      "tp": {
+        "applicability": "applicable",
+        "rate_pct": "29.5000",
+        "premium_basis": "not stated in the workbook ('Max CD2' column)",
+        "note": "'Max CD2' is labelled as a maximum",
+        "citations": [
+          {
+            "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+            "kind": "xlsx",
+            "sheet": "4W SATP",
+            "cells": "E293",
+            "page": null,
+            "row": null,
+            "field": null,
+            "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'} → Max CD2=29.5000"
+          }
+        ]
+      },
+      "reason": null,
+      "assumptions": [
+        {}
+      ],
+      "trace": [
+        {
+          "order": 1,
+          "stage": "mapping",
+          "description": "RTO UP78 → 4WTP cluster 'UP_Bad'",
+          "data": {},
+          "citations": [
+            {
+              "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+              "kind": "xlsx",
+              "sheet": "4W  RTO",
+              "cells": "B1609:F1609",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "UP78 → {'4WTP': 'UP_Bad', '4W Package': 'UP', '4WSAOD': 'UP', 'PLR Cluster': 'UP_GOOD2'}"
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "stage": "mapping",
+          "description": "Cluster 'UP_Bad' matches 4W SATP cluster label(s) ['UP_Bad'] (case/space-insensitive; '/' labels list several clusters)",
+          "data": {},
+          "citations": [
+            {
+              "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+              "kind": "xlsx",
+              "sheet": "4W SATP",
+              "cells": "B289:F289",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "{'cluster': 'UP_Bad', 'segment': 'CNG', 'age': 'All'}"
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "stage": "lookup",
+          "description": "Segment for petrol 1086 cc: ['Petrol>1000']",
+          "data": {},
+          "citations": [
+            {
+              "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+              "kind": "xlsx",
+              "sheet": "4W SATP",
+              "cells": "B293:F293",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'}"
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "stage": "lookup",
+          "description": "4W SATP rate (Max CD2) = 29.5%",
+          "data": {},
+          "citations": [
+            {
+              "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+              "kind": "xlsx",
+              "sheet": "4W SATP",
+              "cells": "E293",
+              "page": null,
+              "row": null,
+              "field": null,
+              "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'} → Max CD2=29.5000"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fact_issues": [
+    {
+      "field": "mfg_year",
+      "kind": "invalid",
+      "detail": "Year of Mfg printed as '0001-01-01' (invalid placeholder); Year of Regn 2019 is not a manufacture date",
+      "citations": []
+    }
+  ],
+  "decisive_unknowns": [],
+  "clarifications": [],
+  "unresolved_interpretations": [],
+  "warnings": [],
+  "confidence": {
+    "level": "medium",
+    "explanation": [
+      "grid applicability not established: only a file-name period label only is available; it is consistent with the policy dates but does not establish applicability",
+      "1 non-decisive fact issue(s) recorded"
+    ]
+  },
+  "trace": [
+    {
+      "order": 1,
+      "stage": "facts",
+      "description": "Received policy facts for sample-policies/pvt-car-satp-go-digit.pdf",
+      "data": {
+        "facts": {
+          "insurer": [
+            "Go Digit General Insurance Ltd."
+          ],
+          "previous_insurer": [
+            "Go Digit General Insurance Limited"
+          ],
+          "policy_type": [
+            "satp"
+          ],
+          "vehicle_category": [
+            "private_car"
+          ],
+          "make": [
+            "HYUNDAI"
+          ],
+          "model": [
+            "SANTRO NEW/1.1MT CORPORATE"
+          ],
+          "fuel": [
+            "petrol"
+          ],
+          "cc": [
+            1086
+          ],
+          "registration_number": [
+            "UP78FZ1372"
+          ],
+          "rto_location": [
+            "Kanpur Nagar,UTTAR PRADESH"
+          ],
+          "tp_premium": [
+            "3466.00"
+          ],
+          "net_premium": [
+            "3466.00"
+          ],
+          "gross_premium": [
+            "4089.88"
+          ],
+          "policy_start": [
+            "2026-03-25"
+          ],
+          "issue_date": [
+            "2026-03-24"
+          ],
+          "addons": [
+            []
+          ],
+          "cpa_opted": [
+            false
+          ]
+        }
+      },
+      "citations": [
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 1,
+          "row": null,
+          "field": "header",
+          "quote": null
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 2,
+          "row": null,
+          "field": "Previous Insurer",
+          "quote": null
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 1,
+          "row": null,
+          "field": "header",
+          "quote": "Digit Private Car Liability Only Policy"
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 1,
+          "row": null,
+          "field": "header",
+          "quote": "Digit Private Car Liability Only Policy"
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 1,
+          "row": null,
+          "field": "Make",
+          "quote": null
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 1,
+          "row": null,
+          "field": "Model/Vehicle Variant (Sub-Type)",
+          "quote": null
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 1,
+          "row": null,
+          "field": "Fuel Type",
+          "quote": "Petrol"
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 1,
+          "row": null,
+          "field": "Cubic Capacity",
+          "quote": "1086 CC"
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 1,
+          "row": null,
+          "field": "Vehicle Registration No.",
+          "quote": null
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 1,
+          "row": null,
+          "field": "RTO Location",
+          "quote": null
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 2,
+          "row": null,
+          "field": "Net Premium",
+          "quote": null
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 2,
+          "row": null,
+          "field": "Net Premium",
+          "quote": null
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 2,
+          "row": null,
+          "field": "Final Premium",
+          "quote": null
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 1,
+          "row": null,
+          "field": "Period of Policy",
+          "quote": "From 25-Mar-2026 00:00:01"
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 1,
+          "row": null,
+          "field": "Policy Issue Date",
+          "quote": null
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 2,
+          "row": null,
+          "field": "Addon Premium",
+          "quote": "0.00"
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 2,
+          "row": null,
+          "field": "PA cover for Owner-Driver",
+          "quote": "--"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "stage": "validation",
+      "description": "1 fact issue(s) recorded",
+      "data": {
+        "issues": [
+          {
+            "field": "mfg_year",
+            "kind": "invalid",
+            "detail": "Year of Mfg printed as '0001-01-01' (invalid placeholder); Year of Regn 2019 is not a manufacture date"
+          }
+        ]
+      },
+      "citations": []
+    },
+    {
+      "order": 3,
+      "stage": "routing",
+      "description": "Insurer 'Go Digit General Insurance Ltd.' → Go Digit General Insurance grid",
+      "data": {
+        "insurer_id": "go_digit"
+      },
+      "citations": [
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 1,
+          "row": null,
+          "field": "header",
+          "quote": null
+        },
+        {
+          "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+          "kind": "xlsx",
+          "sheet": null,
+          "cells": null,
+          "page": null,
+          "row": null,
+          "field": null,
+          "quote": "sha256 6efb7ca43e7dae72…"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "stage": "grid_validity",
+      "description": "Grid applicability: label_consistent — only a file-name period label only is available; it is consistent with the policy dates but does not establish applicability",
+      "data": {
+        "windows": [
+          {
+            "start": "2026-03-01",
+            "end": "2026-03-31",
+            "basis": "file_label"
+          }
+        ],
+        "policy_dates": {
+          "issue_date": [
+            "2026-03-24"
+          ],
+          "policy_start": [
+            "2026-03-25"
+          ]
+        }
+      },
+      "citations": [
+        {
+          "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+          "kind": "xlsx",
+          "sheet": null,
+          "cells": null,
+          "page": null,
+          "row": null,
+          "field": "file name",
+          "quote": "Mar'26 (no effective date stated inside the 4W sheets)"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "stage": "enumeration",
+      "description": "Evaluating 1 scenario(s) over decisive dimensions",
+      "data": {
+        "dimensions": {
+          "age": [
+            "None (unknown)"
+          ],
+          "business_type": [
+            "renewal (derived)"
+          ],
+          "cc": [
+            "1086 (fact)"
+          ],
+          "fuel": [
+            "petrol (fact)"
+          ],
+          "policy_type": [
+            "satp (fact)"
+          ],
+          "rto_code": [
+            "UP78 (fact)"
+          ]
+        }
+      },
+      "citations": [
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 2,
+          "row": null,
+          "field": "Previous Insurer",
+          "quote": null
+        },
+        {
+          "source": "sample-policies/pvt-car-satp-go-digit.pdf",
+          "kind": "policy",
+          "sheet": null,
+          "cells": null,
+          "page": 1,
+          "row": null,
+          "field": "header",
+          "quote": null
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "stage": "mapping",
+      "description": "RTO UP78 → 4WTP cluster 'UP_Bad'",
+      "data": {},
+      "citations": [
+        {
+          "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+          "kind": "xlsx",
+          "sheet": "4W  RTO",
+          "cells": "B1609:F1609",
+          "page": null,
+          "row": null,
+          "field": null,
+          "quote": "UP78 → {'4WTP': 'UP_Bad', '4W Package': 'UP', '4WSAOD': 'UP', 'PLR Cluster': 'UP_GOOD2'}"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "stage": "mapping",
+      "description": "Cluster 'UP_Bad' matches 4W SATP cluster label(s) ['UP_Bad'] (case/space-insensitive; '/' labels list several clusters)",
+      "data": {},
+      "citations": [
+        {
+          "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+          "kind": "xlsx",
+          "sheet": "4W SATP",
+          "cells": "B289:F289",
+          "page": null,
+          "row": null,
+          "field": null,
+          "quote": "{'cluster': 'UP_Bad', 'segment': 'CNG', 'age': 'All'}"
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "stage": "lookup",
+      "description": "Segment for petrol 1086 cc: ['Petrol>1000']",
+      "data": {},
+      "citations": [
+        {
+          "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+          "kind": "xlsx",
+          "sheet": "4W SATP",
+          "cells": "B293:F293",
+          "page": null,
+          "row": null,
+          "field": null,
+          "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'}"
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "stage": "lookup",
+      "description": "4W SATP rate (Max CD2) = 29.5%",
+      "data": {},
+      "citations": [
+        {
+          "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+          "kind": "xlsx",
+          "sheet": "4W SATP",
+          "cells": "E293",
+          "page": null,
+          "row": null,
+          "field": null,
+          "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'} → Max CD2=29.5000"
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "stage": "result",
+      "description": "Status resolved: OD not_applicable —, TP applicable 29.5%",
+      "data": {},
+      "citations": [
+        {
+          "source": "raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx",
+          "kind": "xlsx",
+          "sheet": "4W SATP",
+          "cells": "E293",
+          "page": null,
+          "row": null,
+          "field": null,
+          "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'} → Max CD2=29.5000"
+        }
+      ]
+    }
+  ]
+}

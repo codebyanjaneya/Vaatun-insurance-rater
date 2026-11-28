@@ -1,0 +1,25 @@
+{
+  "document": "sample-policies/pvt-car-satp-tata-aig.pdf",
+  "facts": {
+    "insurer": [{"value": "TATA AIG GENERAL INSURANCE COMPANY LIMITED", "page": 1, "field": "footer"}],
+    "previous_insurer": [{"value": "TATA AIG GENERAL INSURANCE CO.LTD.", "page": 11, "field": "Previous Insurance Details · Name of the Insurer"}],
+    "policy_type": [{"value": "satp", "page": 1, "field": "header", "quote": "Auto Secure - Liability Only Policy"}],
+    "vehicle_category": [{"value": "private_car", "page": 11, "field": "3. Vehicle Details", "quote": "MARUTI / ZEN ESTILO / LXI CNG / HATCH BACK"}],
+    "make": [{"value": "MARUTI", "page": 4, "field": "Make / Model / Variant"}],
+    "model": [{"value": "ZEN ESTILO", "page": 4, "field": "Make / Model / Variant"}],
+    "variant": [{"value": "LXI CNG", "page": 4, "field": "Make / Model / Variant"}],
+    "fuel": [
+      {"value": "cng", "page": 4, "field": "Fuel Type", "quote": "CNG"},
+      {"value": "cng", "page": 11, "field": "5. Fuel Type", "quote": "CNG"}
+    ],
+    "cc": [{"value": 998, "page": 4, "field": "CC/KW"}],
+    "mfg_year": [{"value": 2011, "page": 4, "field": "Mfg. Year"}],
+    "registration_number": [{"value": "DL 9C AB 2893", "page": 4, "field": "Registration No."}],
+    "rto_location": [{"value": "DELHI", "page": 4, "field": "Zone Details · RTO Location"}],
+    "tp_premium": [{"value": "2154", "page": 5, "field": "Total Liability Premium (A)"}],
+    "net_premium": [{"value": "2154", "page": 5, "field": "Net Premium (B)"}],
+    "gross_premium": [{"value": "2542", "page": 5, "field": "Total Policy Premium"}],
+    "policy_start": [{"value": "2026-04-01", "page": 1, "field": "Third-Party Cover · Valid From", "quote": "01/04/2026 (00:00 Hrs)"}],
+    "cpa_opted": [{"value": false, "page": 11, "field": "CPA Cover, if not opted", "quote": "No, Have standalone CPA >= 15 L"}]
+  }
+}

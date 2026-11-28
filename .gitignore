@@ -1,0 +1,58 @@
+# Private developer notes — never commit
+.project-context/
+
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+.claude/settings.local.json
+
+# Uploaded policies and runtime artifacts
+uploads/
+runtime/
+storage/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---------------------------------------------------------------- release privacy
+# private project context / handoff notes
+CONTEXT.md
+# raw model responses of the real extraction runs (public deliverable: docs/sample-analyses/)
+docs/extraction-results/
+# supplied challenge bundle (policy PDFs + rate grids): no confirmed public-redistribution permission.
+# Place the starter bundle at this path locally / on the host (see README "Challenge bundle").
+insurance-rater-agent-challenge/
+# local Supabase CLI state, dumps, screenshots, temporary files
+supabase/.temp/
+supabase/.branches/
+*.dump
+*.sql.gz
+*.png
+!web/public/**/*.png
+*.tsbuildinfo
+.next/
+node_modules/
+.pytest_cache/
+patch_*.py
+# coding-agent configuration files (development tooling, not part of the product)
+AGENTS.md
+CLAUDE.md
+.claude/

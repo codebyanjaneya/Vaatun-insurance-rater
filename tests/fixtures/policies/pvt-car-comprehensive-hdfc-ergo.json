@@ -1,0 +1,27 @@
+{
+  "document": "sample-policies/pvt-car-comprehensive-hdfc-ergo.pdf",
+  "facts": {
+    "insurer": [{"value": "HDFC ERGO General Insurance Company Limited", "page": 1, "field": "header"}],
+    "previous_insurer": [{"value": "TATA AIG GENERAL INSURANCE CO.LTD.", "page": 1, "field": "Previous Policy No. / Valid", "quote": "29/03/2025 to 28/03/2026 of TATA AIG GENERAL INSURANCE CO.LTD."}],
+    "policy_type": [{"value": "comprehensive", "page": 1, "field": "title", "quote": "PRIVATE CAR COMPREHENSIVE POLICY"}],
+    "vehicle_category": [{"value": "private_car", "page": 1, "field": "title", "quote": "PRIVATE CAR COMPREHENSIVE POLICY"}],
+    "make": [{"value": "MAHINDRA", "page": 1, "field": "Make"}],
+    "model": [{"value": "BOLERO NEO-N10 (R)", "page": 1, "field": "Model"}],
+    "fuel": {"missing": "fuel type is not printed on the schedule (page 1) or the proposal form (page 3)"},
+    "cc": [{"value": 1493, "page": 1, "field": "Cubic Capacity /Watts"}],
+    "mfg_year": [{"value": 2023, "page": 1, "field": "Year of Manufacture"}],
+    "registration_number": [{"value": "HR-26-FB-8239", "page": 1, "field": "Registration No"}],
+    "rto_location": [{"value": "GURGAON", "page": 1, "field": "RTO"}],
+    "ncb_percent": [
+      {"value": "25", "page": 1, "field": "NCB", "quote": "25%"},
+      {"value": "35", "page": 1, "field": "Less: No Claim Bonus (35%)", "quote": "852 on basic OD 2433"}
+    ],
+    "od_premium": [{"value": "8053", "page": 1, "field": "Net Own Damage Premium (a)"}],
+    "tp_premium": [{"value": "3816", "page": 1, "field": "Net Liability Premium (b)"}],
+    "net_premium": [{"value": "11869", "page": 1, "field": "Total Package Premium (a+b)"}],
+    "gross_premium": [{"value": "14005", "page": 1, "field": "Total Premium"}],
+    "policy_start": [{"value": "2026-03-29", "page": 1, "field": "Period of Insurance", "quote": "From 29 Mar, 2026 00:01 hrs"}],
+    "issue_date": [{"value": "2026-03-26", "page": 1, "field": "Issuance Date"}],
+    "addons": [{"value": ["Zero Depreciation", "Engine and Gear box Protection", "Cost of Consumables", "Return to Invoice", "Emergency Assistance Wider", "Loss of Personal Belonging", "Enhanced Roadside Assistance Cover"], "page": 1, "field": "Add on Coverages"}]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "document": "sample-policies/pvt-car-satp-go-digit.pdf",
+  "facts": {
+    "insurer": [{"value": "Go Digit General Insurance Ltd.", "page": 1, "field": "header"}],
+    "previous_insurer": [{"value": "Go Digit General Insurance Limited", "page": 2, "field": "Previous Insurer"}],
+    "policy_type": [{"value": "satp", "page": 1, "field": "header", "quote": "Digit Private Car Liability Only Policy"}],
+    "vehicle_category": [{"value": "private_car", "page": 1, "field": "header", "quote": "Digit Private Car Liability Only Policy"}],
+    "make": [{"value": "HYUNDAI", "page": 1, "field": "Make"}],
+    "model": [{"value": "SANTRO NEW/1.1MT CORPORATE", "page": 1, "field": "Model/Vehicle Variant (Sub-Type)"}],
+    "fuel": [{"value": "petrol", "page": 1, "field": "Fuel Type", "quote": "Petrol"}],
+    "cc": [{"value": 1086, "page": 1, "field": "Cubic Capacity", "quote": "1086 CC"}],
+    "mfg_year": {"missing": "Year of Mfg printed as '0001-01-01' (invalid placeholder); Year of Regn 2019 is not a manufacture date"},
+    "registration_number": [{"value": "UP78FZ1372", "page": 1, "field": "Vehicle Registration No."}],
+    "rto_location": [{"value": "Kanpur Nagar,UTTAR PRADESH", "page": 1, "field": "RTO Location"}],
+    "tp_premium": [{"value": "3466.00", "page": 2, "field": "Net Premium"}],
+    "net_premium": [{"value": "3466.00", "page": 2, "field": "Net Premium"}],
+    "gross_premium": [{"value": "4089.88", "page": 2, "field": "Final Premium"}],
+    "policy_start": [{"value": "2026-03-25", "page": 1, "field": "Period of Policy", "quote": "From 25-Mar-2026 00:00:01"}],
+    "issue_date": [{"value": "2026-03-24", "page": 1, "field": "Policy Issue Date"}],
+    "addons": [{"value": [], "page": 2, "field": "Addon Premium", "quote": "0.00"}],
+    "cpa_opted": [{"value": false, "page": 2, "field": "PA cover for Owner-Driver", "quote": "--"}]
+  }
+}
