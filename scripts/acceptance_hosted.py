@@ -34,7 +34,10 @@ def http(method: str, url: str, headers=None, body=None):
     try:
         with urllib.request.urlopen(req, timeout=30, context=ssl.create_default_context()) as r:
             raw = r.read()
-            return r.status, (json.loads(raw) if raw else None), dict(r.headers)
+            try:
+                return r.status, (json.loads(raw) if raw else None), dict(r.headers)
+            except ValueError:                       # e.g. an empty or plain-text CORS preflight answer
+                return r.status, None, dict(r.headers)
     except urllib.error.HTTPError as e:
         raw = e.read()
         try:
