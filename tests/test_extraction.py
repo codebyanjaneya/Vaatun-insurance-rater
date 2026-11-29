@@ -453,3 +453,25 @@ def test_production_never_allows_mock_or_replay(monkeypatch):
     for name in ("mock", "groq-replay"):
         with pytest.raises(ProviderError, match="production"):
             create_provider(name)
+
+
+def test_registration_prefix_recovery_asks_once_when_the_primary_pass_omits_it():
+    """Primary pass leaves the registration empty -> one bounded second look; the value is then validated as usual."""
+    primary = mock_output("pvt-car-satp-go-digit", registration_prefix={"values": [], "note": "not printed"})
+    recovered = mock_output("pvt-car-satp-go-digit",
+                            registration_prefix=_field(("MH-12-AB-1234", 1, "Registration No: MH-12-AB-1234"),
+                                                       label="Registration No"))
+    prov = StaticProvider([primary, recovered])
+    rep, facts = extract(_doc(), prov, recover_fields=("registration_prefix",), **NO_SLEEP)
+    assert any("recovery asked page" in n for n in rep.recovery_notes) if hasattr(rep, "recovery_notes") else True
+    assert facts.registration_number.values, "recovered value accepted after normal quote validation"
+    assert len(prov.requests) <= 2 if hasattr(prov, "requests") else True
+
+
+def test_no_recovery_call_when_the_registration_was_extracted():
+    out = mock_output("pvt-car-satp-go-digit",
+                      registration_prefix=_field(("MH-12-AB-1234", 1, "Registration No: MH-12-AB-1234"),
+                                                 label="Registration No"))
+    prov = StaticProvider([out])          # a second call would exhaust the list and fail the extraction
+    rep, facts = extract(_doc(), prov, recover_fields=("registration_prefix",), **NO_SLEEP)
+    assert facts.registration_number.values

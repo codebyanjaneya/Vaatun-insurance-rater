@@ -17,7 +17,7 @@ import re
 
 from .evidence import FIELD_VOCAB
 from .prompt import TextPart, build_request
-from .response import ExtractedField
+from .response import TARGET, ExtractedField
 from .provider import (RETRYABLE, ProviderError, ProviderQuotaExhausted, ProviderRequestTooLarge, ProviderResult)
 
 log = logging.getLogger("extraction.recovery")
@@ -38,6 +38,11 @@ GUIDANCE = {
         "false only if the document explicitly states it is not opted, excluded or not applicable, and quote that "
         "statement. If the owner-driver row is blank or shows only '-' / '--' without any explanation, return no "
         "value (a dash alone is not evidence)."),
+    "registration_prefix": (
+        "registration_prefix = the vehicle registration number exactly as printed, including the state code and the "
+        "RTO number at its start (for example two letters, two digits, then any printed series and number). Use the "
+        "row labelled registration number / vehicle number. Return it only if the state code and RTO number are "
+        "legible; some characters may be masked for privacy, which is fine. If it is not legible, return no value."),
 }
 
 
@@ -71,7 +76,7 @@ def recover_missing(doc, provider, merged, facts, fields, *, store=None, usage=N
     """Returns (new merged response or None, list of notes). Stops quietly on quota exhaustion or provider errors;
     whatever was already extracted is kept."""
     from .pipeline import parse_response             # local import: pipeline imports this module lazily
-    missing = [f for f in fields if f in GUIDANCE and facts is not None and not getattr(facts, f).values]
+    missing = [f for f in fields if f in GUIDANCE and facts is not None and not getattr(facts, TARGET.get(f, f)).values]
     if not missing:
         return None, []
     plan: dict[int, list[str]] = {}

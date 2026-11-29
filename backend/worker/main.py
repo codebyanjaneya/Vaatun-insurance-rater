@@ -211,7 +211,7 @@ def main(argv: list[str] | None = None):
         sys.exit(0)
 
     # mock (local dev): nothing leaves the machine and the mock ignores the pages, so skip local OCR/redaction
-    extract_kw = {"privacy": "none"} if provider.name == "mock" else {}
+    extract_kw = {"privacy": "none"} if provider.name == "mock" else {"recover_fields": ("registration_prefix",)}
     if getattr(provider, "report_name", "") == "groq-replay":
         from extraction.recovery import GUIDANCE
         extract_kw = {"recover_fields": tuple(GUIDANCE)}   # replay the saved recovery results too (cache-only)
