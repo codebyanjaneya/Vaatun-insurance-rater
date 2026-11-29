@@ -245,3 +245,5 @@ Known limitations: a failed upload has no Delete button in the UI (only complete
 local file on the single instance (append-only, survives redeploys of the application directory, not instance loss);
 the speed targets were not demonstrated beyond the measured hosted gain on Reliance; Anthropic ZDR and Console limits are
 unverified.
+
+**Account isolation (hosted).** Account isolation (hosted, `scripts/acceptance_hosted.py`, two real accounts): 22 of 22 checks passed: no/garbage token 401; the other account gets 404 (never 403) for document, file link, job and analysis of every document; CORS allows only the app origin
