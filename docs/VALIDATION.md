@@ -1,8 +1,8 @@
 # Validation report
 
 All results below come from local runs on 2026-11-29 (final regression run, after the worker-operations and export work): Windows 11, Python 3.14, Node 24, the local Supabase CLI
-stack in Docker, and a throwaway Postgres 16 container for the backend tests. Nothing here was run on a hosted
-deployment. **Hosted testing is pending.**
+stack in Docker, and a throwaway Postgres 16 container for the backend tests. Sections 1-7 were not run on a hosted
+deployment; the hosted run is section 8 (EC2 + Vercel + Supabase, live Claude extraction).
 
 This report does not claim perfect extraction accuracy, full accessibility compliance or production readiness.
 
@@ -136,5 +136,38 @@ reproduced supplied grid content; the fixtures are checked against the grids by 
 - Hosted deployment and the hosted acceptance checklist ([DEPLOYMENT.md](DEPLOYMENT.md) §10), including redeploy
   persistence.
 - The owner's decision on enabling external processing of reviewer uploads (`ALLOW_EXTERNAL_UPLOADS` plus account
-  approval), and Groq Zero Data Retention.
+  approval), and the provider's data retention (Groq Zero Data Retention; for Claude, an Anthropic ZDR agreement for
+  the key's organization, which is not assumed).
 - Reviewer account provisioning and private credential handoff.
+
+## 8. Hosted validation (EC2 + Vercel + Supabase, Claude `claude-opus-5-5`, 2026-11-29)
+
+All four supplied samples were uploaded through the hosted frontend and processed by the EC2 worker with live
+extraction (no cache, no replay). Estimated costs use list prices ($4 / $20 per million input / output tokens); the
+Anthropic Console is the authority for billing.
+
+| Policy | Result | Calls | Input / output tokens | Est. cost |
+|---|---|---|---|---|
+| Go Digit SATP | **resolved**: TP 29.5% (`4W SATP!E293`), OD not applicable, medium | 1 | 7,071 / 1,936 | $0.067 |
+| Tata AIG SATP | **resolved**: TP 38% (`Pvtcar!V511`), OD not applicable, medium | 2 | 19,850 / 2,566 | $0.131 |
+| HDFC ERGO comprehensive | **ambiguous**, low: 5 candidates (OD 15% / 17.5%, whole-package or OD-only reading, plus broker-aggregate undeterminable), same as section 2 | 1 | 9,925 / 2,442 | $0.089 |
+| Reliance comprehensive | **ambiguous**, low: fuel clarification offered; OD 17.5% / 21.375% (petrol) or 5% / 9.5% (diesel) by the `H3` reading, TP not payable (grid note `H2`: payout on OD premium); an extra stand-alone-TP candidate appears because the file also prints a "Liability Only Policy" heading on page 12 | 3 | 35,483 / 5,055 | $0.243 |
+
+Findings of the hosted run (all fixed in this change set unless stated):
+
+- **OCR dependency:** `rapidocr_onnxruntime>=1.3` installed 1.4.4, which lacks the attributes the code tunes; the OCR
+  stage crashed on every attempt. Pinned to 1.2.3 (the only release with those attributes and without a Python upper
+  bound); `pip install -e ".[backend,test]"` also failed on a clean venv (no build/package configuration) and was fixed.
+- **Registration prefix clipped by redaction:** the mask over a registration series was positioned by character-width
+  interpolation and cut `UP78` to `UP7` (Go Digit: no RTO code, so only an ambiguous result). Fixed by starting the mask
+  at the lowest-ink column near the estimate; a first version of the fix clipped `HR-26` to `HR-2` on the HDFC sample
+  and was narrowed (regression tests added for both).
+- **Text-layer pages leaked an address and ID values** (only regex patterns and known names were masked; image pages
+  were fine): label-based masking of addresses and of engine/chassis/policy/proposal numbers was added for text pages.
+- **Field accuracy vs the verified fixtures** (22 fields x 4 policies): Claude 65 correct / 2 partial / 3 wrong /
+  1 missing; the earlier saved Groq artifacts 70 correct / 1 missing. Claude's misses are granularity (model name
+  without variant, RTO location without state) and Reliance's conflicting policy-type, add-on and issue-date reads;
+  none changes a rating. The two columns come from different environments and are not a controlled comparison.
+- **Not covered by this report:** the local Supabase-stack tests (Docker was unavailable), live-provider E2E tests,
+  account isolation on the hosted system (script prepared: `scripts/acceptance_hosted.py`), and any document that is
+  not one of the four samples or the synthetic unseen policy.

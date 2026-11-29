@@ -6,11 +6,11 @@ from pathlib import Path
 import secrets
 from dataclasses import dataclass, field
 
-CONSENT_VERSION = "2026-11-28.1"
+CONSENT_VERSION = "2026-11-29.1"
 CONSENT_TEXT = (
     "I confirm that this PDF is a synthetic or de-identified motor policy that I am authorised to upload. "
     "I understand that it is stored privately until I delete it; that pages may be redacted locally and then sent "
-    "to an external AI provider (Groq, United States) for fact extraction only if the operator has authorised "
+    "to an external AI provider (Claude by Anthropic, United States) for fact extraction only if the operator has authorised "
     "external processing for my account; and that commission rates are computed deterministically from the "
     "supplied rate files."
 )

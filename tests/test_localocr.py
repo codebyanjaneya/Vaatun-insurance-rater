@@ -169,3 +169,52 @@ def test_label_value_mask_starts_before_the_value_when_ocr_merges_words():
     [box] = [b for why, b in find_masks([ln], [], 1240) if why.startswith("value of")]
     cw = (ln.x1 - ln.x0) / len(text)
     assert box[0] <= ln.x0 + cw * text.index("TEST")            # first letter of the value is covered
+
+def _registration_page(box_error_px: int):
+    """Light-gray 'UP78FZ1372' on white (as printed on the Go Digit sample) and an OCR line whose box is slightly
+    too narrow, which makes the character-width interpolation put the mask start inside the '8'."""
+    import cv2
+    import numpy as np
+    text, font, scale, thick = "UP78FZ1372", cv2.FONT_HERSHEY_SIMPLEX, 0.9, 2
+    img = np.full((70, 420, 3), 255, np.uint8)
+    org = (20, 45)
+    cv2.putText(img, text, org, font, scale, (205, 205, 205), thick, cv2.LINE_AA)
+    (w_all, h), _ = cv2.getTextSize(text, font, scale, thick)
+    prefix_only = np.full_like(img, 255)
+    cv2.putText(prefix_only, "UP78", org, font, scale, (205, 205, 205), thick, cv2.LINE_AA)
+    prefix_last_ink = int(np.flatnonzero((prefix_only < 250).any(axis=(0, 2))).max())
+    ink_cols = np.flatnonzero((img < 250).any(axis=(0, 2)))
+    series_first_ink = int(ink_cols[ink_cols > prefix_last_ink][0])
+    ln = OcrLine(text, org[0], org[1] - h, org[0] + w_all - box_error_px, org[1] + 4)
+    return img, ln, prefix_last_ink, series_first_ink
+
+
+@pytest.mark.parametrize("box_error_px", [0, 4, 8])
+def test_registration_mask_starts_in_the_real_gap_not_at_an_interpolated_guess(box_error_px):
+    img, ln, prefix_last_ink, series_first_ink = _registration_page(box_error_px)
+    [box] = [b for why, b in find_masks([ln], [], 420, img) if why == "registration suffix"]
+    assert box[0] > prefix_last_ink, "the kept prefix must not be clipped ('UP78' -> 'UP7')"
+    assert box[0] <= series_first_ink, "the series must be covered from its first character"
+
+
+def test_registration_mask_without_an_image_keeps_the_interpolated_estimate():
+    _, ln, _, _ = _registration_page(0)
+    assert [b for why, b in find_masks([ln], [], 420) if why == "registration suffix"]
+
+def test_registration_mask_never_moves_into_the_prefix_for_a_hyphenated_mark_with_touching_glyphs():
+    """Production case (HDFC sample): 'HR-26-FB-8239' in small print where '6' touches the hyphen. The only blank
+    column near the boundary is between the digits '2' and '6'; choosing it would clip 'HR-26' to 'HR-2'."""
+    import cv2
+    import numpy as np
+    text, font, scale, thick = "HR-26-FB-8239", cv2.FONT_HERSHEY_SIMPLEX, 0.5, 1
+    img = np.full((50, 300, 3), 255, np.uint8)
+    org = (20, 30)
+    cv2.putText(img, text, org, font, scale, (190, 190, 190), thick, cv2.LINE_AA)
+    (w_all, h), _ = cv2.getTextSize(text, font, scale, thick)
+    prefix_only = np.full_like(img, 255)
+    cv2.putText(prefix_only, "HR-26", org, font, scale, (190, 190, 190), thick, cv2.LINE_AA)
+    prefix_last_ink = int(np.flatnonzero((prefix_only < 250).any(axis=(0, 2))).max())
+    ln = OcrLine(text, org[0], org[1] - h, org[0] + w_all, org[1] + 3)
+    [box] = [b for why, b in find_masks([ln], [], 300, img) if why == "registration suffix"]
+    assert box[0] > prefix_last_ink
+

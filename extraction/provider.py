@@ -49,6 +49,11 @@ class ProviderQuotaExhausted(ProviderError):
         self.retry_after = retry_after
 
 
+class ProviderBudgetExceeded(ProviderError):
+    """A spending limit (per document or lifetime) would be exceeded by the next call: it is refused BEFORE any
+    request is sent, and retrying cannot help. Message names the limit, never document text."""
+
+
 class ProviderRequestTooLarge(ProviderError):
     """Request exceeds a per-request or per-minute token limit; must be split, not retried."""
 
@@ -160,8 +165,14 @@ def _groq():
     return GroqProvider.from_env()
 
 
+def _claude():
+    from .claude_provider import ClaudeProvider
+    return ClaudeProvider.from_env()
+
+
 # Approved providers: name -> factory reading configuration from the environment.
-PROVIDERS: dict[str, object] = {"groq": _groq, "anthropic": _anthropic, "mock": _mock, "groq-replay": _replay}
+PROVIDERS: dict[str, object] = {"groq": _groq, "anthropic": _anthropic, "claude": _claude, "mock": _mock,
+                                "groq-replay": _replay}
 
 
 def create_provider(name: str) -> VisionProvider:

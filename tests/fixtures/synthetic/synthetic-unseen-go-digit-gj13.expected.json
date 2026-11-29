@@ -1,0 +1,16 @@
+{
+  "document": "synthetic-unseen-go-digit-gj13.pdf",
+  "insurer": "go_digit",
+  "rto_code": "GJ13",
+  "cluster": "Guj_Bad",
+  "segment": "Petrol>1000",
+  "age_years": 11.79,
+  "age_bucket": ">10",
+  "grid_cell": "E93",
+  "grid_value": 0.475,
+  "tp_rate_pct": 47.5,
+  "od_applicability": "not_applicable",
+  "tp_applicability": "applicable",
+  "status": "resolved",
+  "grid_file": "Large Insurance Brokers Mar'26 - Shared.xlsx"
+}

@@ -16,6 +16,36 @@ automatically when the worker runs again.
 
 This is an independent recruitment challenge submission, not an official Vaatun product.
 
+## 0. Current production deployment (EC2 + Claude)
+
+The table above is the original zero-budget plan. The deployment actually in use (2026-11-29) differs as follows; the
+sections below remain accurate for Supabase and Vercel and are otherwise kept for reference.
+
+| Part | Where |
+|---|---|
+| Frontend | Vercel (unchanged), `NEXT_PUBLIC_API_BASE_URL=https://<ec2-ip>` |
+| API **and** worker | One AWS EC2 instance (Ubuntu 24.04, 2 vCPU, 8 GiB) as two systemd units (`vaatun-api` on 127.0.0.1:8000, `vaatun-worker`), no Render, no laptop worker. nginx terminates TLS with a Let's Encrypt **IP-address** certificate (short-lived, renewed by a systemd timer) |
+| Extraction | Claude (`RATER_PROVIDER=claude`, `claude-opus-5-5`) instead of Groq |
+| Install | `pip install -e ".[backend]"` in a Python 3.12 venv (`rapidocr_onnxruntime` is pinned to 1.2.3: later releases rename the attributes `extraction/localocr.py` tunes and require Python < 3.13) |
+
+Claude worker settings (`/etc/vaatun/worker.env`, never in Git): `RATER_PROVIDER=claude`, `ANTHROPIC_API_KEY`,
+optional `ANTHROPIC_MODEL`. Do **not** put the key in the API environment.
+
+**Spending limits (enforced in code, before each request).** Every call first reserves its worst case (estimated input
+plus the full `max_tokens` output) and is refused if it would break a limit; the actual cost is then written to an
+append-only ledger (`runtime/anthropic-spend.jsonl`) that survives restarts. Defaults: **$0.75 per document**
+(`ANTHROPIC_MAX_DOCUMENT_USD`), **$3.00 per rolling 24 h** (`ANTHROPIC_DAILY_BUDGET_USD`; reaching it pauses the queue
+like a provider quota and resumes by itself), **$10.00 lifetime** (`ANTHROPIC_TOTAL_BUDGET_USD`), output capped at 8,000
+tokens per call. A model with no known price is refused (a zero price would defeat the limits). These limits protect
+against bugs and runaway reprocessing; the hard backstop is the spend limit and credit balance in the Anthropic
+Console, which only the account owner can set. Seed the ledger with any spend made before it existed.
+
+**Data retention is provider-specific.** Anthropic Zero Data Retention is an agreement per organization (it is not the
+default and does not carry over from Groq); it must be confirmed for the account that owns the API key, and some models
+require 30-day retention. Until that is confirmed, process only synthetic or de-identified documents (the consent text
+says so and names the provider), keep `ALLOW_EXTERNAL_UPLOADS=0` and do not enable `external_processing_allowed` for
+real customers.
+
 ## 1. Supabase
 
 1. Create a project (a region close to the users, e.g. Mumbai).

@@ -317,6 +317,9 @@ def extract(doc: Document, provider: VisionProvider, *, privacy: PrivacyMode = "
     usage = Usage(pages_total=doc.page_count)
     meta = log_safe(doc)
     external = getattr(provider, "external", True) or getattr(recovery_provider, "external", False)
+    begin_document = getattr(provider, "begin_document", None)      # per-document spending limits (paid providers)
+    if begin_document:
+        begin_document(meta["sha256"])
 
     def report(status, attempts, **kw):
         usage.total_seconds = round(time.monotonic() - started, 2)

@@ -310,7 +310,36 @@ def _block_below(ln: OcrLine, lines: list[OcrLine], n: int = 4) -> list[OcrLine]
     return out
 
 
-def find_masks(lines: list[OcrLine], names=(), width: float | None = None):
+def _snap_to_gap(img, ln: OcrLine, x_est: float, cw: float) -> float | None:
+    """Where a kept registration prefix ('UP78') really ends: the lowest-ink column near the interpolated position.
+
+    The estimate (line width / character count) drifts with proportional fonts and with the OCR engine's box
+    geometry, which clipped 'UP78' to 'UP7' on the production server. The ink between the last prefix glyph and the
+    first series glyph is minimal, so the mask is started there. Returns None when no image is available or no
+    clear gap exists (the caller then keeps the interpolated estimate)."""
+    if img is None or cw <= 0:
+        return None
+    h, w = img.shape[:2]
+    y0, y1 = max(int(ln.y0), 0), min(int(ln.y1) + 1, h)
+    # Search mostly to the right of the estimate: interpolation under-estimates the width of the prefix, and a mask
+    # that starts too far left clips it. A gap to the LEFT of the estimate (e.g. between the two digits of 'HR-26')
+    # is never the prefix boundary, so only a small allowance is made on that side.
+    lo, hi = max(int(x_est - 0.15 * cw), 0), min(int(x_est + 0.8 * cw) + 1, w)
+    if y1 <= y0 or hi - lo < 4:
+        return None
+    crop = img[y0:y1, lo:hi]
+    gray = crop if crop.ndim == 2 else crop.mean(axis=2)
+    ink = (255.0 - gray).clip(min=0).sum(axis=0)             # darkness per column (light-gray print included)
+    if ink.max() <= 0:
+        return None
+    if ink.min() > 0.35 * float(np.median(ink)):
+        return None                                           # glyphs touch: no trustworthy gap
+    quiet = np.flatnonzero(ink <= ink.min() + 0.05 * ink.max())
+    best = int(quiet[np.argmin(np.abs(quiet + lo - x_est))])  # of the quietest columns, the one nearest the estimate
+    return float(lo + best)
+
+
+def find_masks(lines: list[OcrLine], names=(), width: float | None = None, img=None):
     masks = []
     names = tuple(sorted(names))
     width = width or max((l.x1 for l in lines), default=0) + 50
@@ -325,6 +354,10 @@ def find_masks(lines: list[OcrLine], names=(), width: float | None = None):
             # (a space always separates prefix and series, so a third of a character protects the prefix while the
             # series' first character is still covered; a full character left it visible with proportional fonts)
             x0 = ln.x0 + cw * s + (0.3 * cw if why == "registration suffix" else 0)
+            if why == "registration suffix":
+                snapped = _snap_to_gap(img, ln, ln.x0 + cw * s, cw)
+                if snapped is not None:
+                    x0 = snapped
             if why.startswith("value of"):
                 x0 -= 0.5 * cw          # OCR-merged 'Name:TESTPERSON': interpolation drifts right; covering ':' is harmless
             x1 = ln.x0 + cw * e
@@ -334,7 +367,9 @@ def find_masks(lines: list[OcrLine], names=(), width: float | None = None):
                 dx, dy = 0.6 * (x1 - x0), 1.2 * max(ln.h, 1)
                 masks.append((why, (int(x0 - dx), int(ln.y0 - dy), int(x1 + dx), int(ln.y1 + dy))))
             else:
-                masks.append((why, (int(x0) - 2, int(ln.y0) - 2, int(x1) + 2, int(ln.y1) + 2)))
+                # no left padding on a registration suffix: it would cut into the kept prefix ('UP78' -> 'UP7')
+                pad_l = 0 if why == "registration suffix" else 2
+                masks.append((why, (int(x0) - pad_l, int(ln.y0) - 2, int(x1) + 2, int(ln.y1) + 2)))
         if any(why in ("name", "known name") for _, _, why in _spans(ln.text, names)):
             masks += [("address under name", _box(o)) for o in _block_below(ln, lines)]
         lab = PII_LABEL.search(ln.text)
@@ -465,7 +500,7 @@ def scan(png: bytes) -> PageScan:
 def redact(sc: PageScan, names=()) -> PageScan:
     img = sc.img.copy()
     sc.erased_px = erase_watermarks(img, sc.lines)
-    sc.masks = (find_masks(sc.lines, names, img.shape[1]) + [("qr/barcode", b) for b in _codes(sc.img)]
+    sc.masks = (find_masks(sc.lines, names, img.shape[1], sc.img) + [("qr/barcode", b) for b in _codes(sc.img)]
                 + [("barcode", b) for b in _bar_regions(sc.img, sc.lines)])
     for _, (x0, y0, x1, y1) in sc.masks:
         cv2.rectangle(img, (max(x0, 0), max(y0, 0)), (x1, y1), (0, 0, 0), thickness=-1)

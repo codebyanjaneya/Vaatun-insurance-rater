@@ -1,5 +1,5 @@
 """Startup checks for the production-connected worker. Each check returns (ok, message); messages name settings and
-files, never their values. No inference request is made: the Groq key is checked for presence and shape only."""
+files, never their values. No inference request is made: the provider key is checked for presence and shape only."""
 from __future__ import annotations
 
 import hashlib
@@ -17,9 +17,9 @@ REQUIRED_TABLES = ("jobs", "documents", "analyses", "extraction_checkpoints", "p
 def check_environment(production: bool) -> list[tuple[bool, str]]:
     out = []
     provider = os.environ.get("RATER_PROVIDER", "groq")
-    out.append((provider in ("groq", "mock", "groq-replay"), f"RATER_PROVIDER is {provider!r}"))
+    out.append((provider in ("groq", "claude", "mock", "groq-replay"), f"RATER_PROVIDER is {provider!r}"))
     if production:
-        out.append((provider == "groq", "production uses RATER_PROVIDER=groq"))
+        out.append((provider in ("groq", "claude"), "production uses a live provider (RATER_PROVIDER=groq or claude)"))
         for bad in ("RATER_ALLOW_MOCK_PROVIDER", "RATER_ALLOW_REPLAY", "RATER_CHECKPOINT_FALLBACK_DIR",
                     "RATER_ALLOW_EXTERNAL_UPLOADS"):
             out.append((not os.environ.get(bad), f"{bad} is not set in production"))
@@ -28,6 +28,20 @@ def check_environment(production: bool) -> list[tuple[bool, str]]:
     if provider == "groq":
         key = os.environ.get("GROQ_API_KEY", "")
         out.append((key.startswith("gsk_") and len(key) > 20, "GROQ_API_KEY is set and looks like a Groq key (not called)"))
+    if provider == "claude":
+        key = os.environ.get("ANTHROPIC_API_KEY", "")
+        out.append((key.startswith("sk-ant-") and len(key) > 20,
+                    "ANTHROPIC_API_KEY is set and looks like an Anthropic key (not called)"))
+        try:
+            from extraction.claude_provider import ClaudeProvider
+            p = ClaudeProvider.from_env(client=object())              # no network: limits and ledger only
+            p.ledger.add(0.0, note="startup check")                  # proves the spend ledger is writable
+            b = p.budget_status()
+            out.append((True, f"Claude spending limits: ${b['per_document_usd']:.2f} per document, "
+                              f"${b['per_24h_usd']:.2f} per 24 h (spent ${b['spent_24h_usd']:.2f}), "
+                              f"${b['lifetime_usd']:.2f} lifetime (spent ${b['spent_total_usd']:.2f})"))
+        except Exception as e:                                       # noqa: BLE001 - reported, never fatal to the check run
+            out.append((False, f"Claude spending limits cannot be enforced: {type(e).__name__}"))
     return out
 
 

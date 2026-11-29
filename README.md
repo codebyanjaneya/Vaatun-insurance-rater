@@ -29,7 +29,7 @@ question. It does not guess.
   - local OCR (RapidOCR / ONNX);
   - redaction of names, addresses, identifiers, registration suffixes and QR/barcodes before anything leaves
     the server;
-  - structured LLM extraction (Groq `qwen/qwen3.8-27b`);
+  - structured LLM extraction (Claude `claude-opus-5-5` in the hosted deployment, Groq `qwen/qwen3.8-27b` as the free-tier alternative);
   - strict validation: every value must be quoted from the page and tied to its printed label.
 - **Deterministic rating engine** with an adapter for each insurer: Go Digit, HDFC ERGO, Reliance and Tata AIG.
   The result is `resolved`, `ambiguous` or `unsupported`, with separate OD and TP applicability. A stand-alone TP
@@ -123,8 +123,10 @@ Backend: repo-root `.env`, loaded by `scripts/_env.py`. The file is git-ignored.
 | `CORS_ORIGINS` | Comma-separated frontend origins |
 | `ALLOW_EXTERNAL_UPLOADS` | `1` allows sending redacted pages of **non-sample** uploads to Groq (also needs per-account approval). Default off |
 | `MAX_UPLOADS_PER_DAY`, `MAX_REPROCESS_PER_DAY` | Per-user limits (defaults 20 and 10) |
-| `RATER_PROVIDER` | Worker provider: `groq` (default), `groq-replay`, `mock` |
+| `RATER_PROVIDER` | Worker provider: `groq` (default), `claude`, `groq-replay`, `mock` |
 | `GROQ_API_KEY`, `GROQ_MODEL` | Groq credentials and model (default `qwen/qwen3.8-27b`) |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Claude credentials and model (default `claude-opus-5-5`; an unknown model needs `ANTHROPIC_PRICE_INPUT_PER_M` / `ANTHROPIC_PRICE_OUTPUT_PER_M`) |
+| `ANTHROPIC_MAX_DOCUMENT_USD`, `ANTHROPIC_DAILY_BUDGET_USD`, `ANTHROPIC_TOTAL_BUDGET_USD`, `ANTHROPIC_LEDGER_PATH` | Spending limits enforced before every Claude request (defaults 0.75 / 3.00 / 10.00 USD; ledger `runtime/anthropic-spend.jsonl`) |
 | `APP_ENV` | `production` makes the mock and replay providers impossible to start |
 | `RATER_ALLOW_MOCK_PROVIDER`, `RATER_ALLOW_REPLAY`, `RATER_CHECKPOINT_FALLBACK_DIR`, `RATER_OCR_CACHE_DIR` | Local development and verification only |
 
@@ -245,7 +247,9 @@ Sample outputs and decision traces for all four supplied policies:
   - HDFC ERGO publishes no TP rate;
   - Go Digit has no 4W package/SAOD old-business sheet.
 - **External processing:** non-sample uploads are processed externally only when the operator enables it, and the
-  Groq data-retention settings (Zero Data Retention) are an owner action.
+  data-retention settings of the provider are an owner action and are provider-specific: Groq Zero Data Retention does
+  **not** carry over to Anthropic, whose ZDR is an agreement per organization (not the default) that must be confirmed
+  separately.
 - **Accessibility:** keyboard navigation, labels and contrast were checked on the main screens. A full WCAG audit
   and screen-reader testing were not done.
 - Free-tier Groq limits (requests and tokens per minute and per day) bound throughput. Jobs pause and resume
