@@ -3,978 +3,161 @@
   "sha256": "c96ad51804c7195838f7faca446c068e48604e990be6c9a6d412cf7c0518efbb",
   "status": "rated",
   "extraction": {
-    "status": "ok",
-    "provider": "groq",
-    "model": "qwen/qwen3.8-27b",
-    "prompt_version": "2026-11-28.3",
-    "privacy": "redact",
-    "attempts": 0,
     "error": null,
+    "model": "claude-opus-5-5",
+    "usage": {
+      "batches": 3,
+      "api_calls": 3,
+      "pages_sent": 11,
+      "images_sent": 11,
+      "ocr_seconds": 111.72,
+      "pages_total": 15,
+      "cached_calls": 0,
+      "est_cost_usd": 0.241592,
+      "failed_calls": 0,
+      "input_tokens": 35483,
+      "output_tokens": 4983,
+      "total_seconds": 160.66,
+      "provider_seconds": 45.394
+    },
     "issues": [
       {
+        "page": 12,
         "field": "policy_type",
-        "page": 10,
         "detail": "value rejected: quote not found in local OCR text of the page"
       },
       {
-        "field": "vehicle_category",
-        "page": 10,
-        "detail": "value rejected: quote not found in local OCR text of the page"
-      },
-      {
-        "field": "ncb_percent",
-        "page": 3,
-        "detail": "value rejected: value is printed next to a different field's label ('The Preceding Year')"
-      },
-      {
-        "field": "ncb_percent",
-        "page": 3,
-        "detail": "value rejected: value is printed next to a different field's label ('Preceding Two Consecutive Years')"
-      },
-      {
-        "field": "ncb_percent",
-        "page": 3,
-        "detail": "value rejected: value is printed next to a different field's label ('Preceding Three Consecutive Years')"
-      },
-      {
-        "field": "ncb_percent",
-        "page": 3,
-        "detail": "value rejected: value is printed next to a different field's label ('Preceding Four Consecutive Years')"
-      },
-      {
-        "field": "ncb_percent",
-        "page": 3,
-        "detail": "value rejected: value is printed next to a different field's label ('Preceding Five ConsecutiveYears')"
-      },
-      {
-        "field": "ncb_percent",
-        "page": 13,
-        "detail": "value rejected: value is printed next to a different field's label ('NOCLAIM BONUSallowedunderpreviouspolicy ')"
-      },
-      {
-        "field": "net_premium",
-        "page": 2,
-        "detail": "value rejected: label 'TOTAL PREMIUM PAYABLE (₹)' does not describe 'net_premium'"
-      },
-      {
-        "field": "policy_start",
-        "page": 5,
-        "detail": "value rejected: value is printed in a previous-policy section, not for this policy"
-      },
-      {
+        "page": 11,
         "field": "addons",
-        "page": 3,
-        "detail": "value rejected: 'Special Conditions' is not an add-on cover list"
+        "detail": "value rejected: 'Consumable Expenses' is not an add-on cover list"
       },
       {
+        "page": 11,
         "field": "addons",
-        "page": 3,
-        "detail": "value rejected: 'Special Conditions' is not an add-on cover list"
-      },
-      {
-        "field": "addons",
-        "page": 3,
-        "detail": "value rejected: 'Special Conditions' is not an add-on cover list"
-      },
-      {
-        "field": "cpa_opted",
-        "page": 3,
-        "detail": "value rejected: 'IMPORTANT NOTICE' does not describe compulsory personal accident cover for the owner-driver"
-      },
-      {
-        "field": "cpa_opted",
-        "page": 9,
-        "detail": "value rejected: 'Type of Cover' does not describe compulsory personal accident cover for the owner-driver"
+        "detail": "value rejected: 'Engine Protector' is not an add-on cover list"
       }
     ],
-    "model_warnings": [],
-    "document_type": "motor_policy",
-    "usage": {
-      "api_calls": 1,
-      "failed_calls": 0,
-      "batches": 11,
-      "input_tokens": 2855,
-      "output_tokens": 72,
-      "est_cost_usd": 0.002572,
-      "provider_seconds": 0.0,
-      "ocr_seconds": 7.27,
-      "total_seconds": 118.05,
-      "pages_total": 15,
-      "pages_sent": 13,
-      "images_sent": 0,
-      "cached_calls": 13
-    },
+    "status": "ok",
+    "privacy": "redact",
+    "attempts": 3,
+    "provider": "claude",
+    "recovery": [],
     "incomplete": [],
     "stop_reason": null,
+    "document_type": "motor_policy",
     "retry_after_s": null,
-    "recovery": [
-      "recovery asked page 2 for net_premium",
-      "recovery stopped: provider quota exhausted (Groq quota exhausted: Rate limit reached for model `qwen/qwen3.8-27b` in organization `[organisation id removed]` s)",
-      "recovery proposed values for: net_premium (validated like primary extraction)"
-    ]
+    "model_warnings": [
+      "These pages are a proposal form, not the policy schedule.",
+      "Background watermarks read 'Private Car Liability Only Policy', which conflicts with the printed 'Type of Cover Package Policy'. The printed field was used.",
+      "On page 9, 'Renewal of Policy' appears checked and 'A new Policy' is unchecked, so brand_new was not set.",
+      "The policy type and vehicle category come from a faint background watermark reading 'Private Car Liability Only Policy'. The previous policy was a Package Policy.",
+      "Pages 12-14 are proposal form pages. Item 15 'Loss of Personal belongings' is marked Yes with Sum Insured 0. It is not reported as an add-on because these pages give no confirmation that the add-on was opted.",
+      "Personal Accident nomination details (relationship: Father) are printed, but the pages do not explicitly state whether CPA was opted.",
+      "Previous Policy Expiry is printed as 22-Dec-25."
+    ],
+    "prompt_version": "2026-11-28.3"
   },
   "facts": {
-    "document": "pvt-car-comprehensive-reliance.pdf",
-    "insurer": {
+    "cc": {
+      "note": null,
+      "source": "extracted",
       "values": [
         {
-          "value": "Reliance General Insurance Company Limited",
+          "value": 999,
           "citations": [
             {
-              "source": "pvt-car-comprehensive-reliance.pdf",
+              "row": null,
               "kind": "policy",
-              "sheet": null,
-              "cells": null,
               "page": 2,
-              "row": null,
-              "field": "Reliance General Insurance Company Limited.",
-              "quote": "Reliance General Insurance Company Limited."
+              "cells": null,
+              "field": "CC / HP",
+              "quote": "CC / HP 999",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
             }
           ]
         },
         {
-          "value": "Reliance General Insurance Company Limited",
+          "value": 999,
           "citations": [
             {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 3,
               "row": null,
-              "field": "Registered & Corporate Office",
-              "quote": "Reliance General Insurance Company Limited, 6th Floor, Oberoi Commerz"
-            }
-          ]
-        },
-        {
-          "value": "Reliance General Insurance Company Limited",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
               "kind": "policy",
-              "sheet": null,
-              "cells": null,
               "page": 5,
-              "row": null,
-              "field": "Reliance General Insurance Company Limited.",
-              "quote": "Reliance General Insurance Company Limited."
-            }
-          ]
-        },
-        {
-          "value": "Reliance General Insurance Company Limited",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
               "cells": null,
-              "page": 7,
-              "row": null,
-              "field": "Registered & Corporate Office",
-              "quote": "Registered & Corporate Office: Reliance General Insurance Company Limited, 6"
-            }
-          ]
-        },
-        {
-          "value": "Reliance General Insurance Company Limited",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
+              "field": "CC / HP / Wat",
+              "quote": "CC / HP / Wat 999",
               "sheet": null,
-              "cells": null,
-              "page": 9,
-              "row": null,
-              "field": "Reliance General Insurance Company Limited.",
-              "quote": "Reliance General Insurance Company Limited."
-            }
-          ]
-        },
-        {
-          "value": "Reliance General Insurance Company Limited",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 10,
-              "row": null,
-              "field": "Reliance General Insurance Company Limited.",
-              "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
-            }
-          ]
-        },
-        {
-          "value": "Reliance General Insurance Company Limited",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 11,
-              "row": null,
-              "field": "Reliance General Insurance Company Limited.",
-              "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
-            }
-          ]
-        },
-        {
-          "value": "Reliance General Insurance Company Limited",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 12,
-              "row": null,
-              "field": "Reliance General Insurance Company Limited.",
-              "quote": "Reliance General Insurance Company Limited."
-            }
-          ]
-        },
-        {
-          "value": "Reliance General Insurance Company Ltd.",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 13,
-              "row": null,
-              "field": "Full Name of previous insurer",
-              "quote": "Full Name of previous insurer Reliance General Insurance Company Ltd."
-            }
-          ]
-        },
-        {
-          "value": "Reliance General Insurance Company Limited",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 14,
-              "row": null,
-              "field": "Reliance General Insurance Company Limited.",
-              "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
+              "source": "pvt-car-comprehensive-reliance.pdf"
             }
           ]
         }
       ],
-      "confidence": "medium",
-      "source": "extracted",
-      "note": null
+      "confidence": "high"
     },
-    "previous_insurer": {
-      "values": [
-        {
-          "value": "Reliance General Insurance Company Ltd.",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 13,
-              "row": null,
-              "field": "Full Name of previous insurer",
-              "quote": "Full Name of previous insurer Reliance General Insurance Company Ltd."
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
+    "fuel": {
+      "note": "No fuel type is printed; the CNG/LPG/Bi Fuel checkboxes on page 11 are all unchecked",
       "source": "extracted",
-      "note": null
-    },
-    "brand_new": {
       "values": [],
-      "confidence": "high",
-      "source": "manual_fixture",
-      "note": null
-    },
-    "policy_type": {
-      "values": [
-        {
-          "value": "comprehensive",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Reliance Private Car Package Policy- Schedule",
-              "quote": "Reliance Private Car Package Policy- Schedule"
-            }
-          ]
-        },
-        {
-          "value": "comprehensive",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 3,
-              "row": null,
-              "field": "Deductible under Section-I",
-              "quote": "Deductible under Section-I : (i) Compulsory deductible ₹ 1000/- (ii) 5% Available Kilometer limit or Grace Limit, whichever is lower."
-            }
-          ]
-        },
-        {
-          "value": "comprehensive",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "Vehicle Own Damage + Third Party Coverage",
-              "quote": "Vehicle Own Damage + Third Party Coverage"
-            }
-          ]
-        },
-        {
-          "value": "comprehensive",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 9,
-              "row": null,
-              "field": "Type of Cover",
-              "quote": "Type of Cover Package Policy"
-            }
-          ]
-        }
-      ],
-      "confidence": "medium",
-      "source": "extracted",
-      "note": null
-    },
-    "vehicle_category": {
-      "values": [
-        {
-          "value": "private_car",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Reliance Private Car Package Policy- Schedule",
-              "quote": "Reliance Private Car Package Policy- Schedule"
-            }
-          ]
-        },
-        {
-          "value": "private_car",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 3,
-              "row": null,
-              "field": "Assistance Cover Annexure",
-              "quote": "https://www.reliancegeneral.co.in/downloads/reliance-pvt-car-assistance-cover-annexure.pdf"
-            }
-          ]
-        },
-        {
-          "value": "private_car",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "Private Car Liability",
-              "quote": "Private Car Liability"
-            }
-          ]
-        },
-        {
-          "value": "private_car",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 9,
-              "row": null,
-              "field": "Type of Vehicle",
-              "quote": "Type of Vehicle Four wheeler"
-            }
-          ]
-        },
-        {
-          "value": "private_car",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 12,
-              "row": null,
-              "field": "Private Car",
-              "quote": "Private Car :"
-            }
-          ]
-        }
-      ],
-      "confidence": "medium",
-      "source": "extracted",
-      "note": null
+      "confidence": "high"
     },
     "make": {
+      "note": null,
+      "source": "extracted",
       "values": [
         {
           "value": "RENAULT",
           "citations": [
             {
-              "source": "pvt-car-comprehensive-reliance.pdf",
+              "row": null,
               "kind": "policy",
-              "sheet": null,
-              "cells": null,
               "page": 2,
-              "row": null,
+              "cells": null,
               "field": "Make / Model & Variant",
-              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
             },
             {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
               "row": null,
-              "field": "Make / Model & Variant",
-              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
-            },
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
               "kind": "policy",
-              "sheet": null,
-              "cells": null,
               "page": 10,
-              "row": null,
+              "cells": null,
               "field": "Make of Vehicle",
-              "quote": "Make of Vehicle RENAULT"
+              "quote": "Make of Vehicle RENAULT",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
             }
           ]
         }
       ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
+      "confidence": "high"
     },
     "model": {
+      "note": null,
+      "source": "extracted",
       "values": [
         {
           "value": "KWID",
           "citations": [
             {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
               "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
               "field": "Make / Model & Variant",
-              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
-            },
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
+              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O",
               "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "Make / Model & Variant",
-              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
+              "source": "pvt-car-comprehensive-reliance.pdf"
             }
           ]
         }
       ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "variant": {
-      "values": [
-        {
-          "value": "1.0 RXT O",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Make / Model & Variant",
-              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
-            },
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "Make / Model & Variant",
-              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "fuel": {
-      "values": [],
-      "confidence": "high",
-      "source": "extracted",
-      "note": "No fuel type field printed on page 2."
-    },
-    "cc": {
-      "values": [
-        {
-          "value": 999,
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "CC / HP",
-              "quote": "CC / HP 999"
-            }
-          ]
-        },
-        {
-          "value": 999,
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "CC / HP / Wat",
-              "quote": "CC / HP / Wat 999"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "mfg_year": {
-      "values": [
-        {
-          "value": 2020,
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Mfg. Month & Year",
-              "quote": "Mfg. Month & Year OCT-2020"
-            }
-          ]
-        },
-        {
-          "value": 2020,
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "Mfg. Month & Year",
-              "quote": "Mfg. Month & Year OCT-2020"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "mfg_month": {
-      "values": [
-        {
-          "value": 10,
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Mfg. Month & Year",
-              "quote": "Mfg. Month & Year OCT-2020"
-            }
-          ]
-        },
-        {
-          "value": 10,
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "Mfg. Month & Year",
-              "quote": "Mfg. Month & Year OCT-2020"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "registration_number": {
-      "values": [
-        {
-          "value": "UP-16",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Registration No.",
-              "quote": "Registration No. UP16"
-            }
-          ]
-        },
-        {
-          "value": "UP-16",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "Registration No.",
-              "quote": "Registration No. UP16"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "rto_code": {
-      "values": [],
-      "confidence": "high",
-      "source": "manual_fixture",
-      "note": null
-    },
-    "rto_location": {
-      "values": [
-        {
-          "value": "UTTAR PRADESH - Noida",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "RTO Location",
-              "quote": "RTO Location UTTAR PRADESH - Noida"
-            },
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "RTO Location",
-              "quote": "RTO Location UTTAR PRADESH - Noida"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "rto_state": {
-      "values": [
-        {
-          "value": "UTTAR PRADESH",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "RTO Location",
-              "quote": "RTO Location UTTAR PRADESH - Noida"
-            }
-          ]
-        },
-        {
-          "value": "UTTAR PRADESH",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "RTO Location",
-              "quote": "RTO Location UTTAR PRADESH - Noida"
-            }
-          ]
-        },
-        {
-          "value": "Uttar Pradesh",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 9,
-              "row": null,
-              "field": "State",
-              "quote": "State UTTAR PRADESH"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "ncb_percent": {
-      "values": [
-        {
-          "value": "25",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Deduct 25 % for NCB",
-              "quote": "Deduct 25 % for NCB -350.00"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "od_premium": {
-      "values": [
-        {
-          "value": "4714.0",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "TOTAL OWN DAMAGE PREMIUM",
-              "quote": "TOTAL OWN DAMAGE PREMIUM 4714.00"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "tp_premium": {
-      "values": [
-        {
-          "value": "2519.0",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "TOTAL LIABILITY PREMIUM",
-              "quote": "TOTAL LIABILITY PREMIUM 2,519.00"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "net_premium": {
-      "values": [
-        {
-          "value": "7233.00",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "TOTAL PACKAGE PREMIUM (Sec I +II + III)",
-              "quote": "TOTAL PACKAGE PREMIUM (Sec I +II + III) 7,233.00"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "gross_premium": {
-      "values": [
-        {
-          "value": "8535.00",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "TOTAL PREMIUM PAYABLE (₹)",
-              "quote": "TOTAL PREMIUM PAYABLE (₹) 8,535.00"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "policy_start": {
-      "values": [
-        {
-          "value": "2025-12-23",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Period of Insurance",
-              "quote": "From 00:00 Hrs on 23-Dec-2025 to Midnight of 22-Dec-2026"
-            }
-          ]
-        },
-        {
-          "value": "2025-12-23",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 9,
-              "row": null,
-              "field": "Period of Insurance",
-              "quote": "Period of Insurance : From 00:00 Hrs on 23-Dec-2025 to Mid"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "issue_date": {
-      "values": [
-        {
-          "value": "2025-12-12",
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "GSTIN",
-              "quote": "GSTIN 12 Dec 2025 06:00"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "od_term_years": {
-      "values": [],
-      "confidence": "high",
-      "source": "extracted",
-      "note": "Field not printed on page 2"
+      "confidence": "high"
     },
     "addons": {
+      "note": null,
+      "source": "extracted",
       "values": [
         {
           "value": [
@@ -988,118 +171,572 @@
           ],
           "citations": [
             {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
               "row": null,
-              "field": "Add on Covers",
-              "quote": "Nil Depreciation"
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Add on Cover/s Opted",
+              "quote": "Add on Cover/s Opted Nil Depreciation Consumable Expenses Engine Protector",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        },
+        {
+          "value": [
+            "Nil Depreciation Cover",
+            "Key protect cover"
+          ],
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 11,
+              "cells": null,
+              "field": "Nil Depreciation Cover",
+              "quote": "Nil Depreciation Cover Yes",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
             },
             {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
               "row": null,
-              "field": "Add on Covers",
-              "quote": "Consumable Expenses"
-            },
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
               "kind": "policy",
-              "sheet": null,
+              "page": 11,
               "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Add on Covers",
-              "quote": "Engine Protector"
-            },
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
+              "field": "Key protect cover",
+              "quote": "Key protect cover Yes",
               "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Add on Covers",
-              "quote": "Loss of Personal Belongings"
-            },
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Add on Covers",
-              "quote": "Key Protect cover"
-            },
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Add on Covers",
-              "quote": "Emergency Medical Assistance"
-            },
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Add on Covers",
-              "quote": "Assistance cover- 24/7 RSA"
+              "source": "pvt-car-comprehensive-reliance.pdf"
             }
           ]
         }
       ],
-      "confidence": "medium",
+      "confidence": "medium"
+    },
+    "insurer": {
+      "note": null,
       "source": "extracted",
-      "note": null
+      "values": [
+        {
+          "value": "Reliance General Insurance Company Limited",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Reliance General Insurance Company Limited.",
+              "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            },
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 7,
+              "cells": null,
+              "field": "Reliance General Insurance Company Limited.",
+              "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            },
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 12,
+              "cells": null,
+              "field": "Reliance General Insurance Company Limited.",
+              "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    "variant": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "1.0 RXT O",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Make / Model & Variant",
+              "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "document": "pvt-car-comprehensive-reliance.pdf",
+    "mfg_year": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": 2020,
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Mfg. Month & Year",
+              "quote": "Mfg. Month & Year OCT-2020",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        },
+        {
+          "value": 2020,
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 5,
+              "cells": null,
+              "field": "Mfg. Month & Year",
+              "quote": "Mfg. Month & Year OCT-2020",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "rto_code": {
+      "note": "derived from the printed registration number (UP-16)",
+      "source": "derived",
+      "values": [
+        {
+          "value": "UP16",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Registration No.",
+              "quote": "Registration No. UP16",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "brand_new": {
+      "note": "The New / Second Hand checkboxes at item 36 are both unticked.",
+      "source": "extracted",
+      "values": [],
+      "confidence": "high"
     },
     "cpa_opted": {
+      "note": null,
+      "source": "extracted",
       "values": [
         {
           "value": true,
           "citations": [
             {
-              "source": "pvt-car-comprehensive-reliance.pdf",
+              "row": null,
               "kind": "policy",
-              "sheet": null,
-              "cells": null,
               "page": 2,
-              "row": null,
-              "field": "Compulsory PA cover to Owner Driver",
-              "quote": "Compulsory PA cover to Owner Driver 375.00"
-            }
-          ]
-        },
-        {
-          "value": true,
-          "citations": [
-            {
-              "source": "pvt-car-comprehensive-reliance.pdf",
-              "kind": "policy",
-              "sheet": null,
               "cells": null,
-              "page": 12,
-              "row": null,
-              "field": "Personal Accident Cover for Owner Driver",
-              "quote": "Personal Accident Cover for Owner Driver. Please give details of nomination"
+              "field": "Compulsory PA cover to Owner Driver",
+              "quote": "Compulsory PA cover to Owner Driver 375.00",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
             }
           ]
         }
       ],
-      "confidence": "high",
+      "confidence": "high"
+    },
+    "mfg_month": {
+      "note": null,
       "source": "extracted",
-      "note": null
+      "values": [
+        {
+          "value": 10,
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Mfg. Month & Year",
+              "quote": "Mfg. Month & Year OCT-2020",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        },
+        {
+          "value": 10,
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 5,
+              "cells": null,
+              "field": "Mfg. Month & Year",
+              "quote": "Mfg. Month & Year OCT-2020",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "rto_state": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "UTTAR PRADESH",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "RTO Location",
+              "quote": "RTO Location UTTAR PRADESH - Noida",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "issue_date": {
+      "note": "The only dates printed are proposal/declaration dates (12 Dec 2025 06:00), not a policy issue date.",
+      "source": "extracted",
+      "values": [],
+      "confidence": "high"
+    },
+    "od_premium": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "4714.0",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "TOTAL OWN DAMAGE PREMIUM",
+              "quote": "TOTAL OWN DAMAGE PREMIUM 4,714.00",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "tp_premium": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "2519.0",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "TOTAL LIABILITY PREMIUM",
+              "quote": "TOTAL LIABILITY PREMIUM 2,519.00",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "ncb_percent": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "25",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Deduct 25 % for NCB",
+              "quote": "Deduct 25 % for NCB -350.01",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "net_premium": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "7233.0",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "TOTAL PACKAGE PREMIUM (Sec I + II + III)",
+              "quote": "TOTAL PACKAGE PREMIUM (Sec I + II + III) 7,233.00",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "policy_type": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "comprehensive",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Reliance Private Car Package Policy- Schedule",
+              "quote": "Reliance Private Car Package Policy- Schedule",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        },
+        {
+          "value": "comprehensive",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 9,
+              "cells": null,
+              "field": "Type of Cover",
+              "quote": "Type of Cover Package Policy",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    "policy_start": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "2025-12-23",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Period of Insurance",
+              "quote": "From 00:00 Hrs on 23-Dec-2025 to Midnight of 22-Dec-2026",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        },
+        {
+          "value": "2025-12-23",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 9,
+              "cells": null,
+              "field": "Period of Insurance",
+              "quote": "Period of Insurance : From 00:00 Hrs on 23-Dec-2025",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "rto_location": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "Noida",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "RTO Location",
+              "quote": "RTO Location UTTAR PRADESH - Noida",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "gross_premium": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "8535.0",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "TOTAL PREMIUM PAYABLE (₹)",
+              "quote": "TOTAL PREMIUM PAYABLE (₹) 8,535.00",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "od_term_years": {
+      "note": null,
+      "source": "manual_fixture",
+      "values": [],
+      "confidence": "high"
+    },
+    "previous_insurer": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "Reliance General Insurance Company Ltd.",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 13,
+              "cells": null,
+              "field": "Full Name of previous insurer",
+              "quote": "Full Name of previous insurer Reliance General Insurance Company Ltd.",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "vehicle_category": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "private_car",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Reliance Private Car Package Policy- Schedule",
+              "quote": "Reliance Private Car Package Policy- Schedule",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        },
+        {
+          "value": "private_car",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 9,
+              "cells": null,
+              "field": "Reliance Private Car Package Policy - Proposal Form",
+              "quote": "Reliance Private Car Package Policy - Proposal Form",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        },
+        {
+          "value": "private_car",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 12,
+              "cells": null,
+              "field": "Private Car",
+              "quote": "Private Car Liability Only Policy",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    "registration_number": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "UP-16",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Registration No.",
+              "quote": "Registration No. UP16",
+              "sheet": null,
+              "source": "pvt-car-comprehensive-reliance.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
     }
   },
   "rating": {
@@ -1158,9 +795,6 @@
         }
       ],
       "policy_dates": {
-        "issue_date": [
-          "2025-12-12"
-        ],
         "policy_start": [
           "2025-12-23"
         ]
@@ -1227,6 +861,38 @@
         },
         "reason": null,
         "assumptions": [
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "percentage_points"
+          },
           {
             "fuel": "petrol",
             "interp_H3": "percentage_points"
@@ -1426,6 +1092,38 @@
           {
             "fuel": "petrol",
             "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "petrol",
+            "interp_H3": "relative"
           }
         ],
         "trace": [
@@ -1563,6 +1261,70 @@
         },
         "reason": null,
         "assumptions": [
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "percentage_points"
+          },
           {
             "fuel": "diesel",
             "interp_H3": "percentage_points"
@@ -1826,6 +1588,70 @@
           {
             "fuel": "electric",
             "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "diesel",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "electric",
+            "interp_H3": "relative"
           }
         ],
         "trace": [
@@ -1921,6 +1747,70 @@
         },
         "reason": "fuel 'cng' is not named in the column headers 'Petrol/Bifuel/Comp' / 'Diesel/EV/Comp'",
         "assumptions": [
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "cng",
+            "interp_H3": "relative"
+          },
           {
             "fuel": "cng",
             "interp_H3": "percentage_points"
@@ -2106,6 +1996,70 @@
           {
             "fuel": "hybrid",
             "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "hybrid",
+            "interp_H3": "relative"
           }
         ],
         "trace": [
@@ -2228,6 +2182,70 @@
           {
             "fuel": "lpg",
             "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "percentage_points"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
+          },
+          {
+            "fuel": "lpg",
+            "interp_H3": "relative"
           }
         ],
         "trace": [
@@ -2272,15 +2290,27 @@
     ],
     "fact_issues": [
       {
-        "field": "fuel",
+        "field": "brand_new",
         "kind": "missing",
-        "detail": "No fuel type field printed on page 2.",
+        "detail": "The New / Second Hand checkboxes at item 36 are both unticked.",
         "citations": []
       },
       {
-        "field": "rto_state",
+        "field": "fuel",
+        "kind": "missing",
+        "detail": "No fuel type is printed; the CNG/LPG/Bi Fuel checkboxes on page 11 are all unchecked",
+        "citations": []
+      },
+      {
+        "field": "issue_date",
+        "kind": "missing",
+        "detail": "The only dates printed are proposal/declaration dates (12 Dec 2025 06:00), not a policy issue date.",
+        "citations": []
+      },
+      {
+        "field": "addons",
         "kind": "conflict",
-        "detail": "conflicting values: UTTAR PRADESH, Uttar Pradesh",
+        "detail": "conflicting values: ['Nil Depreciation', 'Consumable Expenses', 'Engine Protector', 'Loss of Personal Belongings', 'Key Protect cover', 'Emergency Medical Assistance', 'Assistance cover- 24/7 RSA'], ['Nil Depreciation Cover', 'Key protect cover']",
         "citations": [
           {
             "source": "pvt-car-comprehensive-reliance.pdf",
@@ -2289,36 +2319,30 @@
             "cells": null,
             "page": 2,
             "row": null,
-            "field": "RTO Location",
-            "quote": "RTO Location UTTAR PRADESH - Noida"
+            "field": "Add on Cover/s Opted",
+            "quote": "Add on Cover/s Opted Nil Depreciation Consumable Expenses Engine Protector"
           },
           {
             "source": "pvt-car-comprehensive-reliance.pdf",
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 5,
+            "page": 11,
             "row": null,
-            "field": "RTO Location",
-            "quote": "RTO Location UTTAR PRADESH - Noida"
+            "field": "Nil Depreciation Cover",
+            "quote": "Nil Depreciation Cover Yes"
           },
           {
             "source": "pvt-car-comprehensive-reliance.pdf",
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 9,
+            "page": 11,
             "row": null,
-            "field": "State",
-            "quote": "State UTTAR PRADESH"
+            "field": "Key protect cover",
+            "quote": "Key protect cover Yes"
           }
         ]
-      },
-      {
-        "field": "od_term_years",
-        "kind": "missing",
-        "detail": "Field not printed on page 2",
-        "citations": []
       }
     ],
     "decisive_unknowns": [
@@ -2350,8 +2374,7 @@
         "data": {
           "facts": {
             "insurer": [
-              "Reliance General Insurance Company Limited",
-              "Reliance General Insurance Company Ltd."
+              "Reliance General Insurance Company Limited"
             ],
             "previous_insurer": [
               "Reliance General Insurance Company Ltd."
@@ -2383,12 +2406,14 @@
             "registration_number": [
               "UP-16"
             ],
+            "rto_code": [
+              "UP16"
+            ],
             "rto_location": [
-              "UTTAR PRADESH - Noida"
+              "Noida"
             ],
             "rto_state": [
-              "UTTAR PRADESH",
-              "Uttar Pradesh"
+              "UTTAR PRADESH"
             ],
             "ncb_percent": [
               "25"
@@ -2400,16 +2425,13 @@
               "2519.0"
             ],
             "net_premium": [
-              "7233.00"
+              "7233.0"
             ],
             "gross_premium": [
-              "8535.00"
+              "8535.0"
             ],
             "policy_start": [
               "2025-12-23"
-            ],
-            "issue_date": [
-              "2025-12-12"
             ],
             "addons": [
               [
@@ -2420,6 +2442,10 @@
                 "Key Protect cover",
                 "Emergency Medical Assistance",
                 "Assistance cover- 24/7 RSA"
+              ],
+              [
+                "Nil Depreciation Cover",
+                "Key protect cover"
               ]
             ],
             "cpa_opted": [
@@ -2436,56 +2462,6 @@
             "page": 2,
             "row": null,
             "field": "Reliance General Insurance Company Limited.",
-            "quote": "Reliance General Insurance Company Limited."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 3,
-            "row": null,
-            "field": "Registered & Corporate Office",
-            "quote": "Reliance General Insurance Company Limited, 6th Floor, Oberoi Commerz"
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 5,
-            "row": null,
-            "field": "Reliance General Insurance Company Limited.",
-            "quote": "Reliance General Insurance Company Limited."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 7,
-            "row": null,
-            "field": "Registered & Corporate Office",
-            "quote": "Registered & Corporate Office: Reliance General Insurance Company Limited, 6"
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 9,
-            "row": null,
-            "field": "Reliance General Insurance Company Limited.",
-            "quote": "Reliance General Insurance Company Limited."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 10,
-            "row": null,
-            "field": "Reliance General Insurance Company Limited.",
             "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
           },
           {
@@ -2493,7 +2469,7 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 11,
+            "page": 7,
             "row": null,
             "field": "Reliance General Insurance Company Limited.",
             "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
@@ -2504,26 +2480,6 @@
             "sheet": null,
             "cells": null,
             "page": 12,
-            "row": null,
-            "field": "Reliance General Insurance Company Limited.",
-            "quote": "Reliance General Insurance Company Limited."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 13,
-            "row": null,
-            "field": "Full Name of previous insurer",
-            "quote": "Full Name of previous insurer Reliance General Insurance Company Ltd."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 14,
             "row": null,
             "field": "Reliance General Insurance Company Limited.",
             "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
@@ -2547,26 +2503,6 @@
             "row": null,
             "field": "Reliance Private Car Package Policy- Schedule",
             "quote": "Reliance Private Car Package Policy- Schedule"
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 3,
-            "row": null,
-            "field": "Deductible under Section-I",
-            "quote": "Deductible under Section-I : (i) Compulsory deductible ₹ 1000/- (ii) 5% Available Kilometer limit or Grace Limit, whichever is lower."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 5,
-            "row": null,
-            "field": "Vehicle Own Damage + Third Party Coverage",
-            "quote": "Vehicle Own Damage + Third Party Coverage"
           },
           {
             "source": "pvt-car-comprehensive-reliance.pdf",
@@ -2593,30 +2529,10 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 3,
-            "row": null,
-            "field": "Assistance Cover Annexure",
-            "quote": "https://www.reliancegeneral.co.in/downloads/reliance-pvt-car-assistance-cover-annexure.pdf"
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 5,
-            "row": null,
-            "field": "Private Car Liability",
-            "quote": "Private Car Liability"
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
             "page": 9,
             "row": null,
-            "field": "Type of Vehicle",
-            "quote": "Type of Vehicle Four wheeler"
+            "field": "Reliance Private Car Package Policy - Proposal Form",
+            "quote": "Reliance Private Car Package Policy - Proposal Form"
           },
           {
             "source": "pvt-car-comprehensive-reliance.pdf",
@@ -2626,7 +2542,7 @@
             "page": 12,
             "row": null,
             "field": "Private Car",
-            "quote": "Private Car :"
+            "quote": "Private Car Liability Only Policy"
           },
           {
             "source": "pvt-car-comprehensive-reliance.pdf",
@@ -2634,16 +2550,6 @@
             "sheet": null,
             "cells": null,
             "page": 2,
-            "row": null,
-            "field": "Make / Model & Variant",
-            "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 5,
             "row": null,
             "field": "Make / Model & Variant",
             "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
@@ -2673,27 +2579,7 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 5,
-            "row": null,
-            "field": "Make / Model & Variant",
-            "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
             "page": 2,
-            "row": null,
-            "field": "Make / Model & Variant",
-            "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 5,
             "row": null,
             "field": "Make / Model & Variant",
             "quote": "Make / Model & Variant RENAULT KWID 1.0 RXT O"
@@ -2773,7 +2659,7 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 5,
+            "page": 2,
             "row": null,
             "field": "Registration No.",
             "quote": "Registration No. UP16"
@@ -2793,7 +2679,7 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 5,
+            "page": 2,
             "row": null,
             "field": "RTO Location",
             "quote": "RTO Location UTTAR PRADESH - Noida"
@@ -2805,18 +2691,58 @@
             "cells": null,
             "page": 2,
             "row": null,
-            "field": "RTO Location",
-            "quote": "RTO Location UTTAR PRADESH - Noida"
+            "field": "Deduct 25 % for NCB",
+            "quote": "Deduct 25 % for NCB -350.01"
           },
           {
             "source": "pvt-car-comprehensive-reliance.pdf",
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 5,
+            "page": 2,
             "row": null,
-            "field": "RTO Location",
-            "quote": "RTO Location UTTAR PRADESH - Noida"
+            "field": "TOTAL OWN DAMAGE PREMIUM",
+            "quote": "TOTAL OWN DAMAGE PREMIUM 4,714.00"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "TOTAL LIABILITY PREMIUM",
+            "quote": "TOTAL LIABILITY PREMIUM 2,519.00"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "TOTAL PACKAGE PREMIUM (Sec I + II + III)",
+            "quote": "TOTAL PACKAGE PREMIUM (Sec I + II + III) 7,233.00"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "TOTAL PREMIUM PAYABLE (₹)",
+            "quote": "TOTAL PREMIUM PAYABLE (₹) 8,535.00"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Period of Insurance",
+            "quote": "From 00:00 Hrs on 23-Dec-2025 to Midnight of 22-Dec-2026"
           },
           {
             "source": "pvt-car-comprehensive-reliance.pdf",
@@ -2825,31 +2751,76 @@
             "cells": null,
             "page": 9,
             "row": null,
-            "field": "State",
-            "quote": "State UTTAR PRADESH"
+            "field": "Period of Insurance",
+            "quote": "Period of Insurance : From 00:00 Hrs on 23-Dec-2025"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Add on Cover/s Opted",
+            "quote": "Add on Cover/s Opted Nil Depreciation Consumable Expenses Engine Protector"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 11,
+            "row": null,
+            "field": "Nil Depreciation Cover",
+            "quote": "Nil Depreciation Cover Yes"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 11,
+            "row": null,
+            "field": "Key protect cover",
+            "quote": "Key protect cover Yes"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Compulsory PA cover to Owner Driver",
+            "quote": "Compulsory PA cover to Owner Driver 375.00"
           }
         ]
       },
       {
         "order": 2,
         "stage": "validation",
-        "description": "3 fact issue(s) recorded",
+        "description": "4 fact issue(s) recorded",
         "data": {
           "issues": [
             {
+              "field": "brand_new",
+              "kind": "missing",
+              "detail": "The New / Second Hand checkboxes at item 36 are both unticked."
+            },
+            {
               "field": "fuel",
               "kind": "missing",
-              "detail": "No fuel type field printed on page 2."
+              "detail": "No fuel type is printed; the CNG/LPG/Bi Fuel checkboxes on page 11 are all unchecked"
             },
             {
-              "field": "rto_state",
-              "kind": "conflict",
-              "detail": "conflicting values: UTTAR PRADESH, Uttar Pradesh"
-            },
-            {
-              "field": "od_term_years",
+              "field": "issue_date",
               "kind": "missing",
-              "detail": "Field not printed on page 2"
+              "detail": "The only dates printed are proposal/declaration dates (12 Dec 2025 06:00), not a policy issue date."
+            },
+            {
+              "field": "addons",
+              "kind": "conflict",
+              "detail": "conflicting values: ['Nil Depreciation', 'Consumable Expenses', 'Engine Protector', 'Loss of Personal Belongings', 'Key Protect cover', 'Emergency Medical Assistance', 'Assistance cover- 24/7 RSA'], ['Nil Depreciation Cover', 'Key protect cover']"
             }
           ]
         },
@@ -2871,56 +2842,6 @@
             "page": 2,
             "row": null,
             "field": "Reliance General Insurance Company Limited.",
-            "quote": "Reliance General Insurance Company Limited."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 3,
-            "row": null,
-            "field": "Registered & Corporate Office",
-            "quote": "Reliance General Insurance Company Limited, 6th Floor, Oberoi Commerz"
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 5,
-            "row": null,
-            "field": "Reliance General Insurance Company Limited.",
-            "quote": "Reliance General Insurance Company Limited."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 7,
-            "row": null,
-            "field": "Registered & Corporate Office",
-            "quote": "Registered & Corporate Office: Reliance General Insurance Company Limited, 6"
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 9,
-            "row": null,
-            "field": "Reliance General Insurance Company Limited.",
-            "quote": "Reliance General Insurance Company Limited."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 10,
-            "row": null,
-            "field": "Reliance General Insurance Company Limited.",
             "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
           },
           {
@@ -2928,7 +2849,7 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 11,
+            "page": 7,
             "row": null,
             "field": "Reliance General Insurance Company Limited.",
             "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
@@ -2941,27 +2862,7 @@
             "page": 12,
             "row": null,
             "field": "Reliance General Insurance Company Limited.",
-            "quote": "Reliance General Insurance Company Limited."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 14,
-            "row": null,
-            "field": "Reliance General Insurance Company Limited.",
             "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 13,
-            "row": null,
-            "field": "Full Name of previous insurer",
-            "quote": "Full Name of previous insurer Reliance General Insurance Company Ltd."
           },
           {
             "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
@@ -2993,9 +2894,6 @@
             }
           ],
           "policy_dates": {
-            "issue_date": [
-              "2025-12-12"
-            ],
             "policy_start": [
               "2025-12-23"
             ]
@@ -3027,11 +2925,12 @@
       {
         "order": 5,
         "stage": "enumeration",
-        "description": "Evaluating 96 scenario(s) over decisive dimensions",
+        "description": "Evaluating 192 scenario(s) over decisive dimensions",
         "data": {
           "dimensions": {
             "addons": [
-              "('Nil Depreciation', 'Consumable Expenses', 'Engine Protector', 'Loss of Personal Belongings', 'Key Protect cover', 'Emergency Medical Assistance', 'Assistance cover- 24/7 RSA') (fact)"
+              "('Nil Depreciation', 'Consumable Expenses', 'Engine Protector', 'Loss of Personal Belongings', 'Key Protect cover', 'Emergency Medical Assistance', 'Assistance cover- 24/7 RSA') (conflict)",
+              "('Nil Depreciation Cover', 'Key protect cover') (conflict)"
             ],
             "business_type": [
               "renewal (derived)"
@@ -3080,6 +2979,36 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "Add on Cover/s Opted",
+            "quote": "Add on Cover/s Opted Nil Depreciation Consumable Expenses Engine Protector"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 11,
+            "row": null,
+            "field": "Nil Depreciation Cover",
+            "quote": "Nil Depreciation Cover Yes"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 11,
+            "row": null,
+            "field": "Key protect cover",
+            "quote": "Key protect cover Yes"
+          },
+          {
+            "source": "pvt-car-comprehensive-reliance.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
             "page": 13,
             "row": null,
             "field": "Full Name of previous insurer",
@@ -3093,56 +3022,6 @@
             "page": 2,
             "row": null,
             "field": "Reliance General Insurance Company Limited.",
-            "quote": "Reliance General Insurance Company Limited."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 3,
-            "row": null,
-            "field": "Registered & Corporate Office",
-            "quote": "Reliance General Insurance Company Limited, 6th Floor, Oberoi Commerz"
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 5,
-            "row": null,
-            "field": "Reliance General Insurance Company Limited.",
-            "quote": "Reliance General Insurance Company Limited."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 7,
-            "row": null,
-            "field": "Registered & Corporate Office",
-            "quote": "Registered & Corporate Office: Reliance General Insurance Company Limited, 6"
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 9,
-            "row": null,
-            "field": "Reliance General Insurance Company Limited.",
-            "quote": "Reliance General Insurance Company Limited."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 10,
-            "row": null,
-            "field": "Reliance General Insurance Company Limited.",
             "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
           },
           {
@@ -3150,7 +3029,7 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 11,
+            "page": 7,
             "row": null,
             "field": "Reliance General Insurance Company Limited.",
             "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
@@ -3161,16 +3040,6 @@
             "sheet": null,
             "cells": null,
             "page": 12,
-            "row": null,
-            "field": "Reliance General Insurance Company Limited.",
-            "quote": "Reliance General Insurance Company Limited."
-          },
-          {
-            "source": "pvt-car-comprehensive-reliance.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 14,
             "row": null,
             "field": "Reliance General Insurance Company Limited.",
             "quote": "Reliance General Insurance Company Limited. IRDAI Registration No. 103"
@@ -3268,49 +3137,49 @@
               "od": "17.5%",
               "tp": "0%",
               "reason": null,
-              "scenarios": 8
+              "scenarios": 16
             },
             {
               "outcome": "rate",
               "od": "21.375%",
               "tp": "0%",
               "reason": null,
-              "scenarios": 8
+              "scenarios": 16
             },
             {
               "outcome": "rate",
               "od": "5%",
               "tp": "0%",
               "reason": null,
-              "scenarios": 16
+              "scenarios": 32
             },
             {
               "outcome": "rate",
               "od": "9.5%",
               "tp": "0%",
               "reason": null,
-              "scenarios": 16
+              "scenarios": 32
             },
             {
               "outcome": "undeterminable",
               "od": "—",
               "tp": "—",
               "reason": "fuel 'cng' is not named in the column headers 'Petrol/Bifuel/Comp' / 'Diesel/EV/Comp'",
-              "scenarios": 16
+              "scenarios": 32
             },
             {
               "outcome": "undeterminable",
               "od": "—",
               "tp": "—",
               "reason": "fuel 'hybrid' is not named in the column headers 'Petrol/Bifuel/Comp' / 'Diesel/EV/Comp'",
-              "scenarios": 16
+              "scenarios": 32
             },
             {
               "outcome": "undeterminable",
               "od": "—",
               "tp": "—",
               "reason": "fuel 'lpg' is not named in the column headers 'Petrol/Bifuel/Comp' / 'Diesel/EV/Comp'",
-              "scenarios": 16
+              "scenarios": 32
             }
           ]
         },

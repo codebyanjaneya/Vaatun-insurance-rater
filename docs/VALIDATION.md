@@ -225,3 +225,23 @@ PNG encoding are under 10%, so there is nothing to win in the surrounding code. 
 CPU count (it was 4 on a 2-vCPU host). A 30-50% reduction is not achievable safely without more CPU or by skipping pages;
 the lever is the instance size. Independent extraction batches could run concurrently (saves ~10 s on Tata AIG and
 ~15-20 s on Reliance) at the cost of a more complex retry/budget path; not done.
+
+## 10. Final hosted release checks (commit 6297e8d, 2026-11-29/30)
+
+Provider `claude-opus-5-5`, application-level budget $0.75 per document / $2 per 24 h / $5 lifetime. Total spent by the
+whole project on the Anthropic API, from the append-only ledger: **$1.45** (including the $0.73 seeded for pre-ledger
+use). Anthropic Console spending limits and zero data retention were **not verified** by the owner; the ledger is the
+only enforced limit.
+
+| Check | Result |
+|---|---|
+| Hosted reprocess on the final build | Go Digit resolved TP 29.5% (`4W SATP!E293`), Tata AIG resolved TP 38% (with the base-commission/GWP warning), HDFC ERGO ambiguous (5 candidates), Reliance ambiguous (7 candidates); costs $0.062 / $0.141 / $0.075 / $0.242 |
+| Unseen synthetic policy (Go Digit, GJ13, 11.8 years old) | Hosted result TP 47.5%, OD not applicable, grid cell `4W SATP!E93`: identical to the expectation computed independently from the workbook cells; cost $0.041 |
+| Registration-prefix recovery (Go Digit sometimes lost the RTO prefix on the hosted run) | Fix: if no registration value is accepted, one bounded second request asks only for it (same provider, same budget ledger, same evidence validation). Unit-tested, and run once live with the real provider on the synthetic PDF after the first answer had its registration removed: 2 calls, `GJ-13` / RTO `GJ13` recovered, $0.050. The earlier failure rate (about 1 in 2 hosted runs) was measured before the fix; it was not re-measured with many paid runs |
+| Delete document | The synthetic upload was deleted from the UI; its document, analysis, job, consent rows and Storage object were all gone afterwards. A stray failed upload (a grid file, not a policy) was removed by the operator |
+| Authorization gate | External processing of non-sample uploads is off by default; it was enabled for the owner account only for the synthetic test and then reverted (flag and server setting) |
+
+Known limitations: a failed upload has no Delete button in the UI (only completed analyses do); the spend ledger is a
+local file on the single instance (append-only, survives redeploys of the application directory, not instance loss);
+the speed targets were not demonstrated beyond the measured hosted gain on Reliance; Anthropic ZDR and Console limits are
+unverified.

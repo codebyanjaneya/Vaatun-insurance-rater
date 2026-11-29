@@ -3,722 +3,597 @@
   "sha256": "ec180dc9dfa947ccd388a08b2350988b490551072b52878c998a14a7c5e24249",
   "status": "rated",
   "extraction": {
-    "status": "ok",
-    "provider": "groq",
-    "model": "qwen/qwen3.8-27b",
-    "prompt_version": "2026-11-28.3",
-    "privacy": "redact",
-    "attempts": 0,
     "error": null,
+    "model": "claude-opus-5-5",
+    "usage": {
+      "batches": 2,
+      "api_calls": 2,
+      "pages_sent": 6,
+      "images_sent": 6,
+      "ocr_seconds": 54.44,
+      "pages_total": 12,
+      "cached_calls": 0,
+      "est_cost_usd": 0.14058,
+      "failed_calls": 0,
+      "input_tokens": 19850,
+      "output_tokens": 3059,
+      "total_seconds": 83.73,
+      "provider_seconds": 26.997
+    },
     "issues": [
       {
-        "field": "make",
         "page": 11,
+        "field": "make",
         "detail": "value rejected: label 'Vehicle Details' does not describe 'make'"
       },
       {
-        "field": "model",
         "page": 11,
+        "field": "model",
         "detail": "value rejected: label 'Vehicle Details' does not describe 'model'"
       },
       {
-        "field": "variant",
         "page": 11,
+        "field": "variant",
         "detail": "value rejected: label 'Vehicle Details' does not describe 'variant'"
       }
     ],
-    "model_warnings": [],
-    "document_type": "motor_policy",
-    "usage": {
-      "api_calls": 0,
-      "failed_calls": 0,
-      "batches": 6,
-      "input_tokens": 0,
-      "output_tokens": 0,
-      "est_cost_usd": 0.0,
-      "provider_seconds": 0.0,
-      "ocr_seconds": 3.47,
-      "total_seconds": 3.55,
-      "pages_total": 12,
-      "pages_sent": 6,
-      "images_sent": 0,
-      "cached_calls": 6
-    },
+    "status": "ok",
+    "privacy": "redact",
+    "attempts": 2,
+    "provider": "claude",
+    "recovery": [],
     "incomplete": [],
     "stop_reason": null,
+    "document_type": "motor_policy",
     "retry_after_s": null,
-    "recovery": []
+    "model_warnings": [],
+    "prompt_version": "2026-11-28.3"
   },
   "facts": {
-    "document": "pvt-car-satp-tata-aig.pdf",
-    "insurer": {
-      "values": [
-        {
-          "value": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
-              "row": null,
-              "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-              "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-            }
-          ]
-        },
-        {
-          "value": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 4,
-              "row": null,
-              "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-              "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-            }
-          ]
-        },
-        {
-          "value": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-              "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-            }
-          ]
-        },
-        {
-          "value": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 9,
-              "row": null,
-              "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-              "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-            }
-          ]
-        },
-        {
-          "value": "TATA AIG General Insurance Company Limited",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 10,
-              "row": null,
-              "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-              "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-            }
-          ]
-        },
-        {
-          "value": "TATA AIG GENERAL INSURANCE CO.LTD.",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 11,
-              "row": null,
-              "field": "Name of the Insurer",
-              "quote": "Name of the Insurer: TATA AIG GENERAL INSURANCE CO.LTD."
-            }
-          ]
-        }
-      ],
-      "confidence": "medium",
-      "source": "extracted",
-      "note": null
-    },
-    "previous_insurer": {
-      "values": [
-        {
-          "value": "TATA AIG GENERAL INSURANCE CO.LTD.",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 11,
-              "row": null,
-              "field": "Name of the Insurer",
-              "quote": "Name of the Insurer: TATA AIG GENERAL INSURANCE CO.LTD."
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "brand_new": {
-      "values": [],
-      "confidence": "high",
-      "source": "manual_fixture",
-      "note": null
-    },
-    "policy_type": {
-      "values": [
-        {
-          "value": "satp",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
-              "row": null,
-              "field": "Auto Secure - Liability Only Policy",
-              "quote": "Auto Secure - Liability Only Policy"
-            }
-          ]
-        },
-        {
-          "value": "satp",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 4,
-              "row": null,
-              "field": "Auto Secure - Liability Only Policy",
-              "quote": "Auto Secure - Liability Only Policy"
-            }
-          ]
-        },
-        {
-          "value": "satp",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "Auto Secure - Liability Only Policy",
-              "quote": "Auto Secure - Liability Only Policy"
-            }
-          ]
-        },
-        {
-          "value": "satp",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 9,
-              "row": null,
-              "field": "Auto Secure - Liability Only Policy",
-              "quote": "Auto Secure - Liability Only Policy"
-            }
-          ]
-        },
-        {
-          "value": "satp",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 10,
-              "row": null,
-              "field": "Auto Secure - Liability Only Policy",
-              "quote": "Auto Secure - Liability Only Policy"
-            }
-          ]
-        },
-        {
-          "value": "satp",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 11,
-              "row": null,
-              "field": "Auto Secure - Liability Only Policy",
-              "quote": "Auto Secure - Liability Only Policy"
-            }
-          ]
-        }
-      ],
-      "confidence": "medium",
-      "source": "extracted",
-      "note": null
-    },
-    "vehicle_category": {
-      "values": [
-        {
-          "value": "private_car",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 4,
-              "row": null,
-              "field": "Body Type",
-              "quote": "Body Type HATCH BACK"
-            }
-          ]
-        },
-        {
-          "value": "private_car",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 11,
-              "row": null,
-              "field": "Vehicle Type",
-              "quote": "Vehicle Type: HATCH BACK"
-            }
-          ]
-        }
-      ],
-      "confidence": "medium",
-      "source": "extracted",
-      "note": null
-    },
-    "make": {
-      "values": [
-        {
-          "value": "MARUTI",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 4,
-              "row": null,
-              "field": "Make / Model / Variant",
-              "quote": "Make / Model / Variant MARUTI / ZEN ESTILO / LXI CNG"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "model": {
-      "values": [
-        {
-          "value": "ZEN ESTILO",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 4,
-              "row": null,
-              "field": "Make / Model / Variant",
-              "quote": "Make / Model / Variant MARUTI / ZEN ESTILO / LXI CNG"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "variant": {
-      "values": [
-        {
-          "value": "LXI CNG",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 4,
-              "row": null,
-              "field": "Make / Model / Variant",
-              "quote": "Make / Model / Variant MARUTI / ZEN ESTILO / LXI CNG"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "fuel": {
-      "values": [
-        {
-          "value": "cng",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 4,
-              "row": null,
-              "field": "Fuel Type",
-              "quote": "Fuel Type CNG"
-            }
-          ]
-        },
-        {
-          "value": "cng",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 11,
-              "row": null,
-              "field": "Fuel Type",
-              "quote": "Fuel Type: CNG"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
     "cc": {
+      "note": null,
+      "source": "extracted",
       "values": [
         {
           "value": 998,
           "citations": [
             {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 4,
               "row": null,
+              "kind": "policy",
+              "page": 4,
+              "cells": null,
               "field": "CC/KW",
-              "quote": "CC/KW 998"
+              "quote": "CC/KW 998",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
             }
           ]
         }
       ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
+      "confidence": "high"
     },
+    "fuel": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "cng",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 4,
+              "cells": null,
+              "field": "Fuel Type",
+              "quote": "Fuel Type CNG",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        },
+        {
+          "value": "cng",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 11,
+              "cells": null,
+              "field": "Fuel Type",
+              "quote": "Fuel Type: CNG",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "make": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "MARUTI",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 4,
+              "cells": null,
+              "field": "Make / Model / Variant",
+              "quote": "Make / Model / Variant MARUTI / ZEN ESTILO / LXI CNG",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "model": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "ZEN ESTILO",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 4,
+              "cells": null,
+              "field": "Make / Model / Variant",
+              "quote": "Make / Model / Variant MARUTI / ZEN ESTILO / LXI CNG",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "addons": {
+      "note": null,
+      "source": "manual_fixture",
+      "values": [],
+      "confidence": "high"
+    },
+    "insurer": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
+              "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            },
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 10,
+              "cells": null,
+              "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
+              "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    "variant": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "LXI CNG",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 4,
+              "cells": null,
+              "field": "Make / Model / Variant",
+              "quote": "Make / Model / Variant MARUTI / ZEN ESTILO / LXI CNG",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "document": "pvt-car-satp-tata-aig.pdf",
     "mfg_year": {
+      "note": null,
+      "source": "extracted",
       "values": [
         {
           "value": 2011,
           "citations": [
             {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 4,
               "row": null,
+              "kind": "policy",
+              "page": 4,
+              "cells": null,
               "field": "Mfg. Year",
-              "quote": "Mfg. Year 2011"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "mfg_month": {
-      "values": [],
-      "confidence": "high",
-      "source": "extracted",
-      "note": "Not printed"
-    },
-    "registration_number": {
-      "values": [
-        {
-          "value": "DL-9C",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
+              "quote": "Mfg. Year 2011",
               "sheet": null,
-              "cells": null,
-              "page": 4,
-              "row": null,
-              "field": "Registration No.",
-              "quote": "Registration No. DL 9C"
+              "source": "pvt-car-satp-tata-aig.pdf"
             }
           ]
         }
       ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
+      "confidence": "high"
     },
     "rto_code": {
-      "values": [],
-      "confidence": "high",
-      "source": "manual_fixture",
-      "note": null
-    },
-    "rto_location": {
+      "note": "derived from the printed registration number (DL-9)",
+      "source": "derived",
       "values": [
         {
-          "value": "DELHI",
+          "value": "DL09",
           "citations": [
             {
-              "source": "pvt-car-satp-tata-aig.pdf",
+              "row": null,
               "kind": "policy",
-              "sheet": null,
-              "cells": null,
               "page": 4,
-              "row": null,
-              "field": "RTO Location",
-              "quote": "RTO Location DELHI"
+              "cells": null,
+              "field": "Registration No.",
+              "quote": "Registration No. DL 9",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
             }
           ]
         }
       ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
+      "confidence": "high"
     },
-    "rto_state": {
-      "values": [
-        {
-          "value": "DELHI",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 4,
-              "row": null,
-              "field": "RTO Location",
-              "quote": "RTO Location DELHI"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "ncb_percent": {
-      "values": [],
-      "confidence": "high",
-      "source": "extracted",
-      "note": "NCB in Previous Policy is NA"
-    },
-    "od_premium": {
-      "values": [],
-      "confidence": "high",
-      "source": "extracted",
-      "note": "Not printed"
-    },
-    "tp_premium": {
-      "values": [
-        {
-          "value": "2154",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "Total Liability Premium (A)",
-              "quote": "Total Liability Premium (A) ₹ 2154"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "net_premium": {
-      "values": [
-        {
-          "value": "2154",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "Net Premium (B)",
-              "quote": "Net Premium (B) ₹ 2154"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "gross_premium": {
-      "values": [
-        {
-          "value": "2542",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
-              "row": null,
-              "field": "Premium Amount (Including GST)",
-              "quote": "Premium Amount (Including GST) ₹ 2542"
-            }
-          ]
-        },
-        {
-          "value": "2542",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 5,
-              "row": null,
-              "field": "Total Policy Premium",
-              "quote": "Total Policy Premium ₹ 2542"
-            }
-          ]
-        },
-        {
-          "value": "2542",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 10,
-              "row": null,
-              "field": "Total Premium (₹) (Including GST)",
-              "quote": "Total Premium (₹) (Including GST) 2542"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "policy_start": {
-      "values": [
-        {
-          "value": "2026-04-01",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
-              "row": null,
-              "field": "Valid From",
-              "quote": "Valid From 01/04/2026 (00:00 Hrs)"
-            }
-          ]
-        },
-        {
-          "value": "2026-04-01",
-          "citations": [
-            {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 11,
-              "row": null,
-              "field": "TP Cover Period",
-              "quote": "TP Cover Period: 01/04/2026 (00:00 Hrs) to 31/03/2027 (Midnight)"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "issue_date": {
-      "values": [],
-      "confidence": "high",
-      "source": "extracted",
-      "note": "Date of Issue not printed on this page"
-    },
-    "od_term_years": {
-      "values": [],
-      "confidence": "high",
+    "brand_new": {
+      "note": null,
       "source": "manual_fixture",
-      "note": null
-    },
-    "addons": {
       "values": [],
-      "confidence": "high",
-      "source": "extracted",
-      "note": "Not printed"
+      "confidence": "high"
     },
     "cpa_opted": {
+      "note": null,
+      "source": "extracted",
       "values": [
         {
           "value": false,
           "citations": [
             {
-              "source": "pvt-car-satp-tata-aig.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
               "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
               "field": "Compulsory PA Cover for Owner-Driver",
-              "quote": "Compulsory PA Cover for Owner-Driver NA"
+              "quote": "Compulsory PA Cover for Owner-Driver NA NA",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        },
+        {
+          "value": false,
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 11,
+              "cells": null,
+              "field": "CPA Cover, if not opted",
+              "quote": "CPA Cover, if not opted: No, Have standalone CPA >= 15 L",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
             }
           ]
         }
       ],
-      "confidence": "high",
+      "confidence": "high"
+    },
+    "mfg_month": {
+      "note": null,
+      "source": "manual_fixture",
+      "values": [],
+      "confidence": "high"
+    },
+    "rto_state": {
+      "note": null,
+      "source": "manual_fixture",
+      "values": [],
+      "confidence": "high"
+    },
+    "issue_date": {
+      "note": null,
+      "source": "manual_fixture",
+      "values": [],
+      "confidence": "high"
+    },
+    "od_premium": {
+      "note": null,
+      "source": "manual_fixture",
+      "values": [],
+      "confidence": "high"
+    },
+    "tp_premium": {
+      "note": null,
       "source": "extracted",
-      "note": null
+      "values": [
+        {
+          "value": "2154",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 5,
+              "cells": null,
+              "field": "Total Liability Premium (A)",
+              "quote": "Total Liability Premium (A) ₹ 2154",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "ncb_percent": {
+      "note": "NCB in Previous Policy and NCB Claimed are printed as NA.",
+      "source": "extracted",
+      "values": [],
+      "confidence": "high"
+    },
+    "net_premium": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "2154",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 5,
+              "cells": null,
+              "field": "Net Premium (B)",
+              "quote": "Net Premium (B) ₹ 2154",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "policy_type": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "satp",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "Auto Secure - Liability Only Policy",
+              "quote": "Auto Secure - Liability Only Policy",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        },
+        {
+          "value": "satp",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 11,
+              "cells": null,
+              "field": "Auto Secure - Liability Only Policy",
+              "quote": "Auto Secure - Liability Only Policy",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    "policy_start": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "2026-04-01",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "Valid From",
+              "quote": "Third-Party Cover 01/04/2026 (00:00 Hrs)",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        },
+        {
+          "value": "2026-04-01",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 11,
+              "cells": null,
+              "field": "TP Cover Period",
+              "quote": "TP Cover Period: 01/04/2026 (00:00 Hrs) to 31/03/2027 (Midnight)",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "rto_location": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "DELHI",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 4,
+              "cells": null,
+              "field": "RTO Location",
+              "quote": "RTO Location DELHI",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "gross_premium": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "2542",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 5,
+              "cells": null,
+              "field": "Total Policy Premium",
+              "quote": "Total Policy Premium ₹ 2542",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        },
+        {
+          "value": "2542",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "Premium Amount (Including GST)",
+              "quote": "Premium Amount (Including GST) ₹ 2542",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        },
+        {
+          "value": "2542",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 10,
+              "cells": null,
+              "field": "Total Premium (₹) (Including GST)",
+              "quote": "Total Premium (₹) (Including GST) 2542",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "od_term_years": {
+      "note": null,
+      "source": "manual_fixture",
+      "values": [],
+      "confidence": "high"
+    },
+    "previous_insurer": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "TATA AIG GENERAL INSURANCE CO.LTD.",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 11,
+              "cells": null,
+              "field": "Name of the Insurer",
+              "quote": "Name of the Insurer: TATA AIG GENERAL INSURANCE CO.LTD.",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "vehicle_category": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "private_car",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 11,
+              "cells": null,
+              "field": "Vehicle Type",
+              "quote": "Vehicle Type: HATCH BACK",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    "registration_number": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "DL-9",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 4,
+              "cells": null,
+              "field": "Registration No.",
+              "quote": "Registration No. DL 9",
+              "sheet": null,
+              "source": "pvt-car-satp-tata-aig.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
     }
   },
   "rating": {
@@ -1026,46 +901,25 @@
     ],
     "fact_issues": [
       {
-        "field": "mfg_month",
-        "kind": "missing",
-        "detail": "Not printed",
-        "citations": []
-      },
-      {
         "field": "ncb_percent",
         "kind": "missing",
-        "detail": "NCB in Previous Policy is NA",
-        "citations": []
-      },
-      {
-        "field": "od_premium",
-        "kind": "missing",
-        "detail": "Not printed",
-        "citations": []
-      },
-      {
-        "field": "issue_date",
-        "kind": "missing",
-        "detail": "Date of Issue not printed on this page",
-        "citations": []
-      },
-      {
-        "field": "addons",
-        "kind": "missing",
-        "detail": "Not printed",
+        "detail": "NCB in Previous Policy and NCB Claimed are printed as NA.",
         "citations": []
       }
     ],
     "decisive_unknowns": [],
     "clarifications": [],
     "unresolved_interpretations": [],
-    "warnings": [],
+    "warnings": [
+      "Tata AIG Pvtcar: the rate shown is the grid's base commission only. The workbook states that additional GWP-based conditions (an incremental commission, Pvtcar!F3 and General Guidelines!C5) may apply on top; they depend on the broker's premium volume, cannot be evaluated from a policy document and are not included in this rate."
+    ],
     "confidence": {
       "level": "medium",
       "explanation": [
         "resolved by rate invariance over has_addons, has_ncb, tata_type",
         "some extracted facts have reduced confidence: insurer, policy_type, vehicle_category",
-        "5 non-decisive fact issue(s) recorded"
+        "Tata AIG Pvtcar: the rate shown is the grid's base commission only. The workbook states that additional GWP-based conditions (an incremental commission, Pvtcar!F3 and General Guidelines!C5) may apply on top; they depend on the broker's premium volume, cannot be evaluated from a policy document and are not included in this rate.",
+        "1 non-decisive fact issue(s) recorded"
       ]
     },
     "trace": [
@@ -1076,9 +930,7 @@
         "data": {
           "facts": {
             "insurer": [
-              "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-              "TATA AIG General Insurance Company Limited",
-              "TATA AIG GENERAL INSURANCE CO.LTD."
+              "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
             ],
             "previous_insurer": [
               "TATA AIG GENERAL INSURANCE CO.LTD."
@@ -1108,12 +960,12 @@
               2011
             ],
             "registration_number": [
-              "DL-9C"
+              "DL-9"
+            ],
+            "rto_code": [
+              "DL09"
             ],
             "rto_location": [
-              "DELHI"
-            ],
-            "rto_state": [
               "DELHI"
             ],
             "tp_premium": [
@@ -1149,50 +1001,10 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 4,
-            "row": null,
-            "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-            "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 5,
-            "row": null,
-            "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-            "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 9,
-            "row": null,
-            "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-            "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
             "page": 10,
             "row": null,
             "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
             "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 11,
-            "row": null,
-            "field": "Name of the Insurer",
-            "quote": "Name of the Insurer: TATA AIG GENERAL INSURANCE CO.LTD."
           },
           {
             "source": "pvt-car-satp-tata-aig.pdf",
@@ -1219,60 +1031,10 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 4,
-            "row": null,
-            "field": "Auto Secure - Liability Only Policy",
-            "quote": "Auto Secure - Liability Only Policy"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 5,
-            "row": null,
-            "field": "Auto Secure - Liability Only Policy",
-            "quote": "Auto Secure - Liability Only Policy"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 9,
-            "row": null,
-            "field": "Auto Secure - Liability Only Policy",
-            "quote": "Auto Secure - Liability Only Policy"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 10,
-            "row": null,
-            "field": "Auto Secure - Liability Only Policy",
-            "quote": "Auto Secure - Liability Only Policy"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
             "page": 11,
             "row": null,
             "field": "Auto Secure - Liability Only Policy",
             "quote": "Auto Secure - Liability Only Policy"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 4,
-            "row": null,
-            "field": "Body Type",
-            "quote": "Body Type HATCH BACK"
           },
           {
             "source": "pvt-car-satp-tata-aig.pdf",
@@ -1362,7 +1124,7 @@
             "page": 4,
             "row": null,
             "field": "Registration No.",
-            "quote": "Registration No. DL 9C"
+            "quote": "Registration No. DL 9"
           },
           {
             "source": "pvt-car-satp-tata-aig.pdf",
@@ -1371,8 +1133,8 @@
             "cells": null,
             "page": 4,
             "row": null,
-            "field": "RTO Location",
-            "quote": "RTO Location DELHI"
+            "field": "Registration No.",
+            "quote": "Registration No. DL 9"
           },
           {
             "source": "pvt-car-satp-tata-aig.pdf",
@@ -1409,20 +1171,20 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 1,
+            "page": 5,
             "row": null,
-            "field": "Premium Amount (Including GST)",
-            "quote": "Premium Amount (Including GST) ₹ 2542"
+            "field": "Total Policy Premium",
+            "quote": "Total Policy Premium ₹ 2542"
           },
           {
             "source": "pvt-car-satp-tata-aig.pdf",
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 5,
+            "page": 1,
             "row": null,
-            "field": "Total Policy Premium",
-            "quote": "Total Policy Premium ₹ 2542"
+            "field": "Premium Amount (Including GST)",
+            "quote": "Premium Amount (Including GST) ₹ 2542"
           },
           {
             "source": "pvt-car-satp-tata-aig.pdf",
@@ -1442,7 +1204,7 @@
             "page": 1,
             "row": null,
             "field": "Valid From",
-            "quote": "Valid From 01/04/2026 (00:00 Hrs)"
+            "quote": "Third-Party Cover 01/04/2026 (00:00 Hrs)"
           },
           {
             "source": "pvt-car-satp-tata-aig.pdf",
@@ -1462,40 +1224,30 @@
             "page": 1,
             "row": null,
             "field": "Compulsory PA Cover for Owner-Driver",
-            "quote": "Compulsory PA Cover for Owner-Driver NA"
+            "quote": "Compulsory PA Cover for Owner-Driver NA NA"
+          },
+          {
+            "source": "pvt-car-satp-tata-aig.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 11,
+            "row": null,
+            "field": "CPA Cover, if not opted",
+            "quote": "CPA Cover, if not opted: No, Have standalone CPA >= 15 L"
           }
         ]
       },
       {
         "order": 2,
         "stage": "validation",
-        "description": "5 fact issue(s) recorded",
+        "description": "1 fact issue(s) recorded",
         "data": {
           "issues": [
             {
-              "field": "mfg_month",
-              "kind": "missing",
-              "detail": "Not printed"
-            },
-            {
               "field": "ncb_percent",
               "kind": "missing",
-              "detail": "NCB in Previous Policy is NA"
-            },
-            {
-              "field": "od_premium",
-              "kind": "missing",
-              "detail": "Not printed"
-            },
-            {
-              "field": "issue_date",
-              "kind": "missing",
-              "detail": "Date of Issue not printed on this page"
-            },
-            {
-              "field": "addons",
-              "kind": "missing",
-              "detail": "Not printed"
+              "detail": "NCB in Previous Policy and NCB Claimed are printed as NA."
             }
           ]
         },
@@ -1524,50 +1276,10 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 4,
-            "row": null,
-            "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-            "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 5,
-            "row": null,
-            "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-            "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 9,
-            "row": null,
-            "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-            "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
             "page": 10,
             "row": null,
             "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
             "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 11,
-            "row": null,
-            "field": "Name of the Insurer",
-            "quote": "Name of the Insurer: TATA AIG GENERAL INSURANCE CO.LTD."
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1690,27 +1402,7 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 4,
-            "row": null,
-            "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-            "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 5,
-            "row": null,
-            "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
-            "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"
-          },
-          {
-            "source": "pvt-car-satp-tata-aig.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 9,
+            "page": 10,
             "row": null,
             "field": "TATA AIG GENERAL INSURANCE COMPANY LIMITED",
             "quote": "TATA AIG GENERAL INSURANCE COMPANY LIMITED"

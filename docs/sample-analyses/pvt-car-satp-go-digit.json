@@ -3,534 +3,519 @@
   "sha256": "4854e968d2280cb4ca6022b0b385328e14847d059a60bf186edf248df4bd4a26",
   "status": "rated",
   "extraction": {
-    "status": "ok",
-    "provider": "groq",
-    "model": "qwen/qwen3.8-27b",
-    "prompt_version": "2026-11-28.3",
-    "privacy": "redact",
-    "attempts": 0,
     "error": null,
+    "model": "claude-opus-5-5",
+    "usage": {
+      "batches": 1,
+      "api_calls": 1,
+      "pages_sent": 2,
+      "images_sent": 2,
+      "ocr_seconds": 26.36,
+      "pages_total": 4,
+      "cached_calls": 0,
+      "est_cost_usd": 0.062464,
+      "failed_calls": 0,
+      "input_tokens": 7071,
+      "output_tokens": 1709,
+      "total_seconds": 40.69,
+      "provider_seconds": 13.167
+    },
     "issues": [
       {
-        "field": "cpa_opted",
         "page": 2,
-        "detail": "value rejected: 'PA cover for 5 passengers' does not describe compulsory personal accident cover for the owner-driver"
+        "field": "cpa_opted",
+        "detail": "value not found on the cited page"
       }
     ],
-    "model_warnings": [],
-    "document_type": "motor_policy",
-    "usage": {
-      "api_calls": 1,
-      "failed_calls": 0,
-      "batches": 2,
-      "input_tokens": 2876,
-      "output_tokens": 57,
-      "est_cost_usd": 0.002529,
-      "provider_seconds": 0.0,
-      "ocr_seconds": 1.26,
-      "total_seconds": 3.12,
-      "pages_total": 4,
-      "pages_sent": 2,
-      "images_sent": 0,
-      "cached_calls": 2
-    },
+    "status": "ok",
+    "privacy": "redact",
+    "attempts": 1,
+    "provider": "claude",
+    "recovery": [],
     "incomplete": [],
     "stop_reason": null,
+    "document_type": "motor_policy",
     "retry_after_s": null,
-    "recovery": [
-      "recovery asked page 2 for cpa_opted"
-    ]
+    "model_warnings": [],
+    "prompt_version": "2026-11-28.3"
   },
   "facts": {
-    "document": "pvt-car-satp-go-digit.pdf",
-    "insurer": {
-      "values": [
-        {
-          "value": "Go Digit General Insurance Ltd.",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
-              "row": null,
-              "field": "Go Digit General Insurance Ltd.",
-              "quote": "Go Digit General Insurance Ltd."
-            }
-          ]
-        },
-        {
-          "value": "Go Digit General Insurance Ltd.",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Go Digit General Insurance Ltd.",
-              "quote": "Go Digit General Insurance Ltd."
-            }
-          ]
-        }
-      ],
-      "confidence": "medium",
-      "source": "extracted",
-      "note": null
-    },
-    "previous_insurer": {
-      "values": [
-        {
-          "value": "Go Digit General Insurance Limited",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Previous Insurer",
-              "quote": "Previous Insurer Go Digit General Insurance Limited"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "brand_new": {
-      "values": [],
-      "confidence": "high",
-      "source": "manual_fixture",
-      "note": null
-    },
-    "policy_type": {
-      "values": [
-        {
-          "value": "satp",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
-              "row": null,
-              "field": "Digit Private Car Liability Only Policy",
-              "quote": "Digit Private Car Liability Only Policy"
-            }
-          ]
-        },
-        {
-          "value": "satp",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Digit Private Car Liability Only Policy",
-              "quote": "Digit Private Car Liability Only Policy"
-            }
-          ]
-        }
-      ],
-      "confidence": "medium",
-      "source": "extracted",
-      "note": null
-    },
-    "vehicle_category": {
-      "values": [
-        {
-          "value": "private_car",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
-              "row": null,
-              "field": "Digit Private Car Liability Only Policy",
-              "quote": "Digit Private Car Liability Only Policy"
-            }
-          ]
-        },
-        {
-          "value": "private_car",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Digit Private Car Liability Only Policy",
-              "quote": "Digit Private Car Liability Only Policy"
-            }
-          ]
-        }
-      ],
-      "confidence": "medium",
-      "source": "extracted",
-      "note": null
-    },
-    "make": {
-      "values": [
-        {
-          "value": "HYUNDAI",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
-              "row": null,
-              "field": "Make",
-              "quote": "Make HYUNDAI"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "model": {
-      "values": [
-        {
-          "value": "SANTRO NEW/1.1MT CORPORATE",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
-              "row": null,
-              "field": "Model/Vehicle Variant (Sub-Type)",
-              "quote": "Model/Vehicle Variant (Sub-Type) SANTRO NEW/1.1MT CORPORATE"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "variant": {
-      "values": [
-        {
-          "value": "SANTRO NEW/1.1MT CORPORATE",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
-              "row": null,
-              "field": "Model/Vehicle Variant (Sub-Type)",
-              "quote": "Model/Vehicle Variant (Sub-Type) SANTRO NEW/1.1MT CORPORATE"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "fuel": {
-      "values": [
-        {
-          "value": "petrol",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
-              "row": null,
-              "field": "Fuel Type",
-              "quote": "Fuel Type Petrol"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
     "cc": {
+      "note": null,
+      "source": "extracted",
       "values": [
         {
           "value": 1086,
           "citations": [
             {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
               "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
               "field": "Cubic Capacity",
-              "quote": "Cubic Capacity 1086 CC"
+              "quote": "Cubic Capacity 1086 CC",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
             }
           ]
         }
       ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
+      "confidence": "high"
     },
-    "mfg_year": {
-      "values": [],
-      "confidence": "high",
+    "fuel": {
+      "note": null,
       "source": "extracted",
-      "note": "Printed manufacture date is 0001-01-01, which is invalid, so omitted."
-    },
-    "mfg_month": {
-      "values": [],
-      "confidence": "high",
-      "source": "extracted",
-      "note": "Printed manufacture date is 0001-01-01, which is invalid, so omitted."
-    },
-    "registration_number": {
       "values": [
         {
-          "value": "UP78",
+          "value": "petrol",
           "citations": [
             {
-              "source": "pvt-car-satp-go-digit.pdf",
+              "row": null,
               "kind": "policy",
-              "sheet": null,
-              "cells": null,
               "page": 1,
-              "row": null,
-              "field": "Vehicle Registration No.",
-              "quote": "Vehicle Registration No. UP78"
+              "cells": null,
+              "field": "Fuel Type",
+              "quote": "Fuel Type Petrol",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
             }
           ]
         }
       ],
-      "confidence": "high",
+      "confidence": "high"
+    },
+    "make": {
+      "note": null,
       "source": "extracted",
-      "note": null
-    },
-    "rto_code": {
-      "values": [],
-      "confidence": "high",
-      "source": "manual_fixture",
-      "note": null
-    },
-    "rto_location": {
       "values": [
         {
-          "value": "Kanpur Nagar,UTTAR PRADESH",
+          "value": "HYUNDAI",
           "citations": [
             {
-              "source": "pvt-car-satp-go-digit.pdf",
+              "row": null,
               "kind": "policy",
-              "sheet": null,
-              "cells": null,
               "page": 1,
-              "row": null,
-              "field": "RTO Location",
-              "quote": "RTO Location Kanpur Nagar,UTTAR PRADESH"
+              "cells": null,
+              "field": "Make",
+              "quote": "Make HYUNDAI",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
             }
           ]
         }
       ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
+      "confidence": "high"
     },
-    "rto_state": {
+    "model": {
+      "note": null,
+      "source": "extracted",
       "values": [
         {
-          "value": "UTTAR PRADESH",
+          "value": "SANTRO NEW",
           "citations": [
             {
-              "source": "pvt-car-satp-go-digit.pdf",
+              "row": null,
               "kind": "policy",
-              "sheet": null,
-              "cells": null,
               "page": 1,
-              "row": null,
-              "field": "RTO Location",
-              "quote": "RTO Location Kanpur Nagar,UTTAR PRADESH"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "ncb_percent": {
-      "values": [],
-      "confidence": "high",
-      "source": "manual_fixture",
-      "note": null
-    },
-    "od_premium": {
-      "values": [],
-      "confidence": "high",
-      "source": "manual_fixture",
-      "note": null
-    },
-    "tp_premium": {
-      "values": [
-        {
-          "value": "3466.0",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
               "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Net Premium",
-              "quote": "Net Premium (₹) 3466.00"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "net_premium": {
-      "values": [
-        {
-          "value": "3466.0",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
+              "field": "Model/Vehicle Variant (Sub-Type)",
+              "quote": "Model/Vehicle Variant (Sub-Type) SANTRO NEW/1.1MT CORPORATE",
               "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Net Premium",
-              "quote": "Net Premium (₹) 3466.00"
+              "source": "pvt-car-satp-go-digit.pdf"
             }
           ]
         }
       ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "gross_premium": {
-      "values": [
-        {
-          "value": "4089.88",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
-              "row": null,
-              "field": "Final Premium",
-              "quote": "Final Premium (₹) 4089.88"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "policy_start": {
-      "values": [
-        {
-          "value": "2026-03-25",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
-              "row": null,
-              "field": "From",
-              "quote": "From 25-Mar-2026 00:01"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "issue_date": {
-      "values": [
-        {
-          "value": "2026-03-24",
-          "citations": [
-            {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 1,
-              "row": null,
-              "field": "Policy Issue Date",
-              "quote": "Policy Issue Date 24-Mar-2026"
-            }
-          ]
-        }
-      ],
-      "confidence": "high",
-      "source": "extracted",
-      "note": null
-    },
-    "od_term_years": {
-      "values": [],
-      "confidence": "high",
-      "source": "manual_fixture",
-      "note": null
+      "confidence": "high"
     },
     "addons": {
+      "note": null,
+      "source": "extracted",
       "values": [
         {
           "value": [],
           "citations": [
             {
-              "source": "pvt-car-satp-go-digit.pdf",
-              "kind": "policy",
-              "sheet": null,
-              "cells": null,
-              "page": 2,
               "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
               "field": "Addon Premium",
-              "quote": "Addon Premium (₹) 0.00"
+              "quote": "Addon Premium 0.00",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
             }
           ]
         }
       ],
-      "confidence": "medium",
+      "confidence": "medium"
+    },
+    "insurer": {
+      "note": null,
       "source": "extracted",
-      "note": null
+      "values": [
+        {
+          "value": "Go Digit General Insurance Ltd.",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "Go Digit General Insurance Ltd.",
+              "quote": "Go Digit General Insurance Ltd.",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    "variant": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "1.1MT CORPORATE",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "Model/Vehicle Variant (Sub-Type)",
+              "quote": "Model/Vehicle Variant (Sub-Type) SANTRO NEW/1.1MT CORPORATE",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "document": "pvt-car-satp-go-digit.pdf",
+    "mfg_year": {
+      "note": "Year of Mfg. printed as 0001-01-01, which is invalid; omitted (registration year not substituted).",
+      "source": "extracted",
+      "values": [],
+      "confidence": "high"
+    },
+    "rto_code": {
+      "note": "derived from the printed registration number (UP-78)",
+      "source": "derived",
+      "values": [
+        {
+          "value": "UP78",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "Vehicle Registration No.",
+              "quote": "Vehicle Registration No. UP78",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "brand_new": {
+      "note": null,
+      "source": "manual_fixture",
+      "values": [],
+      "confidence": "high"
     },
     "cpa_opted": {
-      "values": [],
-      "confidence": "high",
+      "note": null,
       "source": "extracted",
-      "note": "page 2: not owner-driver CPA"
+      "values": [
+        {
+          "value": false,
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "PA cover for Owner-Driver",
+              "quote": "PA cover for Owner-Driver --",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "low"
+    },
+    "mfg_month": {
+      "note": "Year of Mfg. printed as 0001-01-01, which is invalid; omitted.",
+      "source": "extracted",
+      "values": [],
+      "confidence": "high"
+    },
+    "rto_state": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "UTTAR PRADESH",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "RTO Location",
+              "quote": "RTO Location Kanpur Nagar,UTTAR PRADESH",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "issue_date": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "2026-03-24",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "Policy Issue Date",
+              "quote": "Policy Issue Date 24-Mar-2026",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "od_premium": {
+      "note": null,
+      "source": "manual_fixture",
+      "values": [],
+      "confidence": "high"
+    },
+    "tp_premium": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "3466.0",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Net Premium",
+              "quote": "Net Premium 3466.00",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "ncb_percent": {
+      "note": null,
+      "source": "manual_fixture",
+      "values": [],
+      "confidence": "high"
+    },
+    "net_premium": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "3466.0",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Net Premium",
+              "quote": "Net Premium 3466.00",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "policy_type": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "satp",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "Digit Private Car Liability Only Policy",
+              "quote": "Digit Private Car Liability Only Policy",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    "policy_start": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "2026-03-25",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "Period of Policy From",
+              "quote": "From 25-Mar-2026 00:00:01",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "rto_location": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "Kanpur Nagar",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "RTO Location",
+              "quote": "RTO Location Kanpur Nagar,UTTAR PRADESH",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "gross_premium": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "4089.88",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Final Premium",
+              "quote": "Final Premium 4089.88",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "od_term_years": {
+      "note": null,
+      "source": "manual_fixture",
+      "values": [],
+      "confidence": "high"
+    },
+    "previous_insurer": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "Go Digit General Insurance Limited",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 2,
+              "cells": null,
+              "field": "Previous Insurer",
+              "quote": "Previous Insurer Go Digit General Insurance Limited",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
+    },
+    "vehicle_category": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "private_car",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "Digit Private Car Liability Only Policy",
+              "quote": "Digit Private Car Liability Only Policy",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium"
+    },
+    "registration_number": {
+      "note": null,
+      "source": "extracted",
+      "values": [
+        {
+          "value": "UP-78",
+          "citations": [
+            {
+              "row": null,
+              "kind": "policy",
+              "page": 1,
+              "cells": null,
+              "field": "Vehicle Registration No.",
+              "quote": "Vehicle Registration No. UP78",
+              "sheet": null,
+              "source": "pvt-car-satp-go-digit.pdf"
+            }
+          ]
+        }
+      ],
+      "confidence": "high"
     }
   },
   "rating": {
@@ -705,19 +690,13 @@
       {
         "field": "mfg_year",
         "kind": "invalid",
-        "detail": "Printed manufacture date is 0001-01-01, which is invalid, so omitted.",
+        "detail": "Year of Mfg. printed as 0001-01-01, which is invalid; omitted (registration year not substituted).",
         "citations": []
       },
       {
         "field": "mfg_month",
         "kind": "invalid",
-        "detail": "Printed manufacture date is 0001-01-01, which is invalid, so omitted.",
-        "citations": []
-      },
-      {
-        "field": "cpa_opted",
-        "kind": "missing",
-        "detail": "page 2: not owner-driver CPA",
+        "detail": "Year of Mfg. printed as 0001-01-01, which is invalid; omitted.",
         "citations": []
       }
     ],
@@ -728,9 +707,9 @@
     "confidence": {
       "level": "medium",
       "explanation": [
-        "some extracted facts have reduced confidence: insurer, policy_type, vehicle_category, addons",
+        "some extracted facts have reduced confidence: insurer, policy_type, vehicle_category, addons, cpa_opted",
         "grid applicability not established: only a file-name period label is available; it is consistent with the policy dates but does not establish applicability",
-        "3 non-decisive fact issue(s) recorded"
+        "2 non-decisive fact issue(s) recorded"
       ]
     },
     "trace": [
@@ -756,10 +735,10 @@
               "HYUNDAI"
             ],
             "model": [
-              "SANTRO NEW/1.1MT CORPORATE"
+              "SANTRO NEW"
             ],
             "variant": [
-              "SANTRO NEW/1.1MT CORPORATE"
+              "1.1MT CORPORATE"
             ],
             "fuel": [
               "petrol"
@@ -768,10 +747,13 @@
               1086
             ],
             "registration_number": [
+              "UP-78"
+            ],
+            "rto_code": [
               "UP78"
             ],
             "rto_location": [
-              "Kanpur Nagar,UTTAR PRADESH"
+              "Kanpur Nagar"
             ],
             "rto_state": [
               "UTTAR PRADESH"
@@ -793,6 +775,9 @@
             ],
             "addons": [
               []
+            ],
+            "cpa_opted": [
+              false
             ]
           }
         },
@@ -803,16 +788,6 @@
             "sheet": null,
             "cells": null,
             "page": 1,
-            "row": null,
-            "field": "Go Digit General Insurance Ltd.",
-            "quote": "Go Digit General Insurance Ltd."
-          },
-          {
-            "source": "pvt-car-satp-go-digit.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 2,
             "row": null,
             "field": "Go Digit General Insurance Ltd.",
             "quote": "Go Digit General Insurance Ltd."
@@ -842,27 +817,7 @@
             "kind": "policy",
             "sheet": null,
             "cells": null,
-            "page": 2,
-            "row": null,
-            "field": "Digit Private Car Liability Only Policy",
-            "quote": "Digit Private Car Liability Only Policy"
-          },
-          {
-            "source": "pvt-car-satp-go-digit.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
             "page": 1,
-            "row": null,
-            "field": "Digit Private Car Liability Only Policy",
-            "quote": "Digit Private Car Liability Only Policy"
-          },
-          {
-            "source": "pvt-car-satp-go-digit.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 2,
             "row": null,
             "field": "Digit Private Car Liability Only Policy",
             "quote": "Digit Private Car Liability Only Policy"
@@ -934,6 +889,16 @@
             "cells": null,
             "page": 1,
             "row": null,
+            "field": "Vehicle Registration No.",
+            "quote": "Vehicle Registration No. UP78"
+          },
+          {
+            "source": "pvt-car-satp-go-digit.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 1,
+            "row": null,
             "field": "RTO Location",
             "quote": "RTO Location Kanpur Nagar,UTTAR PRADESH"
           },
@@ -955,7 +920,7 @@
             "page": 2,
             "row": null,
             "field": "Net Premium",
-            "quote": "Net Premium (₹) 3466.00"
+            "quote": "Net Premium 3466.00"
           },
           {
             "source": "pvt-car-satp-go-digit.pdf",
@@ -965,7 +930,7 @@
             "page": 2,
             "row": null,
             "field": "Net Premium",
-            "quote": "Net Premium (₹) 3466.00"
+            "quote": "Net Premium 3466.00"
           },
           {
             "source": "pvt-car-satp-go-digit.pdf",
@@ -975,7 +940,7 @@
             "page": 2,
             "row": null,
             "field": "Final Premium",
-            "quote": "Final Premium (₹) 4089.88"
+            "quote": "Final Premium 4089.88"
           },
           {
             "source": "pvt-car-satp-go-digit.pdf",
@@ -984,8 +949,8 @@
             "cells": null,
             "page": 1,
             "row": null,
-            "field": "From",
-            "quote": "From 25-Mar-2026 00:01"
+            "field": "Period of Policy From",
+            "quote": "From 25-Mar-2026 00:00:01"
           },
           {
             "source": "pvt-car-satp-go-digit.pdf",
@@ -1005,30 +970,35 @@
             "page": 2,
             "row": null,
             "field": "Addon Premium",
-            "quote": "Addon Premium (₹) 0.00"
+            "quote": "Addon Premium 0.00"
+          },
+          {
+            "source": "pvt-car-satp-go-digit.pdf",
+            "kind": "policy",
+            "sheet": null,
+            "cells": null,
+            "page": 2,
+            "row": null,
+            "field": "PA cover for Owner-Driver",
+            "quote": "PA cover for Owner-Driver --"
           }
         ]
       },
       {
         "order": 2,
         "stage": "validation",
-        "description": "3 fact issue(s) recorded",
+        "description": "2 fact issue(s) recorded",
         "data": {
           "issues": [
             {
               "field": "mfg_year",
               "kind": "invalid",
-              "detail": "Printed manufacture date is 0001-01-01, which is invalid, so omitted."
+              "detail": "Year of Mfg. printed as 0001-01-01, which is invalid; omitted (registration year not substituted)."
             },
             {
               "field": "mfg_month",
               "kind": "invalid",
-              "detail": "Printed manufacture date is 0001-01-01, which is invalid, so omitted."
-            },
-            {
-              "field": "cpa_opted",
-              "kind": "missing",
-              "detail": "page 2: not owner-driver CPA"
+              "detail": "Year of Mfg. printed as 0001-01-01, which is invalid; omitted."
             }
           ]
         },
@@ -1048,16 +1018,6 @@
             "sheet": null,
             "cells": null,
             "page": 1,
-            "row": null,
-            "field": "Go Digit General Insurance Ltd.",
-            "quote": "Go Digit General Insurance Ltd."
-          },
-          {
-            "source": "pvt-car-satp-go-digit.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 2,
             "row": null,
             "field": "Go Digit General Insurance Ltd.",
             "quote": "Go Digit General Insurance Ltd."
@@ -1151,16 +1111,6 @@
             "sheet": null,
             "cells": null,
             "page": 1,
-            "row": null,
-            "field": "Go Digit General Insurance Ltd.",
-            "quote": "Go Digit General Insurance Ltd."
-          },
-          {
-            "source": "pvt-car-satp-go-digit.pdf",
-            "kind": "policy",
-            "sheet": null,
-            "cells": null,
-            "page": 2,
             "row": null,
             "field": "Go Digit General Insurance Ltd.",
             "quote": "Go Digit General Insurance Ltd."
