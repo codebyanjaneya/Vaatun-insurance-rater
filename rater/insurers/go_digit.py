@@ -208,7 +208,7 @@ class Adapter:
 
     def _lookup_rto(self, code, column):
         if code is None:
-            return None, undetermined("RTO code missing")
+            return None, undetermined("RTO code missing", needs="rto_code")
         hits = self.rto.find(code)
         if not hits:
             return None, unsupported(f"RTO code {code} not present in {RTO}!B")
@@ -243,7 +243,7 @@ class Adapter:
             return unsupported(f"cluster '{cluster}' has no {fuel} segment", steps)
         cc = s["cc"]
         if cc is None and any(segment(r.key["segment"])[1] for r in frows):
-            return undetermined("engine cc missing and the segment depends on cc", steps)
+            return undetermined("engine cc missing and the segment depends on cc", steps, needs="cc")
         if cc is not None:
             bounds = set().union(*(seg_bounds(r.key["segment"]) for r in frows))
             if cc in bounds:

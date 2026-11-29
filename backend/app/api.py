@@ -267,6 +267,16 @@ def create_app(settings: Settings | None = None, *, db: Database | None = None, 
             job = cur.fetchone()
         return {"document": document_view(doc), "job": job and job_view(job), "duplicate": True}
 
+    def _consent_version_of(cur, document_id) -> str | None:
+        """Terms version in force for a document: its newest re-acceptance, else the consent it was uploaded under."""
+        cur.execute("select coalesce("
+                    "(select c.consent_version from public.document_consents dc join public.upload_consents c "
+                    " on c.id = dc.consent_id where dc.document_id = %s order by dc.accepted_at desc limit 1), "
+                    "(select c.consent_version from public.documents d join public.upload_consents c "
+                    " on c.id = d.consent_id where d.id = %s)) as v", (document_id, document_id))
+        row = cur.fetchone()
+        return row and row["v"]
+
     def _discard(path: str, reason: str):
         try:
             storage.delete(path)
@@ -325,6 +335,34 @@ def create_app(settings: Settings | None = None, *, db: Database | None = None, 
         return {"url": storage.signed_url(row["storage_path"], settings.signed_url_ttl_s),
                 "expires_in": settings.signed_url_ttl_s}
 
+    @r.post("/documents/{document_id}/consent")
+    def accept_updated_terms(document_id: uuid.UUID, response: Response, body: dict = Body(...),
+                             user: User = Depends(current_user)):
+        """The owner explicitly accepts the CURRENT processing terms for an existing document (needed before it can be
+        reprocessed or retried after the terms changed). Adds a new consent record linked to the document; nothing
+        earlier (consents, analyses, jobs) is modified."""
+        if not isinstance(body, dict) or body.get("consent_version") != CONSENT_VERSION:
+            fail(422, "consent_outdated", "please review and accept the current terms")
+        stmts = {k: body.get(k) is True for k in CONSENT_STATEMENTS}
+        if not all(stmts.values()):
+            fail(422, "consent_required", "all statements must be accepted")
+        with db.service_tx() as cur:
+            cur.execute("select id from public.documents where id = %s and owner_id = %s for update",
+                        (document_id, user.id))
+            cur.fetchone() or fail(404, "not_found", "document not found")
+            if _consent_version_of(cur, document_id) == CONSENT_VERSION:
+                response.status_code = 200
+                return {"consent_version": CONSENT_VERSION, "already_accepted": True}
+            cur.execute("insert into public.upload_consents (owner_id, consent_version, text_sha256, statements) "
+                        "values (%s, %s, %s, %s::jsonb) returning id, accepted_at",
+                        (user.id, CONSENT_VERSION, CONSENT_SHA256, _json(stmts)))
+            c = cur.fetchone()
+            cur.execute("insert into public.document_consents (document_id, consent_id, owner_id) values (%s, %s, %s)",
+                        (document_id, c["id"], user.id))
+        log.info("terms re-accepted doc=%s", document_id)
+        response.status_code = 201
+        return {"consent_version": CONSENT_VERSION, "already_accepted": False, "accepted_at": _iso(c["accepted_at"])}
+
     @r.delete("/documents/{document_id}", status_code=204)
     def delete_document(document_id: uuid.UUID, user: User = Depends(current_user)):
         with db.service_tx() as cur:
@@ -350,6 +388,9 @@ def create_app(settings: Settings | None = None, *, db: Database | None = None, 
             job = cur.fetchone() or fail(404, "not_found", "job not found")
             if job["status"] not in ("failed", "partial"):
                 fail(409, "not_retryable", f"a {job['status']} job cannot be retried")
+            if _consent_version_of(cur, job["document_id"]) != CONSENT_VERSION:
+                fail(409, "consent_outdated", "the processing terms changed; accept the updated terms for this "
+                                              "document first")
             try:
                 with cur.connection.transaction():
                     # a retry keeps the job's kind: a retried reprocess is still a reprocess (and resumes its pages)
@@ -385,8 +426,9 @@ def create_app(settings: Settings | None = None, *, db: Database | None = None, 
             if not base:
                 fail(409, "not_reprocessable", "only a document with a completed analysis can be reprocessed; "
                                                "use Retry for a failed or incomplete job")
-            if doc["consent_version"] != CONSENT_VERSION:
-                fail(409, "consent_outdated", "the upload terms changed; upload the policy again to accept them")
+            if _consent_version_of(cur, document_id) != CONSENT_VERSION:
+                fail(409, "consent_outdated", "the processing terms changed; accept the updated terms for this "
+                                              "document first")
             if not doc["is_sample"] and not (settings.allow_external_uploads and doc["external_processing_allowed"]):
                 fail(403, "external_processing_not_authorized",
                      "reprocessing uploaded policies is disabled until external processing is authorised")

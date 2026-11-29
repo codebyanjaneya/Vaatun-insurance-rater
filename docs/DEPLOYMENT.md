@@ -209,3 +209,31 @@ readable.
 - [ ] A second account cannot see the first account's documents or reports (404).
 - [ ] Logs show no secrets, signed URLs or policy content; the UI shows live mode (no mock or replay notice).
 - [ ] First request after the API has slept shows the "Starting the rating service" notice, then succeeds.
+
+## 0.1 Release steps for this version (owner)
+
+1. **Database:** apply the additive migration `supabase/migrations/20261201000000_document_consents.sql`
+   (`npx supabase db push --remote --dry-run`, then `--remote`). Nothing existing changes.
+2. **Code on the EC2 host:** deploy the commit to `/opt/vaatun/app` (the API and the worker share it), then
+   `sudo -u vaatun /opt/vaatun/venv/bin/python -m pip install --no-cache-dir "anthropic>=0.116" "rapidocr_onnxruntime==1.2.3"`
+   (already installed on the current host), and restart `vaatun-api` and `vaatun-worker`.
+3. **Seed the spend ledger once** with the spend made before the ledger existed (estimate USD 0.7293 at list prices;
+   replace by the Anthropic Console figure when known; the key makes it safe to repeat):
+   `sudo -u vaatun env PYTHONPATH=/opt/vaatun/app /opt/vaatun/venv/bin/python scripts/seed_spend_ledger.py --usd 0.73
+   --key pre-ledger-2026-11-29 --at 2026-11-29T16:50:00Z`
+4. **Limits** (worker environment; defaults 0.75 / 3.00 / 10.00): `ANTHROPIC_MAX_DOCUMENT_USD=0.50`,
+   `ANTHROPIC_DAILY_BUDGET_USD=2.00`, `ANTHROPIC_TOTAL_BUDGET_USD=5.00`. A document with many pages is stopped when the
+   next call could exceed its limit and is reported incomplete; raise the document limit if reviewers upload long files.
+   Set a spend limit in the Anthropic Console as the hard backstop.
+5. **Vercel:** redeploy `web/` (new "Accept updated terms" and "Delete document" controls).
+6. **Terms:** documents accepted under older terms need the owner of the document to accept the current terms (button
+   on the policy page) before Reprocess/Retry; nothing earlier is modified.
+7. **Verify:** `python scripts/acceptance_hosted.py` (two reviewer accounts), then upload the synthetic unseen policy
+   (`python scripts/make_synthetic_unseen.py`; expected TP 47.5%, OD not applicable) only after the provider-processing
+   authorisation for the test account has been given.
+
+**What bounds the spend and what does not.** A call is refused before it is sent if reserving its worst case would break
+the per-document, rolling-24-hour or lifetime limit; reservations are written to a durable, file-locked ledger shared by
+every process, a killed request keeps counting at its worst case, and a timeout counts at its worst case. Not covered: the
+ledger is a local file (deleting it resets the counters; a database-backed ledger would need a migration), prices are the
+list prices in `extraction/claude_provider.py`, and the per-document count is per one-hour window of the same document.

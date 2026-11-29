@@ -223,9 +223,14 @@ def _words_found(quote: str, text: str) -> float:
     return sum(w in t for w in words) / len(words) if words else 0.0
 
 
-def _ocr_match(quote: str, ocr_text: str) -> str:
+def _ocr_match(quote: str, ocr_text: str, contiguous: bool = False) -> str:
     """OCR drops/merges spaces and misreads characters: compare alphanumerics; exact -> medium (OCR itself is
-    uncertain), long partial overlap -> medium, otherwise low (possible hallucination)."""
+    uncertain), long partial overlap -> medium, otherwise low (possible hallucination).
+
+    contiguous=True is for HEADING evidence (the quote is its own label: a title such as '... Policy - Schedule').
+    A heading is one printed string, so it must be present as one contiguous string in the page's OCR text: words
+    that merely occur somewhere on a dense page ('private', 'car', 'liability', 'policy'...) prove nothing and would
+    otherwise let a faint background watermark pass as a policy heading."""
     from difflib import SequenceMatcher
     q, t = _alnum(quote), _alnum(ocr_text)
     if not q:
@@ -233,6 +238,8 @@ def _ocr_match(quote: str, ocr_text: str) -> str:
     if q in t:
         return "medium"
     m = SequenceMatcher(None, q, t, autojunk=False).find_longest_match(0, len(q), 0, len(t))
+    if contiguous:
+        return "medium" if m.size >= max(4, 0.85 * len(q)) else "low"
     if m.size >= max(4, 0.6 * len(q)) or _words_found(quote, ocr_text) >= 0.8:
         return "medium"
     return "low"
@@ -320,7 +327,8 @@ def to_policy_facts(resp: ExtractionResponse, doc) -> tuple[PolicyFacts, list[Ex
                     issues.append(ExtractionIssue(field=name, page=v.page, detail="add-ons not found in page text: "
                                                   f"{sorted(set(value) - set(found))}"))
             elif page.ocr_text:
-                if _ocr_match(v.quote, page.ocr_text) == "low":
+                heading = not v.label or _alnum(v.label) == _alnum(v.quote)         # no separate printed field label
+                if _ocr_match(v.quote, page.ocr_text, contiguous=heading) == "low":
                     # quote not on the page (e.g. read from a faint watermark): unsupported -> reject
                     issues.append(ExtractionIssue(field=name, page=v.page, detail="value rejected: quote not found "
                                                                                   "in local OCR text of the page"))

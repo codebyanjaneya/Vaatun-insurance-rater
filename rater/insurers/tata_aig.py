@@ -33,6 +33,17 @@ F1 = "Standard Grid for Pvt Car LOB to be applicable from 1st Nov'25 policies"
 F2 = "Package/SAOD % on OD Premium; SATP % on Net Premium"
 
 
+def _filter_state(path: Path) -> tuple[str | None, int]:
+    """(AutoFilter range, number of hidden rows) of the rate sheet: a saved filter hides rows that still hold rates,
+    which matters to anyone opening the workbook to check a cited row. Metadata only; never used for rating."""
+    import warnings
+    from openpyxl import load_workbook
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        ws = load_workbook(path, data_only=True)[PV]
+        return ws.auto_filter.ref, sum(1 for d in ws.row_dimensions.values() if d.hidden)
+
+
 def parse(bundle: Path) -> CompiledGrid:
     path = bundle / SOURCE
     sh = open_sheets(path, [PV, GG])
@@ -78,6 +89,11 @@ def parse(bundle: Path) -> CompiledGrid:
                                          handling="recorded; standard-grid precedence and GWP rules not evaluable "
                                                   "from a policy document")
     diag = [f"duplicate key {k} rows {v}" for k, v in seen.items() if len(v) > 1]
+    ref, hidden = _filter_state(path)
+    if ref and hidden:
+        diag.append(f"{PV}: the workbook is saved with an AutoFilter ({ref}) that hides {hidden} rows (the SATP and SAOD "
+                    f"rows while the Section filter is 'Package'); they still hold explicit rates and are rated - "
+                    f"clear the filter in Excel to see them")
     diag += ["no RTO-code→cluster and no make/model→Type mapping exists in the workbook",
              "hidden sheets 'pci checks'/'cv checks' (pivot QA with Business Slab) and helper columns A–E, BQ–BR "
              "are not used for rating"]

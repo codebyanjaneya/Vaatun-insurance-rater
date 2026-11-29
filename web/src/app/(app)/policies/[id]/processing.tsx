@@ -15,6 +15,7 @@ import { reprocessAvailability, statusBadge } from "@/lib/doc-status";
 import { JOB_STATUS, RATING_STATUS, formatDateTime, insurerLabel, ratingView } from "@/lib/format";
 import { errorText } from "@/lib/use-documents";
 
+import { DocumentActions } from "./document-actions";
 import { Workspace } from "./workspace";
 import { cn } from "@/lib/utils";
 
@@ -291,6 +292,7 @@ export function Processing() {
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState<string | null>(null);
   const [confirmReprocess, setConfirmReprocess] = useState(false);
+  const [consentRequired, setConsentRequired] = useState(false);
   const reprocessButton = useRef<HTMLButtonElement | null>(null);
   // Escape (or Cancel) closes the confirmation and returns focus to the button that opened it
   const closeConfirm = useCallback(() => {
@@ -369,6 +371,10 @@ export function Processing() {
       await api.retryJob(job.id);
       await load();
     } catch (e) {
+      if (e instanceof ApiError && e.code === "consent_outdated") {
+        setConsentRequired(true);
+        api.me().then(setMe, () => undefined);
+      }
       setRetryError(e instanceof ApiError ? e.message : "The retry could not be started.");
     } finally {
       setRetrying(false);
@@ -383,6 +389,10 @@ export function Processing() {
       setConfirmReprocess(false);
       await load();
     } catch (e) {
+      if (e instanceof ApiError && e.code === "consent_outdated") {
+        setConsentRequired(true);
+        api.me().then(setMe, () => undefined);
+      }
       setRetryError(e instanceof ApiError ? e.message : "Reprocessing could not be started.");
     } finally {
       setRetrying(false);
@@ -436,6 +446,10 @@ export function Processing() {
           </p>
         </div>
       </div>
+      <DocumentActions id={id} me={me} consentRequired={consentRequired} onAccepted={() => {
+        setConsentRequired(false);
+        setRetryError(null);
+      }} />
       {duplicate && (
         <Alert>
           <Info aria-hidden />

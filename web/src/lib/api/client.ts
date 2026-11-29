@@ -147,6 +147,12 @@ export const api = {
   deleteDocument: (id: string) => request<void>(`/v1/documents/${encodeURIComponent(id)}`, { method: "DELETE" }),
   getJob: (id: string) => request<Job>(`/v1/jobs/${encodeURIComponent(id)}`),
   retryJob: (id: string) => request<Job>(`/v1/jobs/${encodeURIComponent(id)}/retry`, { method: "POST" }),
+  acceptDocumentConsent: (id: string, consent: ConsentAnswers) =>
+    request<{ consent_version: string; already_accepted: boolean }>(`/v1/documents/${encodeURIComponent(id)}/consent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(consent),
+    }),
   reprocessDocument: (id: string) =>
     request<Job>(`/v1/documents/${encodeURIComponent(id)}/reprocess`, {
       method: "POST",

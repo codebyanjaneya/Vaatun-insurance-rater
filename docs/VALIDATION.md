@@ -171,3 +171,43 @@ Findings of the hosted run (all fixed in this change set unless stated):
 - **Not covered by this report:** the local Supabase-stack tests (Docker was unavailable), live-provider E2E tests,
   account isolation on the hosted system (script prepared: `scripts/acceptance_hosted.py`), and any document that is
   not one of the four samples or the synthetic unseen policy.
+
+## 9. Final audit: Tata AIG, Reliance, privacy, resilience (2026-11-29)
+
+**Tata AIG: the 38% is supported by the workbook (no coverage gap found).** Read directly from the original file:
+`Pvtcar!F2` and `General Guidelines!C7` both state "SATP % on Net Premium", so SATP is a published section.
+`Pvtcar` is saved with an **AutoFilter on the Section column set to "Package"**, which hides 308 rows (all 84 SATP and
+224 SAOD rows); they are hidden by the filter, not deleted, and still hold explicit rates (clear the filter in Excel to
+see them; the grid now reports this in its diagnostics). The two hidden sheets (`cv checks`, `pci checks`) are pivot QA
+tables for the GWP-slab rule and hold no exclusions, age limits or dates. The sheet states the grid applies from
+1 Nov 2025 (`F1`), without an end date; the policy starts 1 Apr 2026. Every Renewal / CNG / SATP row, whatever the
+vehicle type, reads **38%** in the DELHI column (`V511`, `V515`, ..., `V535`), so the unknown vehicle "type" cannot change
+the result, and the policy itself prints the zone ("Zone Details: DELHI"). Same insurer as previous insurer makes it
+Renewal. The workbook also says only the base commission is in the grid and a GWP-based incremental rule applies on top
+(`F3`); that depends on the broker's volume, cannot be evaluated from one policy, and is kept as a recorded footnote. The
+official `challenge.md` does not describe Tata AIG as a coverage-gap case. Conclusion: **resolved, TP 38%, OD not
+applicable**; no rule in the workbook declines or excludes this policy.
+
+**Reliance policy type.** The "Private Car Liability Only Policy" string cited from page 12 is a faint tiled background
+watermark on a proposal/declaration page (not the issued schedule, which is page 2 "Package Policy - Schedule", with
+page 9 "Type of Cover: Package Policy"). The local OCR does not read it, but its words occur separately on a dense page
+and the old scattered-words check accepted the quote. Heading evidence (a quote that is its own label) must now be found
+as one contiguous string in the page's OCR text; checked against all 117 stored citations, exactly this quote changes.
+
+**Privacy (both paths).** Outgoing page images and text were inspected for all four samples. Fixed: address values under
+OCR-glued column headers on a scanned form (Reliance p9), and addresses / identifier values on text-layer pages. Verified
+masked: names (including the nominee), addresses, phones, e-mails, registration series, policy/engine/chassis numbers.
+Kept: RTO prefix, vehicle facts, premiums, NCB, city/state context. Anthropic retention/ZDR remains unverified.
+
+**Resilience.** A missing RTO code or engine capacity now produces a clarification question (before: "ambiguous, RTO code
+missing" with no way to continue); answering it re-rates deterministically. Unsupported insurer, missing/conflicting
+facts and out-of-period policies were exercised offline (`tests/test_synthetic_unseen.py`,
+`tests/test_missing_input_clarification.py`).
+
+**Performance (profile).** Locally (Apple silicon) OCR/redaction preparation takes 7 s (Go Digit), 16 s (Tata AIG), 20 s
+(HDFC ERGO) and 32-40 s (Reliance); on the 2-vCPU instance the hosted OCR stage was 38 / 87 / 89 / 191 s. More than 90% of
+a page's time is ONNX inference (one detection run and ~17 recognition batches per page); masking, watermark erasing and
+PNG encoding are under 10%, so there is nothing to win in the surrounding code. The OCR thread default now follows the
+CPU count (it was 4 on a 2-vCPU host). A 30-50% reduction is not achievable safely without more CPU or by skipping pages;
+the lever is the instance size. Independent extraction batches could run concurrently (saves ~10 s on Tata AIG and
+~15-20 s on Reliance) at the cost of a more complex retry/budget path; not done.

@@ -39,6 +39,7 @@ DAY_S = 86400
 DEFAULT_MAX_DOCUMENT_USD = 0.75      # one document (measured: 4 pages ~$0.07, 12 pages ~$0.13, 15 pages ~$0.24)
 DEFAULT_DAILY_USD = 3.00             # rolling 24 hours, all documents
 DEFAULT_TOTAL_USD = 10.00            # lifetime of the ledger file
+RESUME_WINDOW_S = 3600               # spend on the same document within this window counts as one document run
 DEFAULT_MAX_OUTPUT_TOKENS = 8000     # measured peak 2.4k output tokens incl. thinking per call
 DEFAULT_LEDGER = Path(__file__).resolve().parent.parent / "runtime" / "anthropic-spend.jsonl"
 JSON_ONLY = ("\n\nOUTPUT FORMAT: reply with exactly one JSON object and nothing else: no prose before or after it "
@@ -51,49 +52,173 @@ def _strip_fences(text: str) -> str:
     return m.group(1) if m else t
 
 
+try:                                   # cross-process lock for the shared ledger file
+    import fcntl
+
+    def _lock(fh):
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+
+    def _unlock(fh):
+        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+except ImportError:                    # pragma: no cover - Windows development machines
+    import msvcrt
+
+    def _lock(fh):
+        fh.seek(0)
+        msvcrt.locking(fh.fileno(), msvcrt.LK_LOCK, 1)
+
+    def _unlock(fh):
+        fh.seek(0)
+        msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+
+
 class SpendLedger:
-    """Append-only record of actual spend (one JSON line per call: epoch seconds and USD) that survives restarts.
-    One worker runs per machine (file lock), so there is a single writer. With no path it is in-memory only."""
+    """Durable, append-only record of Claude spend shared by every process that uses the same file (JSON lines).
+
+    * `reserve()` checks the limits and writes a RESERVATION of the call's worst case in one step under an exclusive
+      file lock, re-reading the file first, so two workers (or a worker and a restart overlap) see each other's spend.
+    * `settle()` replaces the reservation by the actual cost. A reservation that is never settled (the process was
+      killed mid-request) keeps counting at its worst case, so a crash can only over-count, never hide spend.
+    * `record_once()` adds historic spend exactly once per key (idempotent seeding).
+    With no path the ledger is in memory only (tests)."""
 
     def __init__(self, path=None, clock=time.time):
         self.path, self.clock = (Path(path) if path else None), clock
-        self.entries: list[tuple[float, float]] = []
-        if self.path and self.path.exists():
+        self._mem: list[dict] = []
+
+    # -- file access -------------------------------------------------------------------------------------------
+    def _records(self) -> list[dict]:
+        if not self.path:
+            return list(self._mem)
+        out = []
+        if self.path.exists():
             for line in self.path.read_text(encoding="utf-8").splitlines():
                 try:
                     d = json.loads(line)
-                    self.entries.append((float(d["t"]), float(d["usd"])))
+                    float(d["usd"]), float(d["t"])
+                    out.append(d)
                 except (ValueError, KeyError, TypeError):
                     continue                                   # a damaged line never lowers the recorded total
+        return out
 
+    def _append(self, rec: dict, fh=None) -> None:
+        if not self.path:
+            self._mem.append(rec)
+            return
+        line = json.dumps(rec, separators=(",", ":")) + "\n"
+        if fh is not None:
+            fh.write(line)
+            fh.flush()
+            os.fsync(fh.fileno())
+        else:
+            with self._locked() as f:
+                f.write(line)
+                f.flush()
+                os.fsync(f.fileno())
+
+    def _locked(self):
+        from contextlib import contextmanager
+
+        @contextmanager
+        def cm():
+            if not self.path:
+                yield None
+                return
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.path, "a+", encoding="utf-8") as fh:
+                _lock(fh)
+                try:
+                    yield fh
+                finally:
+                    _unlock(fh)
+        return cm()
+
+    @staticmethod
+    def _effective(records: list[dict]) -> list[tuple[float, float, str | None]]:
+        """(time, USD, document) for every spend; a reservation counts at its settled cost, else at its worst case."""
+        settled = {r["id"]: float(r["usd"]) for r in records if r.get("kind") == "settle"}
+        out = []
+        for r in records:
+            kind = r.get("kind", "spend")
+            if kind == "settle":
+                continue
+            usd = settled.get(r.get("id"), float(r["usd"])) if kind == "reserve" else float(r["usd"])
+            out.append((float(r["t"]), usd, r.get("doc")))
+        return out
+
+    # -- reads ---------------------------------------------------------------------------------------------------
     def total(self) -> float:
-        return sum(u for _, u in self.entries)
+        return sum(u for _, u, _ in self._effective(self._records()))
 
     def window(self, seconds: float = DAY_S) -> float:
         now = self.clock()
-        return sum(u for t, u in self.entries if t >= now - seconds)
+        return sum(u for t, u, _ in self._effective(self._records()) if t >= now - seconds)
 
-    def add(self, usd: float, note: str | None = None) -> None:
-        entry = (self.clock(), float(usd))
-        self.entries.append(entry)
-        if self.path:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            rec = {"t": round(entry[0], 3), "usd": round(entry[1], 6)}
-            if note:
-                rec["note"] = note
-            with open(self.path, "a", encoding="utf-8") as fh:
-                fh.write(json.dumps(rec) + "\n")
+    def document_spend(self, doc: str | None, since: float) -> float:
+        return sum(u for t, u, d in self._effective(self._records()) if d == doc and doc and t >= since)
+
+    def unsettled(self) -> list[dict]:
+        settled = {r["id"] for r in self._records() if r.get("kind") == "settle"}
+        return [r for r in self._records() if r.get("kind") == "reserve" and r["id"] not in settled]
 
     def seconds_until_room(self, need: float, cap: float) -> float:
         """How long until `need` more USD fits under `cap` in the rolling window (entries age out one by one)."""
         now = self.clock()
-        live = sorted((t, u) for t, u in self.entries if t >= now - DAY_S)
+        live = sorted((t, u) for t, u, _ in self._effective(self._records()) if t >= now - DAY_S)
         excess = sum(u for _, u in live) + need - cap
         for t, u in live:
             excess -= u
             if excess <= 0:
                 return max(t + DAY_S - now, 0.0) + 1.0
         return float(DAY_S)
+
+    # -- writes --------------------------------------------------------------------------------------------------
+    def add(self, usd: float, note: str | None = None, key: str | None = None, doc: str | None = None) -> None:
+        rec = {"t": round(self.clock(), 3), "usd": round(float(usd), 6), "kind": "spend"}
+        rec.update({k: v for k, v in (("note", note), ("key", key), ("doc", doc)) if v})
+        self._append(rec)
+
+    def record_once(self, key: str, usd: float, note: str | None = None, at: float | None = None) -> bool:
+        """Idempotent seeding of historic spend: adds the amount only if no record carries this key yet."""
+        with self._locked() as fh:
+            if any(r.get("key") == key for r in self._records()):
+                return False
+            rec = {"t": round(self.clock() if at is None else at, 3), "usd": round(float(usd), 6), "kind": "seed",
+                   "key": key}
+            if note:
+                rec["note"] = note
+            self._append(rec, fh)
+            return True
+
+    def reserve(self, need: float, doc: str | None, doc_since: float, caps: dict) -> str:
+        """Atomically check the limits against ALL recorded spend and reserve `need`. Raises ProviderBudgetExceeded
+        (per-document, lifetime) or ProviderQuotaExhausted (rolling 24 h; resumes by itself)."""
+        import uuid
+        with self._locked() as fh:
+            eff = self._effective(self._records())
+            now = self.clock()
+            doc_spent = sum(u for t, u, d in eff if doc and d == doc and t >= doc_since)
+            total = sum(u for _, u, _ in eff)
+            day = sum(u for t, u, _ in eff if t >= now - DAY_S)
+            if doc_spent + need > caps["document"]:
+                raise ProviderBudgetExceeded(f"per-document spending limit (${caps['document']:.2f}) would be "
+                                             f"exceeded; ${doc_spent:.3f} already spent on this document")
+            if total + need > caps["total"]:
+                raise ProviderBudgetExceeded(f"lifetime spending limit (${caps['total']:.2f}) would be exceeded; "
+                                             f"${total:.2f} spent so far")
+            if day + need > caps["daily"]:
+                raise ProviderQuotaExhausted(f"24-hour spending limit (${caps['daily']:.2f}) would be exceeded; "
+                                             f"${day:.2f} spent in the last 24 hours",
+                                             retry_after=self.seconds_until_room(need, caps["daily"]))
+            rid = uuid.uuid4().hex
+            rec = {"t": round(now, 3), "usd": round(need, 6), "kind": "reserve", "id": rid}
+            if doc:
+                rec["doc"] = doc
+            self._append(rec, fh)
+            return rid
+
+    def settle(self, rid: str, usd: float) -> None:
+        self._append({"t": round(self.clock(), 3), "usd": round(float(usd), 6), "kind": "settle", "id": rid})
 
 
 class ClaudeProvider:
@@ -120,7 +245,7 @@ class ClaudeProvider:
         self.clock = clock
         self.ledger = ledger if ledger is not None else SpendLedger(None)
         self.max_document_usd, self.daily_usd, self.total_usd = max_document_usd, daily_usd, total_usd
-        self.doc_spent = 0.0
+        self.doc_key, self.doc_since = None, 0.0
 
     @classmethod
     def from_env(cls, **kw) -> "ClaudeProvider":
@@ -146,8 +271,17 @@ class ClaudeProvider:
     # ----------------------------------------------------------------------- spending limits
 
     def begin_document(self, key: str | None = None) -> None:
-        """Called by the pipeline when a document starts: the per-document limit counts from zero."""
-        self.doc_spent = 0.0
+        """Called by the pipeline when a document starts. The per-document limit counts everything spent on the same
+        document during the last RESUME_WINDOW_S, so a crash and retry of the same job continues the count instead
+        of resetting it (a deliberate re-run much later starts fresh)."""
+        self.doc_key, self.doc_since = key, self.clock_wall() - RESUME_WINDOW_S
+
+    def clock_wall(self) -> float:
+        return self.ledger.clock()
+
+    @property
+    def doc_spent(self) -> float:
+        return self.ledger.document_spend(self.doc_key, self.doc_since)
 
     def worst_case_cost(self, request: ExtractionRequest) -> float:
         tokens_in = (request.text_chars() + len(request.system)) / CHARS_PER_TOKEN \
@@ -159,17 +293,8 @@ class ClaudeProvider:
                 "lifetime_usd": self.total_usd, "spent_24h_usd": round(self.ledger.window(), 4),
                 "spent_total_usd": round(self.ledger.total(), 4)}
 
-    def _check_budget(self, need: float) -> None:
-        if self.doc_spent + need > self.max_document_usd:
-            raise ProviderBudgetExceeded(f"per-document spending limit (${self.max_document_usd:.2f}) would be "
-                                         f"exceeded; ${self.doc_spent:.3f} already spent on this document")
-        if self.ledger.total() + need > self.total_usd:
-            raise ProviderBudgetExceeded(f"lifetime spending limit (${self.total_usd:.2f}) would be exceeded; "
-                                         f"${self.ledger.total():.2f} spent so far")
-        if self.ledger.window() + need > self.daily_usd:
-            raise ProviderQuotaExhausted(f"24-hour spending limit (${self.daily_usd:.2f}) would be exceeded; "
-                                         f"${self.ledger.window():.2f} spent in the last 24 hours",
-                                         retry_after=self.ledger.seconds_until_room(need, self.daily_usd))
+    def _caps(self) -> dict:
+        return {"document": self.max_document_usd, "daily": self.daily_usd, "total": self.total_usd}
 
     # ----------------------------------------------------------------------- the call
 
@@ -186,7 +311,8 @@ class ClaudeProvider:
         return out
 
     def complete(self, request: ExtractionRequest, *, timeout_s: float) -> ProviderResult:
-        self._check_budget(self.worst_case_cost(request))          # refused before anything is sent
+        worst = self.worst_case_cost(request)
+        rid = self.ledger.reserve(worst, self.doc_key, self.doc_since, self._caps())   # refused before anything is sent
         kwargs = dict(model=self.model, max_tokens=self.max_output_tokens, timeout=timeout_s,
                       system=request.system + JSON_ONLY,
                       messages=[{"role": "user", "content": self._content(request)}])
@@ -196,14 +322,17 @@ class ClaudeProvider:
         try:
             resp = self.client.messages.create(**kwargs)
         except Exception as e:                      # noqa: BLE001 - mapped onto the provider exception types
-            raise self._map(e) from None
+            err = self._map(e)
+            # a timeout may still have been processed and billed (no usage comes back): count its worst case; an
+            # error answer (rate limit, 4xx/5xx) or a connection that never reached the API costs nothing
+            self.ledger.settle(rid, worst if isinstance(err, ProviderTimeout) else 0.0)
+            raise err from None
         u = resp.usage
         tin = (getattr(u, "input_tokens", 0) or 0) + (getattr(u, "cache_read_input_tokens", 0) or 0) \
             + (getattr(u, "cache_creation_input_tokens", 0) or 0)
         tout = getattr(u, "output_tokens", 0) or 0
         cost = (tin * self.price_in + tout * self.price_out) / 1_000_000
-        self.doc_spent += cost                                   # billed whatever the stop reason below turns out to be
-        self.ledger.add(cost)
+        self.ledger.settle(rid, cost)                            # billed whatever the stop reason below turns out to be
         if resp.stop_reason == "max_tokens":
             raise ProviderOutputTruncated(f"model output hit the {self.max_output_tokens}-token cap; the request "
                                           "must be split (fewer pages or fields)")

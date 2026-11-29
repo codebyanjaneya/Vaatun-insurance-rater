@@ -122,7 +122,7 @@ class Adapter:
                                citations=[self.g.validity[0].citation])
         code = s["rto_code"]
         if code is None:
-            return undetermined("RTO code missing")
+            return undetermined("RTO code missing", needs="rto_code")
         hits = self.rto.find(code)
         if not hits:
             return unsupported(f"RTO code {code} not in {RTOS}!B")

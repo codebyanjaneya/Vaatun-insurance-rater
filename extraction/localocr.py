@@ -46,7 +46,9 @@ class PageScan:
     img: np.ndarray | None = None                # decoded original (local only)
 
 
-OCR_THREADS = int(os.environ.get("RATER_OCR_THREADS", "4"))     # = performance cores
+# default: the performance cores of the development machine, but never more threads than the host has CPUs (the 2-vCPU
+# production instance was oversubscribed with 4)
+OCR_THREADS = int(os.environ.get("RATER_OCR_THREADS") or min(4, os.cpu_count() or 4))
 OCR_BATCH = int(os.environ.get("RATER_OCR_BATCH", "8"))
 OCR_ARENA = os.environ.get("RATER_OCR_ARENA", "shrink")         # "1" | "0" | "shrink"
 OCR_VERSION = f"rapidocr-v3-noangle-b{OCR_BATCH}"        # cache key component: change when OCR output may change
@@ -392,7 +394,38 @@ def find_masks(lines: list[OcrLine], names=(), width: float | None = None, img=N
                                                                     "address" not in o.text.lower()):
                     continue        # another field (its own rules apply) — never erase rating facts
                 masks.append(("address block", _box(o)))
+    masks += _address_column_masks(lines)
     return masks
+
+
+ADDRESS_ANYWHERE = re.compile(r"address", re.I)          # also OCR-glued headers: 'AddressforCommunication'
+ADDRESS_COMPANY = re.compile(r"insurer|insurance|broker|branch|office|intermediar|partner|company|agent|dealer|"
+                             r"e-?mail|web", re.I)
+ADDRESS_ROWS_BELOW = 6                                      # header heights searched below for its values
+ADDRESS_ALIGN_PX = 30                                       # a value starts under the left edge of its header
+
+
+def _address_column_masks(lines: list[OcrLine]) -> list:
+    """Form layouts put an address under a column header ('Address for Communication') or beside a label; OCR often
+    glues the header words together, so the word-boundary label rule misses it and the VALUES stay readable. Mask the
+    consecutive lines that start under such a header (same left edge), except rating facts, labels and numbering."""
+    out = []
+    for ln in lines:
+        if not ADDRESS_ANYWHERE.search(ln.text) or ADDRESS_COMPANY.search(ln.text) or len(ln.text) > 60:
+            continue
+        below = sorted((o for o in lines if o is not ln and abs(o.x0 - ln.x0) <= ADDRESS_ALIGN_PX
+                        and ln.y1 - 2 <= o.y0 <= ln.y1 + ADDRESS_ROWS_BELOW * max(ln.h, 12)), key=lambda o: o.y0)
+        last = ln
+        for o in below:
+            if o.y0 - last.y1 > 2.5 * max(ln.h, 12):          # a gap: the address block has ended
+                break
+            if (FIELD_LABEL.search(o.text) or triage(o.text) or PII_LABEL.search(o.text)
+                    or ADDRESS_ANYWHERE.search(o.text) or o.text.rstrip().endswith(":") or len(o.text.strip()) <= 3
+                    or ADDRESS_COMPANY.search(o.text)):
+                break                                          # a rating fact, the next field's label, numbering...
+            out.append(("address column", _box(o)))
+            last = o
+    return out
 
 
 def _bar_regions(img, lines: list[OcrLine]) -> list[tuple[int, int, int, int]]:

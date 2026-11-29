@@ -6,7 +6,8 @@ import json
 import psycopg
 import pytest
 
-CLIENT_READABLE = {"profiles", "upload_consents", "documents", "jobs", "analyses", "clarifications"}
+CLIENT_READABLE = {"profiles", "upload_consents", "documents", "jobs", "analyses", "clarifications",
+                   "document_consents"}
 
 
 def catalog(pg_url):

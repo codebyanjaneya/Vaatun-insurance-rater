@@ -44,15 +44,16 @@ class Outcome:
     reason: str | None = None
     steps: list[TraceStep] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    needs: str | None = None            # a missing policy fact (CLARIFY key) that blocked the lookup: it can be asked
 
     def signature(self):
         return (self.kind, self.od.applicability, self.od.rate_pct, self.tp.applicability, self.tp.rate_pct,
                 None if self.kind == "rate" else self.reason)
 
 
-def undetermined(reason: str, steps=None, citations=()) -> Outcome:
+def undetermined(reason: str, steps=None, citations=(), needs: str | None = None) -> Outcome:
     c = ComponentRate(applicability=Applicability.undetermined, citations=list(citations))
-    return Outcome("undeterminable", c, c.model_copy(), reason, steps or [])
+    return Outcome("undeterminable", c, c.model_copy(), reason, steps or [], needs=needs)
 
 
 def unsupported(reason: str, steps=None, citations=()) -> Outcome:
@@ -343,6 +344,10 @@ def rate_policy(facts: PolicyFacts, registry=None) -> RatingResult:
     prov = {k: {o.provenance for o in dims[k]} for k in decisive}
     missing = [k for k in decisive if "unknown" in prov[k]]
     clar = [CLARIFY[k] for k in missing if k in CLARIFY]
+    # a fact a grid lookup could not proceed without (e.g. the RTO code or the engine cc was not readable): ask for it
+    if status == Status.ambiguous:
+        clar += [CLARIFY[k] for k in sorted({o.needs for o, _ in ordered if o.needs})
+                 if k in CLARIFY and CLARIFY[k] not in clar]
     # Grid-wording ambiguities are reported with their source, never turned into questions for the user.
     unresolved = [f"{k}: {', '.join(o.text() for o in dims[k])} — " + "; ".join(c.label() for c in dims[k][0].citations)
                   for k in decisive if "interpretation" in prov[k]]

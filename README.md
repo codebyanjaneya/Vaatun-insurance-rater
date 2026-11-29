@@ -43,6 +43,11 @@ question. It does not guess.
   document; the new version is added only if it completes).
 - **Persistent history:** PDFs are stored in private Supabase Storage, and analyses in Supabase Postgres with
   row-level security. History survives refresh, sign-out/in and restarts.
+- **Owner controls:** the owner of a document can delete it (its PDF, analyses and history) from the policy page, and
+  must explicitly accept updated processing terms for a document before it is retried or reprocessed after the terms
+  change (a new consent record; earlier analyses are kept).
+- **Spend limits:** Claude calls are refused before they are sent when they could break the per-document,
+  rolling-24-hour or lifetime limit (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) section 0).
 
 ## Technology stack
 

@@ -10,15 +10,9 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError, api, uploadWithProgress, type UploadHandle } from "@/lib/api/client";
 import type { Me } from "@/lib/api/types";
+import { STATEMENT_LABELS } from "@/lib/consent";
 import { errorText } from "@/lib/use-documents";
 import { cn } from "@/lib/utils";
-
-// Wording for the backend's consent statement keys (backend/app/config.py CONSENT_STATEMENTS).
-const STATEMENT_LABELS: Record<string, string> = {
-  synthetic_or_deidentified: "This PDF is a synthetic or de-identified motor policy.",
-  authorised_to_upload: "I am authorised to upload this document.",
-  storage_and_processing_understood: "I have read and understand how the document is stored and processed (above).",
-};
 
 // Messages for the backend's upload error codes (backend/app/api.py).
 const UPLOAD_ERRORS: Record<string, string> = {

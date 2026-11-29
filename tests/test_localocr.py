@@ -218,3 +218,53 @@ def test_registration_mask_never_moves_into_the_prefix_for_a_hyphenated_mark_wit
     [box] = [b for why, b in find_masks([ln], [], 300, img) if why == "registration suffix"]
     assert box[0] > prefix_last_ink
 
+
+
+def _lines(*rows):
+    return [OcrLine(t, x0, y0, x1, y1) for t, x0, y0, x1, y1 in rows]
+
+
+def test_address_under_an_ocr_glued_column_header_is_masked():
+    """Form layout seen on a real policy pack: the header words are glued by OCR ('AddressforCommunication'), so the
+    word-boundary label rule misses it and the address lines beneath stayed readable."""
+    from extraction.localocr import _address_column_masks
+    lines = _lines(("AddressforCommunication", 325, 605, 527, 625),
+                   ("FLAT NO 123 SHIVAJI NAGAR 5 POLICE", 329, 655, 575, 671),
+                   ("DADRI, GAUTAM BUDDHANAGAR, UTTAR", 327, 699, 662, 716),
+                   ("PRADESH", 330, 722, 390, 738),
+                   ("City", 80, 764, 120, 786), ("DADRI", 329, 764, 387, 789))
+    boxes = [b for _, b in _address_column_masks(lines)]
+
+    def covered(y0, y1):
+        return any(b[1] <= y0 and y1 <= b[3] for b in boxes)
+    assert covered(655, 671) and covered(699, 716) and covered(722, 738), "all three address lines are masked"
+    assert not covered(764, 789), "the block ends at the gap: the city row below is left to its own rule"
+
+
+def test_address_column_rule_leaves_rating_facts_labels_and_company_addresses_alone():
+    from extraction.localocr import _address_column_masks
+    lines = _lines(("Address", 100, 100, 160, 120), ("Fuel Type Petrol", 100, 130, 220, 150),       # rating fact
+                   ("Type of Cover", 100, 160, 200, 180), ("Insured's Blood group:", 100, 190, 300, 210),
+                   ("42.", 100, 220, 120, 240),
+                   ("Insurer Address", 500, 100, 640, 120), ("Reliance General Insurance Company Ltd.", 500, 130, 800, 150))
+    assert _address_column_masks(lines) == []
+
+
+def test_address_header_far_to_the_right_does_not_mask_a_wide_line_that_merely_overlaps_it():
+    from extraction.localocr import _address_column_masks
+    lines = _lines(("Address", 1057, 1217, 1122, 1238),
+                   ("(Note:1. Personal Accident cover for owner driver is compulsory for Sum Insured)", 70, 1260, 1170, 1280))
+    assert _address_column_masks(lines) == []
+
+
+def test_heading_evidence_must_be_contiguous_in_the_page_ocr_text():
+    """A faint background watermark ('Private Car Liability Only Policy') is not in the page's OCR text; the words
+    exist separately on any dense page, which must not make it pass as a policy heading."""
+    from extraction.response import _ocr_match
+    page = ("Liability to third parties: The policy provides Third Party Property Damage Private Car Do you wish to "
+            "restrict the limits only? Legal Liability No of Persons Driver. Personal Accident Cover for Owner Driver")
+    assert _ocr_match("Private Car Liability Only Policy", page, contiguous=True) == "low"
+    assert _ocr_match("Private Car Liability Only Policy", page, contiguous=False) == "medium", "old behaviour (the bug)"
+    assert _ocr_match("Reliance Private Car Package Policy- Schedule",
+                      "xx Reliance Private Car Package Policy- Schedule yy", contiguous=True) == "medium"
+    assert _ocr_match("Digit Private Car Liability Only Policy", "DigitPrivateCarLiabilityOnlyPolicy 2026", True) == "medium"

@@ -111,7 +111,10 @@ def test_errors_map_onto_provider_exceptions(build, expected):
     with pytest.raises(expected) as e:
         p.complete(request(), timeout_s=30)
     assert "sk-ant" not in str(e.value)
-    assert p.ledger.total() == 0, "a failed call records no spend"
+    if expected is ProviderTimeout:        # a timed-out request may still have been billed: its worst case counts
+        assert p.ledger.total() == pytest.approx(p.worst_case_cost(request()), abs=1e-5)
+    else:                                  # an error answer, or a connection that never reached the API, costs nothing
+        assert p.ledger.total() == 0, "a failed call records no spend"
 
 
 def test_rate_limit_carries_retry_after():
@@ -130,19 +133,26 @@ def test_per_document_limit_is_enforced_before_the_request_is_sent():
     need = p.worst_case_cost(request())
     assert 0.15 < need < 0.30                             # one worst-case call (8k reserved output) fits the cap...
     p.complete(request(), timeout_s=30)                   # ...so a first call is allowed; its actual cost is tiny
-    p.doc_spent = 0.20                                    # but with $0.20 already spent another worst case cannot fit
+    p.ledger.add(0.20, doc="doc-A")                       # but with $0.20 already spent another worst case cannot fit
+    p.begin_document("doc-A")
     calls_before = len(m.calls)
     with pytest.raises(ProviderBudgetExceeded, match="per-document"):
         p.complete(request(), timeout_s=30)
     assert len(m.calls) == calls_before, "nothing may be sent once the limit would be exceeded"
 
 
-def test_begin_document_resets_the_per_document_counter():
-    p, _ = provider(max_document_usd=0.20)
-    p.complete(request(), timeout_s=30)
-    assert p.doc_spent > 0
-    p.begin_document("next-document")
-    assert p.doc_spent == 0
+def test_per_document_count_survives_a_restart_and_is_separate_per_document(tmp_path):
+    path = tmp_path / "l.jsonl"
+    p1, _ = provider(ledger=SpendLedger(path), max_document_usd=0.30, daily_usd=99, total_usd=99)
+    p1.begin_document("doc-A")
+    p1.complete(request(), timeout_s=30)
+    spent = p1.doc_spent
+    assert spent > 0
+    p2, m2 = provider(ledger=SpendLedger(path), max_document_usd=0.30, daily_usd=99, total_usd=99)   # "restart"
+    p2.begin_document("doc-A")                                       # the retry of the same document run
+    assert p2.doc_spent == pytest.approx(spent), "a crash and retry must not reset the per-document count"
+    p2.begin_document("doc-B")
+    assert p2.doc_spent == 0, "another document starts from zero"
 
 
 def test_worst_case_reservation_uses_the_full_output_cap():
@@ -230,3 +240,70 @@ def test_pipeline_records_actual_cost_in_the_report_and_the_ledger():
     assert rep.usage.est_cost_usd > 0
     assert rep.usage.est_cost_usd == pytest.approx(p.ledger.total(), abs=1e-5)
     assert rep.usage.input_tokens == 3000 * rep.usage.api_calls
+
+
+# --------------------------------------------------------------------------- durability and concurrency
+
+def test_two_processes_share_one_view_of_the_spend(tmp_path):
+    path = tmp_path / "l.jsonl"
+    a, ma = provider(ledger=SpendLedger(path), total_usd=1.00, daily_usd=99, max_document_usd=99)
+    b, mb = provider(ledger=SpendLedger(path), total_usd=1.00, daily_usd=99, max_document_usd=99)
+    spent = 0.0
+    for who in (a, b) * 30:                       # alternate: each sees the other's spend because every check re-reads
+        try:
+            who.complete(request(), timeout_s=5)
+            spent += (1000 * 4.00 + 200 * 20.00) / 1e6
+        except ProviderBudgetExceeded:
+            pass
+    assert len(ma.calls) + len(mb.calls) > 0
+    assert a.ledger.total() <= 1.00 + 1e-9 and spent <= 1.00 + 1e-9, "the lifetime cap holds across processes"
+
+
+def test_a_killed_request_still_counts_at_its_worst_case(tmp_path):
+    path = tmp_path / "l.jsonl"
+    p, m = provider(ledger=SpendLedger(path))
+    m.create = lambda **kw: (_ for _ in ()).throw(SystemExit("killed mid-request"))
+    with pytest.raises(SystemExit):
+        p.complete(request(), timeout_s=5)
+    fresh = SpendLedger(path)                     # a new process after the crash
+    assert fresh.total() == pytest.approx(p.worst_case_cost(request()), abs=1e-5)
+    assert len(fresh.unsettled()) == 1
+
+
+def test_reservation_is_atomic_under_threads(tmp_path):
+    import threading
+    path = tmp_path / "l.jsonl"
+    caps = {"document": 99, "daily": 99, "total": 0.50}
+    ledger = SpendLedger(path)
+    granted, refused = [], []
+
+    def worker():
+        try:
+            granted.append(SpendLedger(path).reserve(0.20, "d", 0, caps))
+        except ProviderBudgetExceeded:
+            refused.append(1)
+    threads = [threading.Thread(target=worker) for _ in range(12)]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    assert len(granted) == 2 and len(refused) == 10, "0.50 allows exactly two 0.20 reservations, never three"
+    assert ledger.total() == pytest.approx(0.40)
+
+
+def test_seeding_is_idempotent(tmp_path):
+    path = tmp_path / "l.jsonl"
+    assert SpendLedger(path).record_once("pre-ledger", 0.73, note="estimate before the ledger") is True
+    assert SpendLedger(path).record_once("pre-ledger", 0.73) is False        # second run: no double counting
+    assert SpendLedger(path).record_once("pre-ledger", 9.99) is False        # even with another amount
+    assert SpendLedger(path).total() == pytest.approx(0.73)
+
+
+def test_seed_script_is_idempotent_and_reports(tmp_path, capsys):
+    import sys
+    sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "scripts"))
+    import seed_spend_ledger as seed
+    path = str(tmp_path / "l.jsonl")
+    assert seed.main(["--path", path, "--usd", "0.73", "--key", "k1", "--at", "2026-11-29T16:50:00Z"]) == 0
+    assert seed.main(["--path", path, "--usd", "0.73", "--key", "k1", "--at", "2026-11-29T16:50:00Z"]) == 0
+    out = capsys.readouterr().out
+    assert "added" in out and "already recorded" in out
+    assert SpendLedger(path).total() == pytest.approx(0.73)
