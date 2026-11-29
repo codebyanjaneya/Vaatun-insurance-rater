@@ -279,6 +279,8 @@ def ckpt_key(doc: Document, provider, req) -> str:
     h = hashlib.sha256()
     for part in (doc.sha256, PROMPT_VERSION, provider.name, provider.model, repr(req.pages), repr(req.fields)):
         h.update(str(part).encode())
+    if tag := getattr(provider, "cache_tag", None):   # provider settings that change answers (absent for Groq)
+        h.update(tag.encode())
     for part in req.parts:
         h.update(getattr(part, "png", None) or getattr(part, "text", "").encode())
     return h.hexdigest()[:40]
@@ -304,15 +306,17 @@ def _ckpt_save(store, doc, provider, req, resp) -> None:
 def extract(doc: Document, provider: VisionProvider, *, privacy: PrivacyMode = "redact", triage: bool = True,
             allow_unredacted: bool = False, scanner=None, redactor=None, timeout_s: float = 120, max_retries: int = 3,
             max_repairs: int = 1, sleep=time.sleep, checkpoints=None, on_progress=None,
-            external_authorized: bool = False, recover_fields: tuple = ()) -> tuple[ExtractionReport, PolicyFacts | None]:
+            external_authorized: bool = False, recover_fields: tuple = (),
+            recovery_provider: VisionProvider | None = None) -> tuple[ExtractionReport, PolicyFacts | None]:
     """checkpoints: load/save store of finished tasks (default: RATER_EXTRACTION_CACHE_DIR or none).
     on_progress(stage, done, total): called per OCR page and per extraction task ('ocr' / 'extract').
-    external_authorized: the caller has its own server-side authorization for sending this (redacted) document."""
+    external_authorized: the caller has its own server-side authorization for sending this (redacted) document.
+    recovery_provider: optional different provider/model for targeted recovery only (explicit; never automatic)."""
     started = time.monotonic()
     store = checkpoints if checkpoints is not None else _default_checkpoints()
     usage = Usage(pages_total=doc.page_count)
     meta = log_safe(doc)
-    external = getattr(provider, "external", True)
+    external = getattr(provider, "external", True) or getattr(recovery_provider, "external", False)
 
     def report(status, attempts, **kw):
         usage.total_seconds = round(time.monotonic() - started, 2)
@@ -377,6 +381,7 @@ def extract(doc: Document, provider: VisionProvider, *, privacy: PrivacyMode = "
                 out = provider.complete(req, timeout_s=timeout_s)
             except RETRYABLE as e:
                 usage.failed_calls += 1
+                usage.est_cost_usd = round(usage.est_cost_usd + e.cost_usd, 6)
                 transient += 1
                 log.warning("provider %s attempt %d: %s %s", provider.name, attempts, type(e).__name__,
                             meta["sha256"])
@@ -392,6 +397,7 @@ def extract(doc: Document, provider: VisionProvider, *, privacy: PrivacyMode = "
                 continue
             except ProviderRequestTooLarge as e:
                 usage.failed_calls += 1
+                usage.est_cost_usd = round(usage.est_cost_usd + e.cost_usd, 6)
                 sub = _replan(pages, fields)                # never resend the same oversized request
                 if sub:
                     _ckpt_save(store, doc, provider, req, "split")
@@ -404,6 +410,7 @@ def extract(doc: Document, provider: VisionProvider, *, privacy: PrivacyMode = "
                 break
             except ProviderError as e:
                 usage.failed_calls += 1
+                usage.est_cost_usd = round(usage.est_cost_usd + e.cost_usd, 6)
                 log.warning("provider %s failed: %s %s", provider.name, type(e).__name__, meta["sha256"])
                 stop = f"provider error ({type(e).__name__}): {str(e)[:300]}"
                 if isinstance(e, ProviderQuotaExhausted):
@@ -447,7 +454,7 @@ def extract(doc: Document, provider: VisionProvider, *, privacy: PrivacyMode = "
     if recover_fields and not incomplete:
         # targeted second look for fields that ended up with no accepted value (own version + checkpoints)
         from .recovery import recover_missing
-        rec, recovery_notes = recover_missing(doc, provider, merged, facts, recover_fields, store=store, usage=usage,
+        rec, recovery_notes = recover_missing(doc, recovery_provider or provider, merged, facts, recover_fields, store=store, usage=usage,
                                               timeout_s=timeout_s, sleep=sleep)
         if rec is not None:
             merged = rec

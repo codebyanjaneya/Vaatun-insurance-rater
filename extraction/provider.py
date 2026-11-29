@@ -23,6 +23,7 @@ class ProviderResult:
 
 class ProviderError(Exception):
     """Non-retryable provider failure (bad request, auth, refusal...). Message must not contain document text."""
+    cost_usd = 0.0                     # cost of a failed request that was nevertheless billed (paid providers)
 
 
 class ProviderTimeout(ProviderError):
@@ -149,13 +150,18 @@ def _mock():
     return MockProvider()
 
 
+def _anthropic():
+    from .anthropic_provider import AnthropicProvider
+    return AnthropicProvider.from_env()
+
+
 def _groq():
     from .groq_provider import GroqProvider
     return GroqProvider.from_env()
 
 
 # Approved providers: name -> factory reading configuration from the environment.
-PROVIDERS: dict[str, object] = {"groq": _groq, "mock": _mock, "groq-replay": _replay}
+PROVIDERS: dict[str, object] = {"groq": _groq, "anthropic": _anthropic, "mock": _mock, "groq-replay": _replay}
 
 
 def create_provider(name: str) -> VisionProvider:

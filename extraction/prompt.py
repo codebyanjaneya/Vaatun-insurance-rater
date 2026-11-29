@@ -71,6 +71,7 @@ class ExtractionRequest:
     prompt_version: str = PROMPT_VERSION
     repair_hint: str | None = None
     sent: dict = field(default_factory=dict)                 # page -> what was sent ("text", "image")
+    doc_id: str | None = None                                # short document hash (spending ledger scope)
 
     def image_count(self) -> int:
         return sum(isinstance(p, ImagePart) for p in self.parts)
@@ -101,7 +102,8 @@ def build_request(doc, pages=None, fields=None) -> ExtractionRequest:
             kinds.append("image")
         sent[p.number] = kinds
     return ExtractionRequest(system=SYSTEM, parts=parts, response_schema=ExtractionResponse.model_json_schema(),
-                             pages=numbers, sent=sent, fields=list(fields) if fields else None)
+                             pages=numbers, sent=sent, fields=list(fields) if fields else None,
+                             doc_id=getattr(doc, "sha256", None) and doc.sha256[:16])
 
 
 def repair_message(error: str) -> str:

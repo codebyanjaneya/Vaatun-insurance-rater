@@ -60,6 +60,8 @@ def _key(doc, provider, page: int, fields: list[str], req) -> str:
     h = hashlib.sha256()
     for part in (SUPPLEMENT_VERSION, doc.sha256, provider.name, provider.model, page, ",".join(fields)):
         h.update(str(part).encode())
+    if tag := getattr(provider, "cache_tag", None):
+        h.update(tag.encode())
     for part in req.parts:
         h.update(getattr(part, "png", None) or getattr(part, "text", "").encode())
     return "supp-" + h.hexdigest()[:36]
@@ -87,7 +89,13 @@ def recover_missing(doc, provider, merged, facts, fields, *, store=None, usage=N
         text = store.load(key) if store else None
         if text is None:
             try:
-                out = provider.complete(req, timeout_s=timeout_s)
+                try:
+                    out = provider.complete(req, timeout_s=timeout_s)
+                except ProviderError as e:
+                    if usage is not None:            # a failed request can still be billed (paid providers)
+                        usage.failed_calls += 1
+                        usage.est_cost_usd = round(usage.est_cost_usd + e.cost_usd, 6)
+                    raise
             except ProviderQuotaExhausted as e:
                 notes.append(f"recovery stopped: provider quota exhausted ({str(e)[:120]})")
                 break
@@ -119,7 +127,7 @@ def recover_missing(doc, provider, merged, facts, fields, *, store=None, usage=N
             vals = [v for v in (f.values if f else []) if v.page == page]
             if vals:
                 added.setdefault(name, []).extend(vals)
-        notes.append(f"recovery asked page {page} for {', '.join(fs)}")
+        notes.append(f"recovery asked page {page} for {', '.join(fs)} ({provider.model})")
     if not added:
         return None, notes
     fields_out = dict(merged.fields)
