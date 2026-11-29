@@ -28,6 +28,14 @@ sections below remain accurate for Supabase and Vercel and are otherwise kept fo
 | Extraction | Claude (`RATER_PROVIDER=claude`, `claude-opus-5-5`) instead of Groq |
 | Install | `pip install -e ".[backend]"` in a Python 3.12 venv (`rapidocr_onnxruntime` is pinned to 1.2.3: later releases rename the attributes `extraction/localocr.py` tunes and require Python < 3.13) |
 
+**Two Anthropic providers exist in the code.** `RATER_PROVIDER=claude` (`extraction/claude_provider.py`, 
+`claude-opus-5-5`, `ANTHROPIC_MAX_DOCUMENT_USD` / `ANTHROPIC_DAILY_BUDGET_USD` / `ANTHROPIC_TOTAL_BUDGET_USD`, ledger 
+`ANTHROPIC_LEDGER_PATH`) is what the hosted deployment runs and what the acceptance tests cover. 
+`RATER_PROVIDER=anthropic` (`extraction/anthropic_provider.py`, `extraction/ledger.py`, `scripts/eval_extraction.py`) is a 
+separate evaluation provider limited to Haiku 5.5 / Sonnet 5.5 with its own budget variables 
+(`ANTHROPIC_BUDGET_USD`, `ANTHROPIC_DOC_BUDGET_USD`, `ANTHROPIC_LEDGER`); it is not used in production and shares no 
+ledger with `claude`. Set only one provider's variables in the worker environment.
+
 Claude worker settings (`/etc/vaatun/worker.env`, never in Git): `RATER_PROVIDER=claude`, `ANTHROPIC_API_KEY`,
 optional `ANTHROPIC_MODEL`. Do **not** put the key in the API environment.
 
