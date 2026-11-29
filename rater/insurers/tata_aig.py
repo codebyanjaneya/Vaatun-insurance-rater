@@ -31,6 +31,11 @@ SECTION = {"comprehensive": "Package", "saod": "SAOD", "satp": "SATP"}
 BUSINESS = {"new": "Brand New", "renewal": "Renewal", "rollover": "Rollover"}
 F1 = "Standard Grid for Pvt Car LOB to be applicable from 1st Nov'25 policies"
 F2 = "Package/SAOD % on OD Premium; SATP % on Net Premium"
+# The workbook states that its rates are only the base commission ('Pvtcar!F3', 'General Guidelines!C5').
+GWP_WARNING = ("Tata AIG Pvtcar: the rate shown is the grid's base commission only. The workbook states that additional "
+               "GWP-based conditions (an incremental commission, Pvtcar!F3 and General Guidelines!C5) may apply on top; "
+               "they depend on the broker's premium volume, cannot be evaluated from a policy document and are not "
+               "included in this rate.")
 
 
 def _filter_state(path: Path) -> tuple[str | None, int]:
@@ -156,6 +161,7 @@ class Adapter:
                           f"AddOn={rows[0].key['addon']} × '{cluster}' = {N.fmt_pct(rate)}", cites))
         f2 = self.g.footnotes["F2"].citation
         warn = [f"Tata AIG {PV}: published rate is 0% for cluster {cluster}"] if rate == 0 else []
+        warn.append(GWP_WARNING)
         if want["section"] == "SATP":
             od = ComponentRate(applicability=Applicability.not_applicable,
                                note="stand-alone TP policy has no OD component")

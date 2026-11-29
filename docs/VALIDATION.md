@@ -184,9 +184,23 @@ tables for the GWP-slab rule and hold no exclusions, age limits or dates. The sh
 vehicle type, reads **38%** in the DELHI column (`V511`, `V515`, ..., `V535`), so the unknown vehicle "type" cannot change
 the result, and the policy itself prints the zone ("Zone Details: DELHI"). Same insurer as previous insurer makes it
 Renewal. The workbook also says only the base commission is in the grid and a GWP-based incremental rule applies on top
-(`F3`); that depends on the broker's volume, cannot be evaluated from one policy, and is kept as a recorded footnote. The
-official `challenge.md` does not describe Tata AIG as a coverage-gap case. Conclusion: **resolved, TP 38%, OD not
-applicable**; no rule in the workbook declines or excludes this policy.
+(`F3`, also `General Guidelines!C5`). That rule depends on the broker's premium volume and cannot be evaluated
+from one policy, so it is **not** calculated; instead every Tata AIG rate now carries a visible warning that the rate is the
+base commission and that additional GWP-based conditions may apply.
+
+**Discrepancy with the public challenge page.** The public challenge page lists this policy as: “Tata AIG · Stand-alone TP
+— Prove why no supported rate exists. TP-only coverage gap detection.” (quoted as supplied by the submitter; the URL was
+not available). The bundled `challenge.md` contains no policy-specific description. The workbook evidence does not support
+that expectation: it publishes an explicit SATP rate for this policy's combination (`Pvtcar!V511` = 38%, Renewal / CNG /
+SATP / DELHI), states that SATP is paid on net premium (`F2`, `General Guidelines!C7`), has no end date for the grid and
+no age, exclusion or decline rule in the sheets that apply to private cars (General Guidelines, Pvtcar and the two
+hidden check sheets; the CV, TW and Extended Warranty sheets cover other products), and the same 38% appears for every
+vehicle type in that combination. The
+only way to reach “no supported rate” is to read the sheet as saved, with the SATP rows hidden by an AutoFilter on
+“Package”; the rows are present and the workbook's own text treats SATP as a supported section, so hiding is a
+view setting, not a statement of coverage (the result reports the filter). The result therefore stays **resolved, TP 38%,
+OD not applicable**, with the base-commission warning. If the reviewers' answer is “unsupported”, the difference is a
+reading of the workbook, not a missing rule, and no additional commission was invented or calculated to bridge it.
 
 **Reliance policy type.** The "Private Car Liability Only Policy" string cited from page 12 is a faint tiled background
 watermark on a proposal/declaration page (not the issued schedule, which is page 2 "Package Policy - Schedule", with

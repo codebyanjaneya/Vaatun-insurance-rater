@@ -1,7 +1,7 @@
 from datetime import date
 from decimal import Decimal as D
 
-from conftest import make_facts
+from conftest import load_facts, make_facts
 from rater import rate_policy
 from rater.schemas import Applicability as A, Status
 
@@ -45,3 +45,18 @@ def test_policy_before_effective_date_is_not_resolved():
     r = tata(policy_start=date(2025, 10, 1))
     assert r.status == Status.ambiguous and r.grid_applicability.status == "not_covered"
     assert r.tp.rate_pct == D("38")                          # rate shown, applicability flagged
+
+
+def test_every_tata_rate_carries_the_base_commission_warning_and_the_rate_is_unchanged():
+    """The workbook says its rates are the base commission and that GWP-based conditions may apply on top. The result
+    must say so; no additional commission is calculated."""
+    from rater.insurers.tata_aig import GWP_WARNING
+    r = rate_policy(load_facts("pvt-car-satp-tata-aig"))
+    assert r.status.value == "resolved" and str(r.tp.rate_pct) == "38.0000"
+    assert GWP_WARNING in r.warnings and "base commission" in GWP_WARNING and "GWP-based" in GWP_WARNING
+    assert "not included in this rate" in GWP_WARNING
+
+
+def test_no_other_insurer_gets_the_tata_warning():
+    r = rate_policy(load_facts("pvt-car-satp-go-digit"))
+    assert not any("GWP" in w for w in r.warnings)

@@ -47,7 +47,9 @@ def test_tata_satp_resolved_by_exhaustive_type_invariance():
     # every Type row for Renewal x CNG x SATP in the DELHI column (V) is cited
     assert {"V511", "V515", "V519", "V523", "V527", "V531", "V535"} <= cited
     assert "tata_type" in next(s for s in r.trace if s.stage == "enumeration").data["dimensions"]
-    assert r.confidence.level == "high"
+    # medium, not high: the workbook says additional GWP-based conditions may apply on top of this base commission,
+    # and any warning caps confidence at medium (the rate itself is unchanged)
+    assert r.confidence.level == "medium" and any("base commission" in e for e in r.confidence.explanation)
 
 
 def test_hdfc_comprehensive_is_ambiguous_with_candidates():
