@@ -15,8 +15,8 @@ Extraction: groq `qwen/qwen3.8-27b`, prompt 2026-11-28.3, privacy `redact`, comp
 
 ## Confidence
 
-- resolved by rate invariance over ['has_addons', 'has_ncb', 'tata_type']
-- some extracted facts have reduced confidence: ['insurer', 'policy_type', 'vehicle_category']
+- resolved by rate invariance over has_addons, has_ncb, tata_type
+- some extracted facts have reduced confidence: insurer, policy_type, vehicle_category
 - 5 non-decisive fact issue(s) recorded
 
 ## Clarification questions
@@ -97,9 +97,9 @@ Extraction: groq `qwen/qwen3.8-27b`, prompt 2026-11-28.3, privacy `redact`, comp
    _cites: pvt-car-satp-tata-aig.pdf p.11 - “Name of the Insurer: TATA AIG GENERAL INSURANCE CO.LTD.”; pvt-car-satp-tata-aig.pdf p.1 - “TATA AIG GENERAL INSURANCE COMPANY LIMITED”; pvt-car-satp-tata-aig.pdf p.4 - “TATA AIG GENERAL INSURANCE COMPANY LIMITED”; pvt-car-satp-tata-aig.pdf p.5 - “TATA AIG GENERAL INSURANCE COMPANY LIMITED”_
 6. **mapping** - RTO location → cluster column 'DELHI' (V5)  
    _cites: raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx · Pvtcar!V5_
-7. **lookup** - Pvtcar row [511] {'type': 'Compact', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP'} NCB=All AddOn=All × 'DELHI' = 38%  
+7. **lookup** - Pvtcar row 511 (type=Compact, business=Renewal, fuel=CNG, section=SATP) NCB=All AddOn=All × 'DELHI' = 38%  
    _cites: raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx · Pvtcar!V511_
-8. **invariance** - All 28 scenarios over ['has_addons', 'has_ncb', 'tata_type'] give the same outcome; the unknown values cannot change the result  
+8. **invariance** - All 28 scenarios over has_addons, has_ncb, tata_type give the same outcome; the unknown values cannot change the result  
    _cites: raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx · Pvtcar!V5; raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx · Pvtcar!V511; raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx · Pvtcar!V531; raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx · Pvtcar!V515_
 9. **result** - Status resolved: OD not_applicable —, TP applicable 38%  
    _cites: raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx · Pvtcar!V511; raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx · Pvtcar!F2_

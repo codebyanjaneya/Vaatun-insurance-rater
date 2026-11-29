@@ -1,6 +1,6 @@
 # Validation report
 
-All results below come from local runs on 2026-11-29 (latest full run after the production-configuration hardening): Windows 11, Python 3.14, Node 24, the local Supabase CLI
+All results below come from local runs on 2026-11-29 (final regression run, after the worker-operations and export work): Windows 11, Python 3.14, Node 24, the local Supabase CLI
 stack in Docker, and a throwaway Postgres 16 container for the backend tests. Nothing here was run on a hosted
 deployment. **Hosted testing is pending.**
 
@@ -10,10 +10,10 @@ This report does not claim perfect extraction accuracy, full accessibility compl
 
 | Suite | Command | Result |
 |---|---|---|
-| Rater, extraction, API, worker, storage, security | `pytest -q` | **326 passed, 12 skipped** |
+| Rater, extraction, API, worker (incl. operations), storage, security | `pytest -q` | **340 passed, 12 skipped** |
 | Local Supabase stack (real Auth, Storage, PostgREST RLS) | `SUPABASE_LOCAL_TEST=1 pytest -q backend/tests/test_supabase_local.py` | **4/4 passed** |
 | Artifact E2E (saved real extractions vs verified facts; no API calls) | `RATER_E2E_SOURCE=artifacts RATER_E2E_PROVIDER=groq pytest -q tests/test_e2e_extraction.py` | **7 passed, 1 failed** (see §1.1) |
-| Frontend status rules | `cd web && npm test` | 4/4 passed |
+| Frontend logic (status rules, explanations, readiness, cold start, export sanitisation) | `cd web && npm test` | **30/30 passed** |
 | Frontend static checks | `npx tsc --noEmit`, `npm run lint`, `npm run build` | clean |
 
 The 12 skipped tests in the main run:
@@ -103,6 +103,26 @@ Covered by the automated suites and by manual checks:
 - deleting a document removes its PDF, rows and checkpoints;
 - no secrets or signed URLs in logs;
 - `APP_ENV=production` blocks mock and replay.
+
+## 6a. Worker operations (local)
+
+`backend/tests/test_worker_ops.py` (13 tests, real Postgres and real processes): heartbeat online/busy/unavailable
+/unknown with expiry and recovery; minimal authenticated `GET /v1/worker-status`; clients cannot read heartbeats;
+upload queued while the worker is offline and processed when it returns; recovery from a temporary database outage;
+graceful stop during an active job (finished exactly once, heartbeat busy then retired); duplicate worker refused;
+supervisor restart policy and crash guard; startup checks pass/fail without printing values; real start, duplicate
+refusal and Ctrl+Break stop; supervisor restarts a killed worker; a killed supervisor leaves no orphan worker.
+Browser: worker stopped → upload shows "Safely queued: processing is temporarily offline" → worker restarted → the
+page moved to processing automatically.
+
+## 6b. Browser acceptance (local, replay mode)
+
+Verified with the unseen-tester account: synthetic Goa policy TP 50.5% (OD not applicable; v1 unsupported because
+the misspelt insurer name was not recognised, v2 reprocessed and resolved); no-fuel Goa policy v1 ambiguous
+(clarification required, fuel decides the rate) and v2 resolved after the fuel clarification; evidence page links,
+readiness, "Why this rate?", versions, report export (A4 PDF, all pages inspected) and JSON export. The four original
+samples are verified offline (saved-results E2E and re-rating of the validated facts, outcomes unchanged); their
+live browser check in the account that holds the validated replayed analyses is pending (owner action).
 
 ## 7. Pending before release
 

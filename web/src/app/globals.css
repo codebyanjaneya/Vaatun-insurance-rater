@@ -128,3 +128,48 @@
     @apply font-sans;
   }
 }
+/* Analysis report: A4 print layout (browser Print / Save as PDF) */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .report-section {
+    break-inside: auto;
+  }
+  .report-section h2 {
+    break-after: avoid;
+  }
+  .report-avoid-break,
+  .report-table tr {
+    break-inside: avoid;
+  }
+  .report-table thead {
+    display: table-header-group;
+  }
+}
+
+/* Disclosure panels (evidence, inputs, trace steps, condition lists): a short fade when opened */
+@keyframes disclose-in {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: none; }
+}
+details[open] > :not(summary) {
+  animation: disclose-in 180ms ease-out;
+}
+
+/* Reduced motion: no entry, disclosure or count animations; state changes stay instant */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,5 +1,8 @@
 # Vaatun Rater: Insurance Rater Agent
 
+> **Independent recruitment challenge submission.** This is not an official Vaatun product and is not endorsed by
+> Vaatun or by any insurer named in the challenge material. "Vaatun Rater" is a working title for the submission.
+
 A browser application that reads an Indian motor-insurance policy PDF, extracts the facts that decide broker
 commission, looks the rate up **deterministically** in the insurer's own commission grid, and shows the result with
 OD/TP applicability, a confidence level, an ordered decision trace and a citation for every step: the policy page,
@@ -13,7 +16,8 @@ question. It does not guess.
 
 > **Status: release candidate, not yet hosted.** Everything below has been verified on a local stack
 > (see [docs/VALIDATION.md](docs/VALIDATION.md)). Hosted deployment and acceptance testing are pending; see
-> [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+> [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). In the planned deployment the processing worker runs on the owner's
+> computer (see [Deployment](#deployment)). Third-party licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Key capabilities
 
@@ -142,7 +146,7 @@ For a hosted project, run `npx supabase db push` or apply the files in the same 
 
 ```bash
 uvicorn backend.app.main:app --host 127.0.0.1 --port 8000   # API  (health: GET /health, GET /ready)
-python -m backend.worker.main                               # worker
+python -m backend.worker.main                               # worker (or: python scripts/run_worker.py)
 cd web && npm run dev                                        # frontend on http://localhost:3000
                                                              # (or: npm run build && npm run start)
 ```
@@ -246,6 +250,12 @@ Sample outputs and decision traces for all four supplied policies:
   rather than fail.
 
 ## Deployment
+
+**This deployment is not fully cloud-hosted.** The frontend runs on Vercel, the API on Render (free tier) and the
+database, authentication and file storage on Supabase, but the **processing worker (local OCR, redaction, Groq
+extraction and deterministic rating) runs on the owner's computer**. The free hosting tiers cannot run the OCR
+worker (memory and CPU). Uploads are always accepted and stored; while the worker is offline they wait safely in
+the queue, the policy page says so, and processing starts automatically when the worker is back.
 
 Required services, build and start commands, migration order, health checks, reviewer provisioning, rollback and
 the hosted acceptance checklist are in **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.

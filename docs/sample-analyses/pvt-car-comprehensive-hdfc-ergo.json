@@ -1751,7 +1751,7 @@
       {
         "field": "ncb_percent",
         "kind": "conflict",
-        "detail": "conflicting values: [Decimal('35'), Decimal('25')]",
+        "detail": "conflicting values: 35, 25",
         "citations": [
           {
             "source": "pvt-car-comprehensive-hdfc-ergo.pdf",
@@ -2328,7 +2328,7 @@
             {
               "field": "ncb_percent",
               "kind": "conflict",
-              "detail": "conflicting values: [Decimal('35'), Decimal('25')]"
+              "detail": "conflicting values: 35, 25"
             },
             {
               "field": "cpa_opted",
@@ -2626,7 +2626,7 @@
       {
         "order": 6,
         "stage": "ambiguity",
-        "description": "5 distinct outcomes depending on ['interp_rate_base', 'interp_slab_basis']",
+        "description": "5 distinct outcomes depending on interp_rate_base, interp_slab_basis",
         "data": {
           "candidates": [
             {

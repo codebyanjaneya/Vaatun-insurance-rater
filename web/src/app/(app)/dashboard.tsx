@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, CircleCheck, Clock, FileStack, FlaskConical, TriangleAlert, type LucideIcon } from "lucide-react";
 
+import { CountUp } from "@/components/count-up";
 import { EmptyState, ErrorState, MockModeBadge, PolicyTable, TableSkeleton, UploadButton } from "@/components/policy-ui";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api/client";
@@ -39,7 +40,7 @@ function Bars({ rows, total, empty, caption }: { rows: { label: string; value: n
             <li key={r.label} className="grid grid-cols-[8.5rem_1fr_4.5rem] items-center gap-3 text-sm">
               <span className="truncate text-foreground">{r.label}</span>
               <span className="h-1.5 rounded-full bg-muted" aria-hidden>
-                <span className="block h-full rounded-full bg-primary" style={{ width: `${(r.value / total) * 100}%` }} />
+                <span className="block h-full rounded-full bg-primary transition-[width] duration-500 ease-out motion-reduce:transition-none" style={{ width: `${(r.value / total) * 100}%` }} />
               </span>
               <span className="text-right text-xs text-muted-foreground tabular-nums">
                 {r.value} · {pct}%
@@ -55,7 +56,7 @@ function Bars({ rows, total, empty, caption }: { rows: { label: string; value: n
 
 function Panel({ title, children, action }: { title: string; children: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <section className="rounded-md border bg-card">
+    <section className="rounded-md border bg-card animate-in fade-in slide-in-from-bottom-1 duration-300">
       <div className="flex items-center justify-between px-5 pt-5 pb-4">
         <h2 className="text-[15px] font-medium">{title}</h2>
         {action}
@@ -65,7 +66,7 @@ function Panel({ title, children, action }: { title: string; children: React.Rea
   );
 }
 
-function Metric({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
+function Metric({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-start gap-4 border-b border-white/15 py-5 last:border-b-0">
       <Icon className="mt-0.5 size-5 shrink-0 opacity-80" aria-hidden />
@@ -135,7 +136,7 @@ export function Dashboard() {
           </Panel>
         </div>
 
-        <section className="mt-10">
+        <section className="mt-10 animate-in fade-in slide-in-from-bottom-1 duration-300 delay-75 fill-mode-both">
           <div className="mb-3 flex items-center gap-4">
             <h2 className="text-[15px] font-medium">Recent policies</h2>
             <Link href="/history" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
@@ -160,19 +161,19 @@ export function Dashboard() {
       <aside className="bg-primary px-7 py-8 text-primary-foreground xl:sticky xl:top-0 xl:h-svh xl:w-80 xl:shrink-0">
         <h2 className="text-[15px] font-medium">Overview</h2>
         <div className="mt-2">
-          <Metric icon={FileStack} label="Policies uploaded" value={fmt(items.length)} />
-          <Metric icon={CircleCheck} label="Final analyses (real extraction, incl. replayed)"
-            value={fmt(count(items, (d) => !!d.analysis?.is_final && d.analysis.extraction_provider !== "mock"))} />
+          <Metric icon={FileStack} label="Policies uploaded" value={<CountUp value={items.length} format={fmt} />} />
+          <Metric icon={CircleCheck} label="Completed analyses (from the policy PDF)"
+            value={<CountUp value={count(items, (d) => !!d.analysis?.is_final && d.analysis.extraction_provider !== "mock")} format={fmt} />} />
           {count(items, (d) => d.analysis?.extraction_provider === "mock") > 0 && (
             <Metric icon={FlaskConical} label="Test-data analyses (mock, not counted above)"
-              value={fmt(count(items, (d) => d.analysis?.extraction_provider === "mock"))} />
+              value={<CountUp value={count(items, (d) => d.analysis?.extraction_provider === "mock")} format={fmt} />} />
           )}
           <Metric
             icon={Clock}
             label="In progress"
-            value={fmt(count(items, (d) => !!d.latest_job && IN_PROGRESS.includes(d.latest_job.status)))}
+            value={<CountUp value={count(items, (d) => !!d.latest_job && IN_PROGRESS.includes(d.latest_job.status))} format={fmt} />}
           />
-          <Metric icon={TriangleAlert} label="Need attention (failed, incomplete or ambiguous)" value={fmt(count(items, needsAttention))} />
+          <Metric icon={TriangleAlert} label="Need attention (failed, incomplete or ambiguous)" value={<CountUp value={count(items, needsAttention)} format={fmt} />} />
         </div>
         {state.kind === "ready" && state.truncated && (
           <p className="mt-2 text-xs opacity-75">Counts cover your latest 1,000 policies.</p>
@@ -185,8 +186,8 @@ export function Dashboard() {
             <p>{me ? (me.approved ? "Approved reviewer" : "Not approved") : "—"}</p>
           </li>
           <li className="py-3">
-            <p className="text-xs opacity-75">Automatic extraction of uploads</p>
-            <p>{me ? (me.external_processing ? "Enabled" : "Requires operator authorisation") : "—"}</p>
+            <p className="text-xs opacity-75">Processing of your own (non-sample) PDFs</p>
+            <p>{me ? (me.external_processing ? "Enabled" : "Not enabled for this account (sample policies only)") : "—"}</p>
           </li>
           <li className="py-3">
             <p className="text-xs opacity-75">Upload limits</p>

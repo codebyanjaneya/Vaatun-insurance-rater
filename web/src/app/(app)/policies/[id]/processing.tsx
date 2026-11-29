@@ -10,7 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError, api } from "@/lib/api/client";
-import type { AnalysisSummary, DocumentDetail, Job, Me } from "@/lib/api/types";
+import type { AnalysisSummary, DocumentDetail, Job, Me, WorkerStatus } from "@/lib/api/types";
 import { reprocessAvailability, statusBadge } from "@/lib/doc-status";
 import { JOB_STATUS, RATING_STATUS, formatDateTime, insurerLabel, ratingView } from "@/lib/format";
 import { errorText } from "@/lib/use-documents";
@@ -88,11 +88,11 @@ function Steps({ job }: { job: Job }) {
               ? `Task ${Math.min((p.done ?? 0) + 1, p.total)} of ${p.total}`
               : null;
         return (
-          <li key={step.key} className="flex items-center gap-3 border-b py-3 sm:flex-col sm:items-start sm:border-b-0 sm:border-t-2 sm:pt-3 sm:pr-4"
+          <li key={step.key} className="flex items-center gap-3 border-b py-3 transition-colors duration-300 sm:flex-col sm:items-start sm:border-b-0 sm:border-t-2 sm:pt-3 sm:pr-4"
             style={{ borderTopColor: done || active ? "var(--primary)" : undefined }}>
             <span
               className={cn(
-                "flex size-6 shrink-0 items-center justify-center rounded-full border text-xs",
+                "flex size-6 shrink-0 items-center justify-center rounded-full border text-xs transition-colors duration-300",
                 done && "border-primary bg-primary text-primary-foreground",
                 active && "border-primary text-primary",
               )}
@@ -108,6 +108,59 @@ function Steps({ job }: { job: Job }) {
       })}
     </ol>
   );
+}
+
+const WORKER_POLL_MS = 15000;
+
+/** Queue messaging from the worker's real heartbeat (never an invented estimate). Checked only while this page is
+ * visible and the job is waiting or running. */
+function WorkerNotice({ phase }: { phase: "queued" | "processing" }) {
+  const [status, setStatus] = useState<WorkerStatus["status"] | null>(null);
+  useEffect(() => {
+    let live = true;
+    let t: ReturnType<typeof setTimeout>;
+    const tick = async () => {
+      if (document.visibilityState === "visible") {
+        try {
+          const s = await api.workerStatus();
+          if (live) setStatus(s.status);
+        } catch {
+          // keep the last known status
+        }
+      }
+      if (live) t = setTimeout(tick, WORKER_POLL_MS);
+    };
+    void tick();
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, []);
+  const offline = status === "unavailable" || status === "unknown";
+  if (offline) {
+    return (
+      <Alert>
+        <Clock aria-hidden />
+        <AlertTitle>{phase === "queued" ? "Safely queued: processing is temporarily offline" : "Paused: processing is temporarily offline"}</AlertTitle>
+        <AlertDescription>
+          {phase === "queued"
+            ? "Your PDF is stored securely and its processing job is saved. It starts automatically when the processing service is back online."
+            : "The processing service stopped responding. The job resumes automatically from its last saved step when the service is back online; finished pages are not processed again."}{" "}
+          No time estimate is available. You can close this page; the result will appear in your policy history.
+        </AlertDescription>
+      </Alert>
+    );
+  }
+  if (phase === "queued") {
+    return (
+      <p className="text-sm text-muted-foreground">
+        {status === "busy"
+          ? "The processing service is finishing another document. This policy is queued and starts automatically next."
+          : "Waiting for the processing service to pick this policy up."}
+      </p>
+    );
+  }
+  return <p className="text-sm text-muted-foreground">Processing. This page updates automatically.</p>;
 }
 
 function StatusMessage({ job, me }: { job: Job; me: Me | null }) {
@@ -137,10 +190,10 @@ function StatusMessage({ job, me }: { job: Job; me: Me | null }) {
         </Alert>
       );
     }
-    return <p className="text-sm text-muted-foreground">Waiting for the processing worker to pick this policy up.</p>;
+    return <WorkerNotice phase="queued" />;
   }
   if (job.status === "processing") {
-    return <p className="text-sm text-muted-foreground">Processing. This page updates automatically.</p>;
+    return <WorkerNotice phase="processing" />;
   }
   if (job.status === "quota_blocked") {
     return (
@@ -372,14 +425,16 @@ export function Processing() {
       <div className="flex flex-wrap items-start gap-4">
         <FileText className="mt-1 size-6 text-primary" aria-hidden />
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-2xl font-semibold tracking-tight">{doc.filename}</h1>
+          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+            <h1 className="min-w-0 text-2xl font-semibold tracking-tight [overflow-wrap:anywhere]">{doc.filename}</h1>
+            {status && <StatusPill {...status} />}
+          </div>
           <p className="mt-1 text-sm text-muted-foreground">
             {doc.page_count} {doc.page_count === 1 ? "page" : "pages"} · {(doc.size_bytes / 1048576).toFixed(1)} MB ·
             uploaded {formatDateTime(doc.created_at)}
             {doc.is_sample ? " · challenge sample policy" : ""}
           </p>
         </div>
-        {status && <StatusPill {...status} />}
       </div>
       {duplicate && (
         <Alert>
@@ -474,14 +529,16 @@ export function Processing() {
       <div className="flex flex-wrap items-start gap-4">
         <FileText className="mt-1 size-6 text-primary" aria-hidden />
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-2xl font-semibold tracking-tight">{doc.filename}</h1>
+          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+            <h1 className="min-w-0 text-2xl font-semibold tracking-tight [overflow-wrap:anywhere]">{doc.filename}</h1>
+            {status && <StatusPill {...status} />}
+          </div>
           <p className="mt-1 text-sm text-muted-foreground">
             {doc.page_count} {doc.page_count === 1 ? "page" : "pages"} · {(doc.size_bytes / 1048576).toFixed(1)} MB ·
             uploaded {formatDateTime(doc.created_at)}
             {doc.is_sample ? " · challenge sample policy" : ""}
           </p>
         </div>
-        {status && <StatusPill {...status} />}
       </div>
 
       {duplicate && (

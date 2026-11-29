@@ -65,3 +65,11 @@ def test_valid_token_and_wrong_issuer_audience_expiry_signature():
                 tok(secret="another-secret-0123456789abcdef-xyz"), tok(role="anon")):
         with pytest.raises(AuthError):
             v.verify(bad)
+
+
+def test_production_requires_the_bundle_manifest_for_sample_recognition(monkeypatch, tmp_path):
+    from rater import registry
+    monkeypatch.setattr(registry, "BUNDLE_DIR", tmp_path)
+    with pytest.raises(ConfigError, match="MANIFEST.json"):
+        validate_settings(settings(), production=True)
+    validate_settings(settings(), production=False)          # development: no fail-fast

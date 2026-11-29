@@ -105,7 +105,7 @@ class Adapter:
             clusters = [Option(k, "fact" if len(found) == 1 else "conflict", tuple(v)) for k, v in found.items()]
         else:
             clusters = [Option(None, "unknown")]
-        type_cite = xcite(SOURCE, PV, f"G6:G{self.t.rows[-1].row}", f"all Types: {self.types}")
+        type_cite = xcite(SOURCE, PV, f"G6:G{self.t.rows[-1].row}", f"all Types: {N.names(self.types)}")
         return {
             "tata_cluster": clusters,
             "tata_type": [Option(t, "unknown", (type_cite,)) for t in self.types],
@@ -132,11 +132,11 @@ class Adapter:
         rates = {r.rates[cluster] for r in rows}
         cites = [self.t.cite(r, cluster) for r in rows]
         if len(rates) > 1:
-            return undetermined(f"several rows match with different rates {sorted(map(str, rates))}", steps, cites)
+            return undetermined(f"several rows match with different rates ({N.names(sorted(map(str, rates)))})", steps, cites)
         rate = rates.pop()
         steps.append(step("mapping", f"RTO location → cluster column '{cluster}' ({self.t.columns[cluster]}5)",
                           [xcite(SOURCE, PV, f"{self.t.columns[cluster]}5", cluster)]))
-        steps.append(step("lookup", f"{PV} row {[r.row for r in rows]} {want} NCB={rows[0].key['ncb']} "
+        steps.append(step("lookup", f"{PV} row {N.names(r.row for r in rows)} ({N.names(f'{k}={v}' for k, v in want.items())}) NCB={rows[0].key['ncb']} "
                           f"AddOn={rows[0].key['addon']} × '{cluster}' = {N.fmt_pct(rate)}", cites))
         f2 = self.g.footnotes["F2"].citation
         warn = [f"Tata AIG {PV}: published rate is 0% for cluster {cluster}"] if rate == 0 else []

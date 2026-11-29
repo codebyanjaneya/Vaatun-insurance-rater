@@ -1,127 +1,166 @@
-# Deployment handoff
+# Deployment guide
 
-The project owner is arranging hosting. This document lists what any host must provide. It does not recommend or
-provision a provider.
+Selected architecture (zero budget):
 
-## 1. Required services and resources
-
-| Service | Purpose | Notes |
+| Part | Where | Notes |
 |---|---|---|
-| Supabase project (Postgres + Auth + Storage) | Durable data, invite-only auth, private PDF bucket | Free tier is sufficient for review |
-| Frontend host (Node.js ≥ 20.9) | `web/` (Next.js 16) | Needs only `NEXT_PUBLIC_*` variables |
-| API host (Python ≥ 3.11) | `uvicorn backend.app.main:app` | Stateless; about 512 MB is enough (PyMuPDF for upload checks) |
-| Worker host (Python ≥ 3.11) | `python -m backend.worker.main` | **Long-running process**, not a request-scoped function. Needs about 2 GB RAM for local OCR on large scans; disk is scratch only |
-| Groq account | Live extraction (`qwen/qwen3.8-27b`) | Free tier; enable Zero Data Retention in the console (Organisation → Data Controls) |
+| Frontend (`web/`, Next.js 16) | **Vercel** (Hobby) | Only `NEXT_PUBLIC_*` variables; no secrets |
+| API (`backend/app`, FastAPI) | **Render** free web service | API only; does not load OCR models and needs no Groq key; sleeps when idle (the frontend shows "Starting the rating service" and retries safe requests) |
+| Database, Auth, Storage, job queue | **Supabase** free project | Postgres with RLS, invite-only Auth, private bucket `policies` |
+| Processing worker (OCR, redaction, Groq extraction, deterministic rating) | **Owner's Windows computer** | Supervised local process connected to Supabase over TLS |
+| Extraction model | **Groq** free tier | Global ZDR and Inference APIs ZDR enabled by the owner |
 
-The supplied challenge bundle (`insurance-rater-agent-challenge/`) must be present beside the code for the
-**worker**, which reads the grids and the manifest, and for the **API**, which uses the manifest to recognise
-sample policies. Alternatively, set `RATER_BUNDLE_DIR` to point at it. The challenge permits packaging these files
-with the deployed application, but it is **not in the repository** (no confirmed public-redistribution permission): deliver it to the host separately, for example as a private build artifact or private storage copied in at build/start time, and verify it against its `MANIFEST.json` checksums.
+**The application is not fully cloud-hosted.** When the owner's computer is off or offline, uploads are still
+accepted and stored, the policy page shows "Safely queued: processing is temporarily offline", and processing starts
+automatically when the worker runs again.
 
-## 2. Build and start commands
+This is an independent recruitment challenge submission, not an official Vaatun product.
 
-```bash
-# API and worker (same image/repo)
-pip install -e ".[backend]"
-uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT      # API
-python -m backend.worker.main                                 # worker (separate process/service)
+## 1. Supabase
 
-# Frontend
-cd web && npm ci && npm run build && npm run start -- -p $PORT
-```
+1. Create a project (a region close to the users, e.g. Mumbai).
+2. Apply the migrations, in this order (`npx supabase link --project-ref <ref>` then `npx supabase db push`, or run
+   them in the SQL editor in order):
 
-## 3. Environment variables (names only)
+   ```
+   supabase/migrations/20261128000000_init.sql
+   supabase/migrations/20261128000100_storage.sql          (creates the private bucket `policies`)
+   supabase/migrations/20261128000200_withheld_ratings.sql
+   supabase/migrations/20261128000300_clarifications.sql
+   supabase/migrations/20261129000000_reprocess.sql
+   supabase/migrations/20261130000000_worker_heartbeat.sql (worker heartbeat; RLS on, no client access)
+   ```
 
-API and worker:
+   All migrations are additive (new tables, columns and constraints with defaults; no data rewrites).
+3. **Authentication:** keep the Email provider enabled (password sign-in) and turn **off** new-user sign-ups.
+   Set the Site URL to the Vercel production URL (`https://<app>.vercel.app`) and add it to the allowed redirect
+   URLs. The app signs in with email and password and does not use magic links or OAuth.
+4. **Storage:** confirm the bucket `policies` is private (the migration enforces `public = false`).
+5. **Connection strings:** use the **connection pooler** URI (Render and most home networks are IPv4-only) and
+   append `?sslmode=require`. The API uses it for `DATABASE_URL`; the worker uses it too.
+6. **Keys:** project URL; the publishable (anon) key → Vercel only; the service-role/secret key → Render API and the
+   worker only. New projects verify user tokens with the project's JWKS; set `SUPABASE_JWT_SECRET` only for a
+   legacy HS256 project.
+7. **Reviewer accounts** (invite-only):
+   1. Authentication → Add user (email + strong password).
+   2. `update public.profiles set approved = true where email = '<reviewer email>';`
+   3. Only if the owner authorises processing of reviewer PDFs: `update public.profiles set
+      external_processing_allowed = true where email = '<reviewer email>';` **and** set `ALLOW_EXTERNAL_UPLOADS=1`
+      on the API. Until then reviewer PDFs are stored but not sent to Groq ("processing is not authorised"); the
+      challenge sample policies are always processed.
+   4. Send credentials privately (never in the repository).
 
-- `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`;
-- `SUPABASE_JWT_SECRET`, only for legacy HS256 projects;
-- `STORAGE_BACKEND=supabase`, `STORAGE_BUCKET=policies`;
-- `CORS_ORIGINS=<frontend origin>`;
-- `ALLOW_EXTERNAL_UPLOADS` (see §4);
-- `MAX_UPLOADS_PER_DAY`, `MAX_REPROCESS_PER_DAY`;
-- `APP_ENV=production`.
+## 2. Render (API)
 
-Worker only: `RATER_PROVIDER=groq`, `GROQ_API_KEY` and optionally `GROQ_MODEL`.
+Create a **Web Service** from the repository (connect the private GitHub repo).
 
-Frontend: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `NEXT_PUBLIC_API_BASE_URL`.
+| Setting | Value |
+|---|---|
+| Runtime | Python (set `PYTHON_VERSION` to a Python 3.12+ version Render supports) |
+| Build command | `pip install -e ".[backend]"` |
+| Start command | `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT` |
+| Health check path | `/health` (readiness incl. database: `/ready`) |
 
-Never set any of the following in production:
+Environment variables (names only; values in the Render dashboard):
 
-- `RATER_ALLOW_MOCK_PROVIDER`, `RATER_ALLOW_REPLAY`, `RATER_CHECKPOINT_FALLBACK_DIR`, `RATER_OCR_CACHE_DIR`,
-  `RATER_EXTRACTION_CACHE_DIR`;
-- `RATER_ALLOW_EXTERNAL_UPLOADS`, which the worker refuses to start with.
+| Variable | Value / note |
+|---|---|
+| `APP_ENV` | `production` (fail-fast configuration checks; mock/replay impossible) |
+| `DATABASE_URL` | Supabase pooler URI with `sslmode=require` |
+| `SUPABASE_URL` | `https://<ref>.supabase.co` (token issuer is always verified) |
+| `SUPABASE_SERVICE_ROLE_KEY` | service-role/secret key |
+| `STORAGE_BACKEND` / `STORAGE_BUCKET` | `supabase` / `policies` |
+| `CORS_ORIGINS` | exact Vercel production origin, e.g. `https://<app>.vercel.app` (comma-separated if several) |
+| `ALLOW_EXTERNAL_UPLOADS` | `0` until the owner authorises reviewer-PDF processing |
+| `MAX_UPLOADS_PER_DAY`, `MAX_REPROCESS_PER_DAY` | optional limits (defaults 20 and 10) |
+| `RATER_BUNDLE_DIR` | directory containing the challenge `MANIFEST.json` (see below) |
 
-## 4. Production provider restrictions
+**Challenge manifest for the API.** The API marks an upload as a challenge sample by its SHA-256 in the bundle's
+`MANIFEST.json`, and the worker trusts that flag. With `APP_ENV=production` the API refuses to start without it.
+The API needs only this small file (hashes and paths, no grid content): add it as a private **Secret File** named
+`MANIFEST.json` in the Render service and set `RATER_BUNDLE_DIR` to the secret-file directory (Render mounts secret
+files under `/etc/secrets`). If secret files are unavailable on the plan, deliver the file another private way;
+never commit it.
 
-- `APP_ENV=production` plus `RATER_PROVIDER=groq` means mock and replay cannot start.
-- **Sample policies** (matched by SHA-256 against the bundle manifest) are always eligible for extraction.
-- **Reviewer uploads** (the unseen PDFs) are sent to Groq, redacted, only when **both** `ALLOW_EXTERNAL_UPLOADS=1`
-  **and** the reviewer's `profiles.external_processing_allowed = true`. Turning this on for the hosted review is an
-  explicit owner decision after reviewing the provider's privacy terms. Without it, uploads are stored and the job
-  reports "processing is not authorised" (nothing is sent).
+Do **not** set on Render: `GROQ_API_KEY`, `RATER_PROVIDER`, `RATER_ALLOW_MOCK_PROVIDER`, `RATER_ALLOW_REPLAY`,
+`RATER_CHECKPOINT_FALLBACK_DIR`, `RATER_OCR_CACHE_DIR`, `RATER_EXTRACTION_CACHE_DIR`,
+`RATER_ALLOW_EXTERNAL_UPLOADS`. The build installs the full Python dependency set (including the OCR packages),
+but the API process never imports the OCR stack or the Groq SDK (verified: only PyMuPDF is loaded, for upload
+checks); measured peak memory locally about 165 MB.
 
-## 5. Database migrations (in order)
+The free web service sleeps after a period without traffic; the first request then takes up to about a minute.
+The frontend shows "Starting the rating service" and retries only safe requests; uploads and other changes are sent
+once, after a `/health` wake-up check. There is no keep-alive.
 
-```
-supabase/migrations/20261128000000_init.sql
-supabase/migrations/20261128000100_storage.sql
-supabase/migrations/20261128000200_withheld_ratings.sql
-supabase/migrations/20261128000300_clarifications.sql
-supabase/migrations/20261129000000_reprocess.sql
-```
+## 3. Vercel (frontend)
 
-Apply them with `npx supabase link --project-ref <ref>` followed by `npx supabase db push`, or run them in this
-order in the SQL editor. In the dashboard, disable public sign-ups (Authentication → Providers/Sign-up) and keep
-the `policies` bucket private.
+Import the repository, set **Root Directory** to `web`, framework Next.js (default `npm run build`).
 
-## 6. Health and readiness
+| Variable | Value |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://<ref>.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | publishable (anon) key |
+| `NEXT_PUBLIC_API_BASE_URL` | `https://<service>.onrender.com` |
 
-- `GET /health` returns 200 when the API process is up.
-- `GET /ready` returns 200 when the database is reachable.
-- **Worker:** the log line `worker <id> started`. Jobs progress `queued → processing → completed`. A stuck
-  `processing` job is reclaimed after its 600 s lease.
+After the first deployment, put the production URL into Render `CORS_ORIGINS` and the Supabase Site URL. Uploads go
+straight from the browser to the Render API, so Vercel's request-size limits do not apply.
 
-## 7. Worker persistence requirements
+## 4. Worker (owner's Windows computer)
 
-- Run **one or more** always-on worker processes; SKIP LOCKED makes several workers safe.
-- No durable local disk is needed. Checkpoints and results are stored in Postgres.
-- Restarts are safe: leases expire, jobs resume and finished pages are not re-sent.
+1. `pip install -e ".[backend]"` in the repository folder (Python 3.11+).
+2. Put the full challenge bundle in `insurance-rater-agent-challenge\` (or set `RATER_BUNDLE_DIR`); it is checked
+   against its `MANIFEST.json` checksums at every start. Never commit it.
+3. Copy `.env.worker.example` to `.env.worker.production` (git-ignored) and fill in `DATABASE_URL` (pooler,
+   `sslmode=require`), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `GROQ_API_KEY`; keep `APP_ENV=production` and
+   `RATER_PROVIDER=groq`. Keep it separate from the development `.env`.
+4. Check, then start:
 
-## 8. Reviewer provisioning
+   ```powershell
+   python -m backend.worker.main --check --env-file .env.worker.production
+   python scripts\run_worker.py --env-file .env.worker.production
+   ```
 
-1. Create the reviewer user: Supabase dashboard → Authentication → Add user, with a strong password.
-2. Approve the account: `update public.profiles set approved = true where email = '<reviewer>';`
-3. If approved for unseen uploads: `update public.profiles set external_processing_allowed = true where email = '<reviewer>';`
-   and set `ALLOW_EXTERNAL_UPLOADS=1`.
-4. Send the credentials privately, in the submission email or another agreed channel. Never put them in the
-   repository.
+- **Startup checks:** production settings (mock/replay switches refused), Python modules, TLS for a remote
+  database, bundle checksums, database reachable and migrated, Groq key present (no inference call). A failure
+  exits with code 2 and is never restarted in a loop; values are never printed.
+- **One worker per computer** (OS file lock). **Supervisor:** restarts after an unexpected exit (10, 30, 60, 120,
+  300 s), gives up after 6 crashes in 15 minutes; if the supervisor itself is killed, the worker stops after its
+  current job instead of running on.
+- **Stop:** Ctrl+C finishes the current job, then exits; a second Ctrl+C exits at once (the job resumes from its
+  checkpoints; nothing is sent twice).
+- **Health:** heartbeat every 20 s; reviewers see only online / busy / unavailable / unknown
+  (`GET /v1/worker-status`); "unavailable" after about 75 s without a heartbeat.
+- **Interruptions** (sleep, restart, internet loss): database errors are retried with backoff; leases (600 s) expire
+  and jobs resume from checkpoints. Keep the computer plugged in with sleep disabled during the review window.
+- **Logs:** console and `runtime\logs\worker-YYYYMMDD.log` (no secrets or policy content).
 
-## 9. Deployment and rollback
+## 5. Health and readiness
 
-1. Back up the database (Supabase dashboard backup or `pg_dump`).
-2. Apply new migrations. They are additive: new columns and constraints, no data rewrites.
-3. Deploy the API and worker together, since they share `extraction/` and `rater/`. Then deploy the frontend.
-4. Smoke test: `/health`, `/ready`, sign in, open the history list.
+- API: `GET /health` (process up), `GET /ready` (database reachable).
+- Worker: `worker w-… started` in its log; `GET /v1/worker-status` (signed in).
+- Jobs: `queued → processing → completed`; quota exhaustion pauses and resumes automatically.
 
-To roll back, redeploy the previous build. Existing analysis rows stay readable, because each holds its complete
-result JSON. Revert the newest migration only if the previous code cannot run with the extra columns (it can;
-they have defaults).
+## 6. Deployment and rollback
 
-## 10. Hosted acceptance checklist
+1. Back up the database (dashboard backup or `pg_dump`).
+2. Apply new migrations (additive).
+3. Deploy the API and restart the worker (they share `extraction/` and `rater/`), then the frontend.
+4. Smoke test: `/health`, `/ready`, sign in, history, worker status.
 
-- [ ] Frontend URL loads over HTTPS; sign-up is disabled; the reviewer can sign in.
-- [ ] Upload each of the four sample PDFs. Expected results: Go Digit TP 29.5% with OD not applicable; Tata AIG TP
-      38% with OD not applicable; HDFC ERGO and Reliance ambiguous with candidates and reasons.
-- [ ] Upload a PDF that is not one of the samples. It is processed (if authorised) or reported as not authorised;
-      nothing is silently dropped.
-- [ ] Status, rates, citations, confidence and the decision trace are visible; citation chips open the PDF page.
-- [ ] Clarification creates a new version.
-- [ ] History persists after a browser refresh and after closing and reopening the browser.
-- [ ] History persists after signing out and back in.
-- [ ] History persists after restarting the API and worker.
-- [ ] History persists after a redeploy.
-- [ ] Signed PDF links expire (around 120 s) and are reissued on reload.
-- [ ] A second account cannot see the first account's documents (404).
-- [ ] The worker logs show no secrets, signed URLs or policy content.
-- [ ] `APP_ENV=production` is set and the UI shows live mode (no mock or replay notice).
+Roll back by redeploying the previous build; each analysis row holds its complete result JSON, so older rows stay
+readable.
+
+## 7. Hosted acceptance checklist
+
+- [ ] Frontend loads over HTTPS; sign-up is disabled; the reviewer can sign in.
+- [ ] The four sample PDFs: Go Digit TP 29.5% (OD not applicable); Tata AIG TP 38% (OD not applicable); HDFC ERGO
+      ambiguous (grid interpretation); Reliance ambiguous (fuel clarification + grid interpretation).
+- [ ] A non-sample PDF is processed (if authorised) or reported as not authorised; nothing is silently dropped.
+- [ ] Rates, citations, confidence, readiness, "Why this rate?" and the trace are visible; citations open the page.
+- [ ] Clarification creates a new version; report export and JSON download work for each version.
+- [ ] With the worker stopped, an upload shows "Safely queued"; starting the worker processes it automatically.
+- [ ] History persists after refresh, browser restart, sign-out/in, API restart, worker restart and a redeploy.
+- [ ] Signed PDF links expire (about 120 s) and are reissued.
+- [ ] A second account cannot see the first account's documents or reports (404).
+- [ ] Logs show no secrets, signed URLs or policy content; the UI shows live mode (no mock or replay notice).
+- [ ] First request after the API has slept shows the "Starting the rating service" notice, then succeeds.

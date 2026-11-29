@@ -30,6 +30,11 @@ def to_percent(value, unit: str) -> Decimal:
     return d.quantize(QUANT, rounding=ROUND_HALF_UP)
 
 
+def names(items) -> str:
+    """Readable list for explanations: 'a, b' rather than a Python list repr."""
+    return ", ".join(str(x) for x in items)
+
+
 def fmt_pct(d: Decimal | None) -> str:
     if d is None:
         return "—"

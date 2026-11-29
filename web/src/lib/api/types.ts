@@ -129,3 +129,9 @@ export interface ConsentAnswers {
   authorised_to_upload: boolean;
   storage_and_processing_understood: boolean;
 }
+
+/** Minimal processing-worker status (from heartbeat freshness); no infrastructure details. */
+export interface WorkerStatus {
+  status: "online" | "busy" | "unavailable" | "unknown";
+  last_seen: string | null;
+}

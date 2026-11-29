@@ -5,6 +5,7 @@
 .env
 .env.*
 !.env.example
+!.env.worker.example
 *.pem
 *.key
 credentials*.json
@@ -56,3 +57,6 @@ patch_*.py
 AGENTS.md
 CLAUDE.md
 .claude/
+
+# browser automation output (page snapshots)
+.playwright-mcp/

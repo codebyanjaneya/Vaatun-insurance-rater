@@ -1,7 +1,14 @@
 # Architecture (Vaatun Rater)
 
-This note covers the system design, data flow, assumptions, failure modes and trade-offs of the Vaatun Insurance
-Rater Agent. Code paths are relative to the repository root.
+This note covers the system design, data flow, assumptions, failure modes and trade-offs of this independent
+submission to the Vaatun Insurance Rater Agent challenge (not an official Vaatun product). Code paths are relative to
+the repository root.
+
+**Deployment shape:** Vercel (frontend) → Render free tier (API only; no OCR models or Groq credentials) → Supabase
+(Postgres with RLS, Auth, private Storage, durable job queue) ← processing worker on the owner's Windows computer
+(local OCR, redaction, Groq extraction, deterministic rating), supervised by `scripts/run_worker.py`, reporting a
+heartbeat (`public.worker_heartbeats`) that the API exposes only as online / busy / unavailable / unknown. When the
+worker is offline, uploads are stored and queued and resume automatically.
 
 ## 1. Guiding principle: the LLM reads, the engine decides
 

@@ -124,6 +124,10 @@ class GridRow(_Model):
     note_cell: str | None = None
 
 
+def _keys(key: dict[str, str]) -> str:
+    return ", ".join(f"{k}={v}" for k, v in key.items())
+
+
 class GridTable(_Model):
     name: str
     source: str
@@ -142,7 +146,7 @@ class GridTable(_Model):
                 letters = sorted(list(self.key_columns.values()) + list(self.columns.values()), key=lambda c: (len(c), c))
                 cells, quote = f"{letters[0]}{row.row}:{letters[-1]}{row.row}", None
             return Citation(source=self.source, kind="xlsx", sheet=self.sheet, cells=cells,
-                            quote=f"{dict(row.key)} → {label}={quote}" if label else str(dict(row.key)))
+                            quote=f"{_keys(row.key)} → {label}={quote}" if label else _keys(row.key))
         return Citation(source=self.source, kind="pdf", page=self.page,
                         row=f"{self.name} · row '{row.row}'" + (f" · column '{self.columns[label]}'" if label else ""),
                         quote=f"{row.rates[label]}%" if label else None)

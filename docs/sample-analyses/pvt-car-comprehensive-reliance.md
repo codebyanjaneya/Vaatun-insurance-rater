@@ -40,7 +40,7 @@ Extraction: groq `qwen/qwen3.8-27b`, prompt 2026-11-28.3, privacy `redact`, comp
 ## Missing, conflicting or rejected facts
 
 - `fuel` (missing): No fuel type field printed on page 2.
-- `rto_state` (conflict): conflicting values: ['UTTAR PRADESH', 'Uttar Pradesh']
+- `rto_state` (conflict): conflicting values: UTTAR PRADESH, Uttar Pradesh
 - `od_term_years` (missing): Field not printed on page 2
 - `policy_type` p.10: value rejected: quote not found in local OCR text of the page
 - `vehicle_category` p.10: value rejected: quote not found in local OCR text of the page
@@ -124,5 +124,5 @@ Extraction: groq `qwen/qwen3.8-27b`, prompt 2026-11-28.3, privacy `redact`, comp
    _cites: raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx · PRIVATE CAR COMP, SAOD & STP!A1; raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx ·_
 5. **enumeration** - Evaluating 96 scenario(s) over decisive dimensions  
    _cites: pvt-car-comprehensive-reliance.pdf p.13 - “Full Name of previous insurer Reliance General Insurance Company Ltd.”; pvt-car-comprehensive-reliance.pdf p.2 - “Reliance General Insurance Company Limited.”; pvt-car-comprehensive-reliance.pdf p.3 - “Reliance General Insurance Company Limited, 6th Floor, Oberoi Commerz”; pvt-car-comprehensive-reliance.pdf p.5 - “Reliance General Insurance Company Limited.”_
-6. **ambiguity** - 7 distinct outcomes depending on ['fuel', 'interp_H3']
+6. **ambiguity** - 7 distinct outcomes depending on fuel, interp_H3
 7. **result** - Status ambiguous: OD undetermined —, TP undetermined —

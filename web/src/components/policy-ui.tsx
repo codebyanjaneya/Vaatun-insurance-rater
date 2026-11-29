@@ -35,9 +35,9 @@ export function RatingCell({ item }: { item: DocumentListItem }) {
   if (v.kind === "none") return <span className="text-xs text-muted-foreground">—</span>;
   const s = RATING_STATUS[v.status];
   return (
-    <div className="flex items-start gap-2 whitespace-nowrap">
+    <div className="grid justify-items-start gap-1">
       <StatusPill label={s.label} tone={s.tone} />
-      <span className="grid text-xs leading-5 tabular-nums text-foreground">
+      <span className="grid text-xs leading-5 whitespace-nowrap tabular-nums text-foreground">
         <span>OD {v.od}</span>
         <span>TP {v.tp}</span>
       </span>
@@ -45,13 +45,35 @@ export function RatingCell({ item }: { item: DocumentListItem }) {
   );
 }
 
-const HEAD = "px-4 py-2.5 text-left text-[11px] font-medium tracking-wide text-muted-foreground uppercase";
+const HEAD = "px-3 py-2.5 text-left text-[11px] font-medium tracking-wide text-muted-foreground uppercase";
 
 /** Policy history table. Each row links to the (planned) analysis details route. */
 export function PolicyTable({ items }: { items: DocumentListItem[] }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[760px] border-collapse text-sm">
+    <>
+    <ul className="divide-y sm:hidden">
+      {items.map((d) => {
+        const job = statusBadge(d.latest_job, d.analysis, JOB_STATUS);
+        return (
+          <li key={d.id}>
+            <Link href={`/policies/${d.id}`} className="grid gap-2 px-4 py-3 transition-colors duration-150 hover:bg-muted/50">
+              <span className="flex items-start gap-2 font-medium text-primary">
+                <FileText className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <span className="min-w-0 [overflow-wrap:anywhere]">{d.filename}</span>
+              </span>
+              <span className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-6 text-xs text-muted-foreground">
+                <span>{insurerLabel(d.analysis?.insurer_id) ?? "Insurer not identified"}</span>
+                <span className="tabular-nums">{formatDate(d.created_at)}</span>
+                {job && <StatusPill {...job} />}
+              </span>
+              <span className="pl-6"><RatingCell item={d} /></span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+    <div className="hidden overflow-x-auto sm:block">
+      <table className="w-full min-w-[620px] border-collapse text-sm">
         <thead>
           <tr className="border-b">
             <th className={HEAD}>Policy</th>
@@ -66,18 +88,18 @@ export function PolicyTable({ items }: { items: DocumentListItem[] }) {
             const job = statusBadge(d.latest_job, d.analysis, JOB_STATUS);
             const href = `/policies/${d.id}`;
             return (
-              <tr key={d.id} className="group border-b last:border-b-0 hover:bg-muted/50">
-                <td className="px-4 py-3">
-                  <Link href={href} className="flex min-w-0 items-center gap-2.5 font-medium text-primary hover:underline">
-                    <FileText className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-                    <span className="truncate">{d.filename}</span>
+              <tr key={d.id} className="group border-b transition-colors duration-150 last:border-b-0 hover:bg-muted/50">
+                <td className="px-3 py-3">
+                  <Link href={href} className="flex min-w-0 items-start gap-2.5 font-medium text-primary hover:underline">
+                    <FileText className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{d.filename}</span>
                   </Link>
                   <p className="pl-6.5 text-xs text-muted-foreground">
                     {d.page_count} {d.page_count === 1 ? "page" : "pages"}
                     {d.is_sample ? " · sample policy" : ""}
                   </p>
                 </td>
-                <td className="px-4 py-3 text-foreground">
+                <td className="px-3 py-3 whitespace-nowrap text-foreground">
                   {insurerLabel(d.analysis?.insurer_id) ?? <span className="text-muted-foreground">—</span>}
                   {d.analysis?.insurer_id && d.analysis.insurer_source === "user" && (
                     <p className="text-[11px] text-muted-foreground">provided by you</p>
@@ -86,12 +108,12 @@ export function PolicyTable({ items }: { items: DocumentListItem[] }) {
                     <p className="text-[11px] text-amber-700">test data (mock)</p>
                   )}
                   {d.analysis?.extraction_provider === "groq-replay" && (
-                    <p className="text-[11px] text-sky-700">replayed AI extraction</p>
+                    <p className="text-[11px] text-sky-700">saved extraction (replay)</p>
                   )}
                 </td>
-                <td className="px-4 py-3 whitespace-nowrap text-foreground tabular-nums">{formatDate(d.created_at)}</td>
-                <td className="px-4 py-3">{job ? <StatusPill {...job} /> : <span className="text-muted-foreground">—</span>}</td>
-                <td className="px-4 py-3">
+                <td className="px-3 py-3 whitespace-nowrap text-foreground tabular-nums">{formatDate(d.created_at)}</td>
+                <td className="px-3 py-3">{job ? <StatusPill {...job} /> : <span className="text-muted-foreground">—</span>}</td>
+                <td className="px-3 py-3">
                   <RatingCell item={d} />
                 </td>
               </tr>
@@ -100,6 +122,7 @@ export function PolicyTable({ items }: { items: DocumentListItem[] }) {
         </tbody>
       </table>
     </div>
+    </>
   );
 }
 

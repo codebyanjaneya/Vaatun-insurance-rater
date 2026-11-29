@@ -187,6 +187,18 @@ def create_app(settings: Settings | None = None, *, db: Database | None = None, 
                 "limits": {"max_upload_bytes": settings.max_upload_bytes, "max_pages": settings.max_pages,
                            "max_uploads_per_day": settings.max_uploads_per_day}}
 
+    @r.get("/worker-status")
+    def worker_status(user: User = Depends(current_user)):
+        """Whether a processing worker is online, from heartbeat freshness. Only a state and a timestamp: no worker
+        ids, machine names, addresses or counts."""
+        from ..worker import health as worker_health
+        try:
+            with db.service_tx() as cur:
+                s = worker_health.status(cur)
+        except pg_errors.UndefinedTable:          # database not migrated yet: say so honestly
+            return {"status": "unknown", "last_seen": None}
+        return {"status": s["status"], "last_seen": _iso(s["last_seen"])}
+
     @r.post("/documents", status_code=201)
     def upload(response: Response, file: UploadFile = File(...), consent_version: str = Form(...),
                synthetic_or_deidentified: bool = Form(False), authorised_to_upload: bool = Form(False),

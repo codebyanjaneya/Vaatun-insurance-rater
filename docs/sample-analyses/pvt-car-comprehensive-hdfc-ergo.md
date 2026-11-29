@@ -39,7 +39,7 @@ Extraction: groq `qwen/qwen3.8-27b`, prompt 2026-11-28.3, privacy `redact`, comp
 - `fuel` (missing): No fuel type field is printed.
 - `mfg_month` (missing): Only the year 2023 is printed for 'Year of Manufacture'; no month is provided.; Year of Manufacture field is redacted.
 - `rto_state` (missing): page 3: label 'RTO' and the value are printed, but not adjacent
-- `ncb_percent` (conflict): conflicting values: [Decimal('35'), Decimal('25')]
+- `ncb_percent` (conflict): conflicting values: 35, 25
 - `cpa_opted` (missing): page 1: not owner-driver CPA; page 3: not owner-driver CPA
 - `rto_state` p.3: value rejected: label 'RTO' and the value are printed, but not adjacent
 - `addons` p.3: value rejected: 'Zero Depreciation' is not an add-on cover list
@@ -112,5 +112,5 @@ Extraction: groq `qwen/qwen3.8-27b`, prompt 2026-11-28.3, privacy `redact`, comp
    _cites: raters/hdfc-ergo/feb-2025/Pvt Car New Grid Eff 1st Feb'25 (HDFC ergo) 1.pdf · page 1 row page header_
 5. **enumeration** - Evaluating 48 scenario(s) over decisive dimensions  
    _cites: pvt-car-comprehensive-hdfc-ergo.pdf p.1 - “3/8/2026 of TATA AIG GENERAL INSURANCE CO.LTD.”; pvt-car-comprehensive-hdfc-ergo.pdf p.3 - “2026 of TATA AIG GENERAL INSURANCE CO.LTD.”; pvt-car-comprehensive-hdfc-ergo.pdf p.1 - “HDFC ERGO General Insurance Company Limited”; pvt-car-comprehensive-hdfc-ergo.pdf p.3 - “HDFC ERGO General Insurance Company Limited”_
-6. **ambiguity** - 5 distinct outcomes depending on ['interp_rate_base', 'interp_slab_basis']
+6. **ambiguity** - 5 distinct outcomes depending on interp_rate_base, interp_slab_basis
 7. **result** - Status ambiguous: OD undetermined —, TP undetermined —

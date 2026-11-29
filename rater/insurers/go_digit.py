@@ -57,7 +57,7 @@ def parse(bundle: Path) -> CompiledGrid:
         v = {k: (str(rto(r, c)).strip() if rto(r, c) is not None else None)
              for c, k in zip(range(3, 7), ["4WTP", "4W Package", "4WSAOD", "PLR Cluster"])}
         entries.append(MappingEntry(key=str(rto(r, 2)).strip(), value=v, row=r,
-                                    citation=xcite(SOURCE, RTO, f"B{r}:F{r}", f"{rto(r, 2)} → {v}")))
+                                    citation=xcite(SOURCE, RTO, f"B{r}:F{r}", f"{rto(r, 2)} → " + N.names(f"{k}={x}" for k, x in v.items()))))
 
     for c, t in zip(range(2, 7), ["Cluster", "Segment", "Age", "Max CD2", "Note"]):
         satp.expect(2, c, t)
@@ -229,7 +229,7 @@ class Adapter:
         if not rows:
             return unsupported(f"4WTP cluster '{cluster}' has no rows in {SATP}", steps, [e.citation])
         via = sorted({r.key["cluster"] for r in rows})
-        steps.append(step("mapping", f"Cluster '{cluster}' matches {SATP} cluster label(s) {via} "
+        steps.append(step("mapping", f"Cluster '{cluster}' matches {SATP} cluster label(s) {N.names(via)} "
                           "(case/space-insensitive; '/' labels list several clusters)",
                           [self.satp.cite(rows[0])]))
 
@@ -247,12 +247,12 @@ class Adapter:
         if cc is not None:
             bounds = set().union(*(seg_bounds(r.key["segment"]) for r in frows))
             if cc in bounds:
-                return undetermined(f"{cc} cc sits exactly on a segment boundary {sorted(bounds)} whose inclusion "
+                return undetermined(f"{cc} cc sits exactly on a segment boundary ({N.names(sorted(bounds))}) whose inclusion "
                                     "the grid does not define", steps, [self.satp.cite(r) for r in frows])
             frows = [r for r in frows if seg_contains(r.key["segment"], cc)]
         if not frows:
             return unsupported(f"no {fuel} segment in cluster '{cluster}' covers {cc} cc", steps)
-        steps.append(step("lookup", f"Segment for {fuel} {cc} cc: {sorted({r.key['segment'] for r in frows})}",
+        steps.append(step("lookup", f"Segment for {fuel} {cc} cc: {N.names(sorted({r.key['segment'] for r in frows}))}",
                           [self.satp.cite(r) for r in frows]))
 
         age = s["age"]
@@ -267,7 +267,7 @@ class Adapter:
             return unsupported(f"no age band covers age {age}", steps)
         rates = {r.rates["Max CD2"] for r in frows}
         if len(rates) > 1:
-            return undetermined(f"duplicate rows match with different rates {sorted(map(str, rates))}", steps,
+            return undetermined(f"duplicate rows match with different rates ({N.names(sorted(map(str, rates)))})", steps,
                                 [self.satp.cite(r, "Max CD2") for r in frows])
 
         # notes (decline conditions) scoped to this cluster and fuel

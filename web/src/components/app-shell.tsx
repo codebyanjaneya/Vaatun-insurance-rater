@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
-import { ChevronsUpDown, FileUp, History, LayoutDashboard, LogOut, Menu, ShieldCheck, type LucideIcon } from "lucide-react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { ChevronsUpDown, FileUp, History, LayoutDashboard, Loader2, LogOut, Menu, ShieldCheck, type LucideIcon } from "lucide-react";
 
 import {
   DropdownMenu,
@@ -15,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { startup } from "@/lib/api/startup";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
@@ -129,6 +130,18 @@ function AccountMenu({ email, compact = false }: { email: string | null; compact
   );
 }
 
+/** Shown only while a request is waiting for a sleeping backend to start; it disappears on the first answer. */
+function ServiceWaking() {
+  const s = useSyncExternalStore(startup.subscribe, startup.get, () => "idle" as const);
+  if (s !== "waking") return null;
+  return (
+    <div role="status" aria-live="polite" className="flex items-center gap-2 border-b border-sky-200 bg-sky-50 px-4 py-2 text-xs text-sky-900">
+      <Loader2 className="size-3.5 shrink-0 animate-spin" aria-hidden />
+      Starting the rating service. After a period of inactivity this can take up to a minute; your data is safe.
+    </div>
+  );
+}
+
 export function AppShell({ email, children }: { email: string | null; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
@@ -163,7 +176,10 @@ export function AppShell({ email, children }: { email: string | null; children: 
             <AccountMenu email={email} compact />
           </div>
         </header>
-        <main className="min-w-0 flex-1">{children}</main>
+        <main className="min-w-0 flex-1">
+          <ServiceWaking />
+          {children}
+        </main>
       </div>
     </div>
   );

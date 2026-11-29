@@ -1,6 +1,8 @@
 import { env } from "@/lib/env";
 import { createClient } from "@/lib/supabase/client";
 
+import { StartupTimeout, ensureAwake, fetchIdempotent } from "./startup";
+
 import type {
   AnalysisDetail,
   AnalysisSummary,
@@ -12,6 +14,7 @@ import type {
   Job,
   Me,
   UploadResponse,
+  WorkerStatus,
 } from "./types";
 
 export class ApiError extends Error {
@@ -32,15 +35,45 @@ async function accessToken(): Promise<string> {
   return token;
 }
 
+function startupError() {
+  return new ApiError(0, "service_unavailable",
+    "The rating service did not respond. It may still be starting after a period of inactivity, or it may be unavailable. Try again in a minute.");
+}
+
+function networkError() {
+  return new ApiError(0, "network_error", "The rating service could not be reached. Check your connection.");
+}
+
+async function wake() {
+  try {
+    await ensureAwake(env.apiBaseUrl);
+  } catch (e) {
+    throw e instanceof StartupTimeout ? startupError() : networkError();
+  }
+}
+
 /** Authenticated request to the backend. Sends the user's Supabase access token, never any secret key. */
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set("Authorization", `Bearer ${await accessToken()}`);
+  const method = (init.method ?? "GET").toUpperCase();
+  const url = `${env.apiBaseUrl}${path}`;
   let res: Response;
-  try {
-    res = await fetch(`${env.apiBaseUrl}${path}`, { ...init, headers, cache: "no-store" });
-  } catch {
-    throw new ApiError(0, "network_error", "The rating service could not be reached. Check your connection.");
+  if (method === "GET") {
+    try {
+      res = await fetchIdempotent(url, { ...init, headers, cache: "no-store" });
+    } catch (e) {
+      throw e instanceof StartupTimeout ? startupError() : networkError();
+    }
+  } else {
+    // sent exactly once: wake the service first so a cold start cannot swallow the request
+    await wake();
+    try {
+      res = await fetch(url, { ...init, headers, cache: "no-store" });
+    } catch {
+      throw new ApiError(0, "network_error",
+        "The request may not have reached the rating service. Check the policy history before trying again.");
+    }
   }
   if (res.status === 204) return undefined as T;
   const body = await res.json().catch(() => null);
@@ -75,6 +108,7 @@ export function uploadWithProgress(
   const xhr = new XMLHttpRequest();
   const promise = (async () => {
     const token = await accessToken();
+    await wake(); // the upload itself is never repeated automatically
     const form = new FormData();
     form.set("file", file);
     form.set("consent_version", consent.consent_version);
@@ -100,6 +134,7 @@ export function uploadWithProgress(
 
 export const api = {
   me: () => request<Me>("/v1/me"),
+  workerStatus: () => request<WorkerStatus>("/v1/worker-status"),
   listDocuments: (opts: { limit?: number; before?: string } = {}) => {
     const q = new URLSearchParams();
     if (opts.limit) q.set("limit", String(opts.limit));

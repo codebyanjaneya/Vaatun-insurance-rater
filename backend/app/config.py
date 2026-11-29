@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 import secrets
 from dataclasses import dataclass, field
 
@@ -53,6 +54,12 @@ def validate_settings(s: "Settings", production: bool | None = None) -> None:
         problems.append("DATABASE_URL must be a postgres:// or postgresql:// URL with host and database")
     if not s.supabase_url or not valid_supabase_url(s.supabase_url, production):
         problems.append("SUPABASE_URL must be the project base URL (https in production)")
+    if production:
+        from rater import registry   # read at call time (tests may point it elsewhere)
+        if not (Path(registry.BUNDLE_DIR) / "MANIFEST.json").is_file():
+            # the API marks uploads as challenge samples by their SHA-256 in this manifest; without it every sample
+            # upload would be treated as a reviewer document and refused while external processing is off
+            problems.append("RATER_BUNDLE_DIR must contain the challenge bundle's MANIFEST.json")
     if problems and production:
         raise ConfigError("invalid production configuration: " + "; ".join(problems))
 

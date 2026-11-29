@@ -14,9 +14,12 @@ from psycopg_pool import ConnectionPool
 
 
 class Database:
-    def __init__(self, url: str, min_size: int = 1, max_size: int = 5):
+    def __init__(self, url: str, min_size: int = 1, max_size: int = 5, check: bool = False):
         # prepare_threshold=None: compatible with transaction-mode poolers (Supavisor)
+        # check=True (worker): test each pooled connection before use, so a connection broken by a network drop is
+        # replaced instead of failing the next query
         self.pool = ConnectionPool(url, min_size=min_size, max_size=max_size, open=True,
+                                   check=ConnectionPool.check_connection if check else None,
                                    kwargs={"row_factory": dict_row, "prepare_threshold": None, "autocommit": False})
 
     def close(self):

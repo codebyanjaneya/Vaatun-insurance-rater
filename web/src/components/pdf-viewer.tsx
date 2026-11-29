@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Download, Loader2, Maximize2, Minimize2, Minus, Plus, RefreshCw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { api } from "@/lib/api/client";
+import { ApiError, api } from "@/lib/api/client";
 
 type PdfJs = typeof import("pdfjs-dist");
 type PDFDocumentProxy = import("pdfjs-dist").PDFDocumentProxy;
@@ -26,8 +26,15 @@ const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3]; // relative to fit-to-width
  * PDF.js viewer: one page rendered to a canvas at fit-to-width × zoom (HiDPI aware). The PDF bytes are fetched once
  * through a short-lived signed URL (used immediately, never stored) and kept in memory for re-rendering and download.
  */
-export function PdfViewer({ documentId, filename, pageCount, page, onPageChange, wide, onToggleWide }: {
+type Phase = { step: "link" } | { step: "download"; received: number; total: number | null } | { step: "open" } | null;
+
+function mb(n: number) {
+  return `${(n / 1048576).toFixed(1)} MB`;
+}
+
+export function PdfViewer({ documentId, filename, pageCount, page, onPageChange, wide, onToggleWide, sizeBytes }: {
   documentId: string;
+  sizeBytes?: number;
   filename: string;
   pageCount: number;
   page: number;
@@ -39,6 +46,7 @@ export function PdfViewer({ documentId, filename, pageCount, page, onPageChange,
   const task = useRef<PDFDocumentLoadingTask | null>(null);
   const bytes = useRef<Uint8Array | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [phase, setPhase] = useState<Phase>(null);
   const [zoom, setZoom] = useState(1);
   const [width, setWidth] = useState(0);
   const [rendering, setRendering] = useState(false);
@@ -49,20 +57,51 @@ export function PdfViewer({ documentId, filename, pageCount, page, onPageChange,
   const load = useCallback(async () => {
     setError(null);
     setDoc(null);
+    setPhase({ step: "link" });
+    let stage: "link" | "download" | "open" = "link";
     try {
       const [lib, link] = await Promise.all([loadPdfJs(), api.documentFileUrl(documentId)]);
+      stage = "download";
       const res = await fetch(link.url, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = new Uint8Array(await res.arrayBuffer());
+      const total = Number(res.headers.get("content-length")) || sizeBytes || null;
+      const chunks: Uint8Array[] = [];
+      let received = 0;
+      const reader = res.body?.getReader();
+      if (reader) {
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received += value.length;
+          setPhase({ step: "download", received, total });
+        }
+      } else {
+        chunks.push(new Uint8Array(await res.arrayBuffer()));
+      }
+      const data = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
+      chunks.reduce((off, c) => (data.set(c, off), off + c.length), 0);
       bytes.current = data;
+      stage = "open";
+      setPhase({ step: "open" });
       // pdf.js transfers the buffer to its worker: give it a copy so the original stays available for download
       void task.current?.destroy();
       task.current = lib.getDocument({ data: data.slice() });
       setDoc(await task.current.promise);
-    } catch {
-      setError("The document could not be loaded. It may have been deleted, or your session has ended.");
+      setPhase(null);
+    } catch (e) {
+      setPhase(null);
+      if (stage === "link") {
+        setError(e instanceof ApiError && e.status === 401 ? "Your session has ended. Sign in again to view the document."
+          : e instanceof ApiError && e.status === 404 ? "This document is no longer available."
+            : "A secure link to the document could not be obtained. Check your connection and try again.");
+      } else if (stage === "download") {
+        setError("The document download was interrupted or its secure link expired. Try again to get a new link.");
+      } else {
+        setError("The file was downloaded but could not be displayed as a PDF. You can still download it.");
+      }
     }
-  }, [documentId]);
+  }, [documentId, sizeBytes]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- initial document load
@@ -155,7 +194,7 @@ export function PdfViewer({ documentId, filename, pageCount, page, onPageChange,
           <Button variant="ghost" size="sm" onClick={load} aria-label="Reload document">
             <RefreshCw aria-hidden />
           </Button>
-          <Button variant="outline" size="sm" onClick={download} disabled={!doc}>
+          <Button variant="outline" size="sm" onClick={download} disabled={!bytes.current || !!phase}>
             <Download aria-hidden />
             Download
           </Button>
@@ -177,7 +216,13 @@ export function PdfViewer({ documentId, filename, pageCount, page, onPageChange,
             </div>
             {(!doc || rendering) && (
               <div className="pointer-events-none absolute inset-0 flex items-start justify-center pt-10">
-                <Loader2 className="size-5 animate-spin text-muted-foreground" aria-label="Loading page" />
+                <div className="flex items-center gap-2 rounded-md border bg-card px-3 py-2 text-xs text-muted-foreground shadow-xs"
+                  role="status" aria-live="polite">
+                  <Loader2 className="size-4 animate-spin" aria-hidden />
+                  {phase?.step === "link" ? "Requesting a secure link…"
+                    : phase?.step === "download" ? `Downloading ${mb(phase.received)}${phase.total ? ` of ${mb(phase.total)}` : ""}…`
+                      : phase?.step === "open" ? "Opening the PDF…" : `Rendering page ${page}…`}
+                </div>
               </div>
             )}
           </>

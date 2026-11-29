@@ -560,13 +560,13 @@
           "page": null,
           "row": null,
           "field": null,
-          "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'} → Max CD2=29.5000"
+          "quote": "cluster=UP_Bad, segment=Petrol>1000, age=All → Max CD2=29.5000"
         }
       ]
     },
     "grid_applicability": {
       "status": "label_consistent",
-      "detail": "only a file-name period label only is available; it is consistent with the policy dates but does not establish applicability",
+      "detail": "only a file-name period label is available; it is consistent with the policy dates but does not establish applicability",
       "windows": [
         {
           "start": "2026-03-01",
@@ -617,7 +617,7 @@
               "page": null,
               "row": null,
               "field": null,
-              "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'} → Max CD2=29.5000"
+              "quote": "cluster=UP_Bad, segment=Petrol>1000, age=All → Max CD2=29.5000"
             }
           ]
         },
@@ -640,14 +640,14 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "UP78 → {'4WTP': 'UP_Bad', '4W Package': 'UP', '4WSAOD': 'UP', 'PLR Cluster': 'UP_GOOD2'}"
+                "quote": "UP78 → 4WTP=UP_Bad, 4W Package=UP, 4WSAOD=UP, PLR Cluster=UP_GOOD2"
               }
             ]
           },
           {
             "order": 2,
             "stage": "mapping",
-            "description": "Cluster 'UP_Bad' matches 4W SATP cluster label(s) ['UP_Bad'] (case/space-insensitive; '/' labels list several clusters)",
+            "description": "Cluster 'UP_Bad' matches 4W SATP cluster label(s) UP_Bad (case/space-insensitive; '/' labels list several clusters)",
             "data": {},
             "citations": [
               {
@@ -658,14 +658,14 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'cluster': 'UP_Bad', 'segment': 'CNG', 'age': 'All'}"
+                "quote": "cluster=UP_Bad, segment=CNG, age=All"
               }
             ]
           },
           {
             "order": 3,
             "stage": "lookup",
-            "description": "Segment for petrol 1086 cc: ['Petrol>1000']",
+            "description": "Segment for petrol 1086 cc: Petrol>1000",
             "data": {},
             "citations": [
               {
@@ -676,7 +676,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'}"
+                "quote": "cluster=UP_Bad, segment=Petrol>1000, age=All"
               }
             ]
           },
@@ -694,7 +694,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'} → Max CD2=29.5000"
+                "quote": "cluster=UP_Bad, segment=Petrol>1000, age=All → Max CD2=29.5000"
               }
             ]
           }
@@ -728,8 +728,8 @@
     "confidence": {
       "level": "medium",
       "explanation": [
-        "some extracted facts have reduced confidence: ['insurer', 'policy_type', 'vehicle_category', 'addons']",
-        "grid applicability not established: only a file-name period label only is available; it is consistent with the policy dates but does not establish applicability",
+        "some extracted facts have reduced confidence: insurer, policy_type, vehicle_category, addons",
+        "grid applicability not established: only a file-name period label is available; it is consistent with the policy dates but does not establish applicability",
         "3 non-decisive fact issue(s) recorded"
       ]
     },
@@ -1077,7 +1077,7 @@
       {
         "order": 4,
         "stage": "grid_validity",
-        "description": "Grid applicability: label_consistent — only a file-name period label only is available; it is consistent with the policy dates but does not establish applicability",
+        "description": "Grid applicability: label_consistent — only a file-name period label is available; it is consistent with the policy dates but does not establish applicability",
         "data": {
           "windows": [
             {
@@ -1181,14 +1181,14 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "UP78 → {'4WTP': 'UP_Bad', '4W Package': 'UP', '4WSAOD': 'UP', 'PLR Cluster': 'UP_GOOD2'}"
+            "quote": "UP78 → 4WTP=UP_Bad, 4W Package=UP, 4WSAOD=UP, PLR Cluster=UP_GOOD2"
           }
         ]
       },
       {
         "order": 7,
         "stage": "mapping",
-        "description": "Cluster 'UP_Bad' matches 4W SATP cluster label(s) ['UP_Bad'] (case/space-insensitive; '/' labels list several clusters)",
+        "description": "Cluster 'UP_Bad' matches 4W SATP cluster label(s) UP_Bad (case/space-insensitive; '/' labels list several clusters)",
         "data": {},
         "citations": [
           {
@@ -1199,14 +1199,14 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "{'cluster': 'UP_Bad', 'segment': 'CNG', 'age': 'All'}"
+            "quote": "cluster=UP_Bad, segment=CNG, age=All"
           }
         ]
       },
       {
         "order": 8,
         "stage": "lookup",
-        "description": "Segment for petrol 1086 cc: ['Petrol>1000']",
+        "description": "Segment for petrol 1086 cc: Petrol>1000",
         "data": {},
         "citations": [
           {
@@ -1217,7 +1217,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'}"
+            "quote": "cluster=UP_Bad, segment=Petrol>1000, age=All"
           }
         ]
       },
@@ -1235,7 +1235,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'} → Max CD2=29.5000"
+            "quote": "cluster=UP_Bad, segment=Petrol>1000, age=All → Max CD2=29.5000"
           }
         ]
       },
@@ -1253,7 +1253,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "{'cluster': 'UP_Bad', 'segment': 'Petrol>1000', 'age': 'All'} → Max CD2=29.5000"
+            "quote": "cluster=UP_Bad, segment=Petrol>1000, age=All → Max CD2=29.5000"
           }
         ]
       }

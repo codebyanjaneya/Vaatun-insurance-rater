@@ -131,7 +131,7 @@ def validate_facts(f: PolicyFacts) -> list[FactIssue]:
             vals = vals[:1]          # spelling variants of one insurer ('CO.LTD.' / 'COMPANY LIMITED'): no conflict
         if len(vals) > 1:
             issues.append(FactIssue(field=name, kind="conflict",
-                                    detail=f"conflicting values: {[v.value for v in vals]}",
+                                    detail=f"conflicting values: {N.names(v.value for v in vals)}",
                                     citations=[c for v in vals for c in v.citations]))
         elif not vals and fact.note:
             issues.append(FactIssue(field=name, kind="invalid" if "invalid" in fact.note.casefold() else "missing",
@@ -183,7 +183,7 @@ def grid_applicability(grid: CompiledGrid, facts: PolicyFacts) -> GridApplicabil
         detail += "; the grid states no end date" if open_end else ""
     else:
         status = "label_consistent" if v == "in" else "label_conflict"
-        detail = (f"only a {TIER_TEXT[tier]} is available; it is "
+        detail = (f"only a {TIER_TEXT[tier].removesuffix(' only')} is available; it is "
                   + ("consistent with the policy dates but does not establish applicability"
                      if v == "in" else "inconsistent with the policy dates"))
     if notes:
@@ -248,7 +248,7 @@ def rate_policy(facts: PolicyFacts, registry=None) -> RatingResult:
     # vehicle category
     cats = facts.vehicle_category.distinct()
     if cats and all(c.value != "private_car" for c in cats):
-        return refuse(f"Vehicle category {[c.value for c in cats]} is not rated: only private-car grids are implemented",
+        return refuse(f"Vehicle category {N.names(c.value for c in cats)} is not rated: only private-car grids are implemented",
                       [c for e in cats for c in e.citations])
 
     # insurer routing
@@ -258,7 +258,7 @@ def rate_policy(facts: PolicyFacts, registry=None) -> RatingResult:
         return refuse("Insurer not found in the policy facts; no grid can be selected",
                       status=Status.ambiguous, clar=["Which insurer issued this policy?"])
     if len(ids) > 1:
-        return refuse(f"Conflicting insurer evidence {sorted(ids)}", [c for e in ins for c in e.citations],
+        return refuse(f"Conflicting insurer evidence: {N.names(sorted(ids))}", [c for e in ins for c in e.citations],
                       status=Status.ambiguous)
     iid = ids.pop()
     ins_cites = [c for e in ins for c in e.citations]
@@ -321,13 +321,13 @@ def rate_policy(facts: PolicyFacts, registry=None) -> RatingResult:
         trace.extend(out.steps)
         if len(scs) > 1:
             all_cites = _dedupe(group_cites[out.signature()])
-            trace.append(step("invariance", f"All {len(scs)} scenarios over {varying} give the same outcome; "
+            trace.append(step("invariance", f"All {len(scs)} scenarios over {N.names(varying)} give the same outcome; "
                               "the unknown values cannot change the result", all_cites))
-            conf_notes.append(f"resolved by rate invariance over {varying}")
+            conf_notes.append(f"resolved by rate invariance over {N.names(varying)}")
         od, tp = out.od, out.tp
     else:
         status = Status.unsupported if all(o.kind == "unsupported" for o, _ in ordered) else Status.ambiguous
-        trace.append(step("ambiguity", f"{len(ordered)} distinct outcomes depending on {decisive or varying}",
+        trace.append(step("ambiguity", f"{len(ordered)} distinct outcomes depending on {N.names(decisive or varying)}",
                           candidates=[{"outcome": o.kind, "od": N.fmt_pct(o.od.rate_pct),
                                        "tp": N.fmt_pct(o.tp.rate_pct), "reason": o.reason,
                                        "scenarios": len(s)} for o, s in ordered]))
@@ -388,7 +388,7 @@ def _confidence(status, ga, facts, warnings, notes, decisive, prov, ordered, iss
     low_conf = [n for n in PolicyFacts.model_fields if n != "document"
                 and getattr(facts, n).values and getattr(facts, n).confidence != "high"]
     if low_conf:
-        level, exp = "medium", exp + [f"some extracted facts have reduced confidence: {low_conf}"]
+        level, exp = "medium", exp + [f"some extracted facts have reduced confidence: {N.names(low_conf)}"]
     if ga.status == "label_consistent":
         level, exp = "medium", exp + [f"grid applicability not established: {ga.detail}"]
     if warnings:

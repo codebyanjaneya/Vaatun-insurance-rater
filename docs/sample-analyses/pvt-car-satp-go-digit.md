@@ -14,8 +14,8 @@ Extraction: groq `qwen/qwen3.8-27b`, prompt 2026-11-28.3, privacy `redact`, comp
 
 ## Confidence
 
-- some extracted facts have reduced confidence: ['insurer', 'policy_type', 'vehicle_category', 'addons']
-- grid applicability not established: only a file-name period label only is available; it is consistent with the policy dates but does not establish applicability
+- some extracted facts have reduced confidence: insurer, policy_type, vehicle_category, addons
+- grid applicability not established: only a file-name period label is available; it is consistent with the policy dates but does not establish applicability
 - 3 non-decisive fact issue(s) recorded
 
 ## Clarification questions
@@ -74,15 +74,15 @@ Extraction: groq `qwen/qwen3.8-27b`, prompt 2026-11-28.3, privacy `redact`, comp
 2. **validation** - 3 fact issue(s) recorded
 3. **routing** - Insurer 'Go Digit General Insurance Ltd.' → Go Digit General Insurance grid  
    _cites: pvt-car-satp-go-digit.pdf p.1 - “Go Digit General Insurance Ltd.”; pvt-car-satp-go-digit.pdf p.2 - “Go Digit General Insurance Ltd.”; raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx ·_
-4. **grid_validity** - Grid applicability: label_consistent — only a file-name period label only is available; it is consistent with the policy dates but does not establish applicability  
+4. **grid_validity** - Grid applicability: label_consistent — only a file-name period label is available; it is consistent with the policy dates but does not establish applicability  
    _cites: raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx ·_
 5. **enumeration** - Evaluating 1 scenario(s) over decisive dimensions  
    _cites: pvt-car-satp-go-digit.pdf p.2 - “Previous Insurer Go Digit General Insurance Limited”; pvt-car-satp-go-digit.pdf p.1 - “Go Digit General Insurance Ltd.”; pvt-car-satp-go-digit.pdf p.2 - “Go Digit General Insurance Ltd.”_
 6. **mapping** - RTO UP78 → 4WTP cluster 'UP_Bad'  
    _cites: raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx · 4W  RTO!B1609:F1609_
-7. **mapping** - Cluster 'UP_Bad' matches 4W SATP cluster label(s) ['UP_Bad'] (case/space-insensitive; '/' labels list several clusters)  
+7. **mapping** - Cluster 'UP_Bad' matches 4W SATP cluster label(s) UP_Bad (case/space-insensitive; '/' labels list several clusters)  
    _cites: raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx · 4W SATP!B289:F289_
-8. **lookup** - Segment for petrol 1086 cc: ['Petrol>1000']  
+8. **lookup** - Segment for petrol 1086 cc: Petrol>1000  
    _cites: raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx · 4W SATP!B293:F293_
 9. **lookup** - 4W SATP rate (Max CD2) = 29.5%  
    _cites: raters/godigit/march-2026/Large Insurance Brokers Mar'26 - Shared.xlsx · 4W SATP!E293_

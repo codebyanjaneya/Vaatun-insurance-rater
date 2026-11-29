@@ -109,7 +109,7 @@
     "retry_after_s": null,
     "recovery": [
       "recovery asked page 2 for net_premium",
-      "recovery stopped: provider quota exhausted (Groq quota exhausted: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m344t172ec9vf4afaewcwptb` s)",
+      "recovery stopped: provider quota exhausted (Groq quota exhausted: Rate limit reached for model `qwen/qwen3.8-27b` in organization `[organisation id removed]` s)",
       "recovery proposed values for: net_premium (validated like primary extraction)"
     ]
   },
@@ -1183,7 +1183,7 @@
               "page": null,
               "row": null,
               "field": null,
-              "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Petrol/Bifuel/Comp=22.5000"
+              "quote": "zone=NORTH, region=Delhi → Petrol/Bifuel/Comp=22.5000"
             },
             {
               "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
@@ -1293,7 +1293,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+                "quote": "zone=NORTH, region=Delhi"
               }
             ]
           },
@@ -1311,7 +1311,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Petrol/Bifuel/Comp=22.5000"
+                "quote": "zone=NORTH, region=Delhi → Petrol/Bifuel/Comp=22.5000"
               }
             ]
           },
@@ -1351,7 +1351,7 @@
               "page": null,
               "row": null,
               "field": null,
-              "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Petrol/Bifuel/Comp=22.5000"
+              "quote": "zone=NORTH, region=Delhi → Petrol/Bifuel/Comp=22.5000"
             },
             {
               "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
@@ -1461,7 +1461,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+                "quote": "zone=NORTH, region=Delhi"
               }
             ]
           },
@@ -1479,7 +1479,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Petrol/Bifuel/Comp=22.5000"
+                "quote": "zone=NORTH, region=Delhi → Petrol/Bifuel/Comp=22.5000"
               }
             ]
           },
@@ -1519,7 +1519,7 @@
               "page": null,
               "row": null,
               "field": null,
-              "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Diesel/EV/Comp=10.0000"
+              "quote": "zone=NORTH, region=Delhi → Diesel/EV/Comp=10.0000"
             },
             {
               "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
@@ -1661,7 +1661,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+                "quote": "zone=NORTH, region=Delhi"
               }
             ]
           },
@@ -1679,7 +1679,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Diesel/EV/Comp=10.0000"
+                "quote": "zone=NORTH, region=Delhi → Diesel/EV/Comp=10.0000"
               }
             ]
           },
@@ -1719,7 +1719,7 @@
               "page": null,
               "row": null,
               "field": null,
-              "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Diesel/EV/Comp=10.0000"
+              "quote": "zone=NORTH, region=Delhi → Diesel/EV/Comp=10.0000"
             },
             {
               "source": "raters/reliance-indusind/feb-2026/Reliance Broking Premier  FEB 26 Grid.xlsx",
@@ -1861,7 +1861,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+                "quote": "zone=NORTH, region=Delhi"
               }
             ]
           },
@@ -1879,7 +1879,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'zone': 'NORTH', 'region': 'Delhi'} → Diesel/EV/Comp=10.0000"
+                "quote": "zone=NORTH, region=Delhi → Diesel/EV/Comp=10.0000"
               }
             ]
           },
@@ -2019,7 +2019,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+                "quote": "zone=NORTH, region=Delhi"
               }
             ]
           }
@@ -2141,7 +2141,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+                "quote": "zone=NORTH, region=Delhi"
               }
             ]
           }
@@ -2263,7 +2263,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'zone': 'NORTH', 'region': 'Delhi'}"
+                "quote": "zone=NORTH, region=Delhi"
               }
             ]
           }
@@ -2280,7 +2280,7 @@
       {
         "field": "rto_state",
         "kind": "conflict",
-        "detail": "conflicting values: ['UTTAR PRADESH', 'Uttar Pradesh']",
+        "detail": "conflicting values: UTTAR PRADESH, Uttar Pradesh",
         "citations": [
           {
             "source": "pvt-car-comprehensive-reliance.pdf",
@@ -2844,7 +2844,7 @@
             {
               "field": "rto_state",
               "kind": "conflict",
-              "detail": "conflicting values: ['UTTAR PRADESH', 'Uttar Pradesh']"
+              "detail": "conflicting values: UTTAR PRADESH, Uttar Pradesh"
             },
             {
               "field": "od_term_years",
@@ -3260,7 +3260,7 @@
       {
         "order": 6,
         "stage": "ambiguity",
-        "description": "7 distinct outcomes depending on ['fuel', 'interp_H3']",
+        "description": "7 distinct outcomes depending on fuel, interp_H3",
         "data": {
           "candidates": [
             {

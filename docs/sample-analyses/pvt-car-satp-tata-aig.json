@@ -748,7 +748,7 @@
           "page": null,
           "row": null,
           "field": null,
-          "quote": "{'type': 'Compact', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP', 'ncb': 'All', 'addon': 'All'} → DELHI=38.0000"
+          "quote": "type=Compact, business=Renewal, fuel=CNG, section=SATP, ncb=All, addon=All → DELHI=38.0000"
         },
         {
           "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -827,7 +827,7 @@
               "page": null,
               "row": null,
               "field": null,
-              "quote": "{'type': 'Compact', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP', 'ncb': 'All', 'addon': 'All'} → DELHI=38.0000"
+              "quote": "type=Compact, business=Renewal, fuel=CNG, section=SATP, ncb=All, addon=All → DELHI=38.0000"
             },
             {
               "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1006,7 +1006,7 @@
           {
             "order": 2,
             "stage": "lookup",
-            "description": "Pvtcar row [511] {'type': 'Compact', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP'} NCB=All AddOn=All × 'DELHI' = 38%",
+            "description": "Pvtcar row 511 (type=Compact, business=Renewal, fuel=CNG, section=SATP) NCB=All AddOn=All × 'DELHI' = 38%",
             "data": {},
             "citations": [
               {
@@ -1017,7 +1017,7 @@
                 "page": null,
                 "row": null,
                 "field": null,
-                "quote": "{'type': 'Compact', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP', 'ncb': 'All', 'addon': 'All'} → DELHI=38.0000"
+                "quote": "type=Compact, business=Renewal, fuel=CNG, section=SATP, ncb=All, addon=All → DELHI=38.0000"
               }
             ]
           }
@@ -1063,8 +1063,8 @@
     "confidence": {
       "level": "medium",
       "explanation": [
-        "resolved by rate invariance over ['has_addons', 'has_ncb', 'tata_type']",
-        "some extracted facts have reduced confidence: ['insurer', 'policy_type', 'vehicle_category']",
+        "resolved by rate invariance over has_addons, has_ncb, tata_type",
+        "some extracted facts have reduced confidence: insurer, policy_type, vehicle_category",
         "5 non-decisive fact issue(s) recorded"
       ]
     },
@@ -1723,7 +1723,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "all Types: ['Compact', 'High End', 'MPV SUV', 'Mid Size', 'Mini', 'Quadricycle', 'Ultra High End']"
+            "quote": "all Types: Compact, High End, MPV SUV, Mid Size, Mini, Quadricycle, Ultra High End"
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1733,7 +1733,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "all Types: ['Compact', 'High End', 'MPV SUV', 'Mid Size', 'Mini', 'Quadricycle', 'Ultra High End']"
+            "quote": "all Types: Compact, High End, MPV SUV, Mid Size, Mini, Quadricycle, Ultra High End"
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1743,7 +1743,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "all Types: ['Compact', 'High End', 'MPV SUV', 'Mid Size', 'Mini', 'Quadricycle', 'Ultra High End']"
+            "quote": "all Types: Compact, High End, MPV SUV, Mid Size, Mini, Quadricycle, Ultra High End"
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1753,7 +1753,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "all Types: ['Compact', 'High End', 'MPV SUV', 'Mid Size', 'Mini', 'Quadricycle', 'Ultra High End']"
+            "quote": "all Types: Compact, High End, MPV SUV, Mid Size, Mini, Quadricycle, Ultra High End"
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1763,7 +1763,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "all Types: ['Compact', 'High End', 'MPV SUV', 'Mid Size', 'Mini', 'Quadricycle', 'Ultra High End']"
+            "quote": "all Types: Compact, High End, MPV SUV, Mid Size, Mini, Quadricycle, Ultra High End"
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1773,7 +1773,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "all Types: ['Compact', 'High End', 'MPV SUV', 'Mid Size', 'Mini', 'Quadricycle', 'Ultra High End']"
+            "quote": "all Types: Compact, High End, MPV SUV, Mid Size, Mini, Quadricycle, Ultra High End"
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1783,7 +1783,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "all Types: ['Compact', 'High End', 'MPV SUV', 'Mid Size', 'Mini', 'Quadricycle', 'Ultra High End']"
+            "quote": "all Types: Compact, High End, MPV SUV, Mid Size, Mini, Quadricycle, Ultra High End"
           }
         ]
       },
@@ -1808,7 +1808,7 @@
       {
         "order": 7,
         "stage": "lookup",
-        "description": "Pvtcar row [511] {'type': 'Compact', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP'} NCB=All AddOn=All × 'DELHI' = 38%",
+        "description": "Pvtcar row 511 (type=Compact, business=Renewal, fuel=CNG, section=SATP) NCB=All AddOn=All × 'DELHI' = 38%",
         "data": {},
         "citations": [
           {
@@ -1819,14 +1819,14 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "{'type': 'Compact', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP', 'ncb': 'All', 'addon': 'All'} → DELHI=38.0000"
+            "quote": "type=Compact, business=Renewal, fuel=CNG, section=SATP, ncb=All, addon=All → DELHI=38.0000"
           }
         ]
       },
       {
         "order": 8,
         "stage": "invariance",
-        "description": "All 28 scenarios over ['has_addons', 'has_ncb', 'tata_type'] give the same outcome; the unknown values cannot change the result",
+        "description": "All 28 scenarios over has_addons, has_ncb, tata_type give the same outcome; the unknown values cannot change the result",
         "data": {},
         "citations": [
           {
@@ -1847,7 +1847,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "{'type': 'Compact', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP', 'ncb': 'All', 'addon': 'All'} → DELHI=38.0000"
+            "quote": "type=Compact, business=Renewal, fuel=CNG, section=SATP, ncb=All, addon=All → DELHI=38.0000"
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1857,7 +1857,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "{'type': 'High End', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP', 'ncb': 'All', 'addon': 'All'} → DELHI=38.0000"
+            "quote": "type=High End, business=Renewal, fuel=CNG, section=SATP, ncb=All, addon=All → DELHI=38.0000"
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1867,7 +1867,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "{'type': 'MPV SUV', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP', 'ncb': 'All', 'addon': 'All'} → DELHI=38.0000"
+            "quote": "type=MPV SUV, business=Renewal, fuel=CNG, section=SATP, ncb=All, addon=All → DELHI=38.0000"
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1877,7 +1877,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "{'type': 'Mid Size', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP', 'ncb': 'All', 'addon': 'All'} → DELHI=38.0000"
+            "quote": "type=Mid Size, business=Renewal, fuel=CNG, section=SATP, ncb=All, addon=All → DELHI=38.0000"
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1887,7 +1887,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "{'type': 'Mini', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP', 'ncb': 'All', 'addon': 'All'} → DELHI=38.0000"
+            "quote": "type=Mini, business=Renewal, fuel=CNG, section=SATP, ncb=All, addon=All → DELHI=38.0000"
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1897,7 +1897,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "{'type': 'Quadricycle', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP', 'ncb': 'All', 'addon': 'All'} → DELHI=38.0000"
+            "quote": "type=Quadricycle, business=Renewal, fuel=CNG, section=SATP, ncb=All, addon=All → DELHI=38.0000"
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",
@@ -1907,7 +1907,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "{'type': 'Ultra High End', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP', 'ncb': 'All', 'addon': 'All'} → DELHI=38.0000"
+            "quote": "type=Ultra High End, business=Renewal, fuel=CNG, section=SATP, ncb=All, addon=All → DELHI=38.0000"
           }
         ]
       },
@@ -1925,7 +1925,7 @@
             "page": null,
             "row": null,
             "field": null,
-            "quote": "{'type': 'Compact', 'business': 'Renewal', 'fuel': 'CNG', 'section': 'SATP', 'ncb': 'All', 'addon': 'All'} → DELHI=38.0000"
+            "quote": "type=Compact, business=Renewal, fuel=CNG, section=SATP, ncb=All, addon=All → DELHI=38.0000"
           },
           {
             "source": "raters/tata-aig/march-2026/Tata AIG Standard Grid_Communication_Mar'26_F_v2_0212.xlsx",

@@ -24,6 +24,8 @@ export default function LoginPage() {
         </Suspense>
         <p className="mt-6 text-center text-xs text-muted-foreground">
           Access is by invitation only. Contact your administrator if you need an account.
+          <br />
+          Independent recruitment challenge submission; not an official Vaatun product.
         </p>
       </div>
     </main>
