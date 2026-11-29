@@ -19,8 +19,11 @@ This is an independent recruitment challenge submission, not an official Vaatun 
 ## 1. Supabase
 
 1. Create a project (a region close to the users, e.g. Mumbai).
-2. Apply the migrations, in this order (`npx supabase link --project-ref <ref>` then `npx supabase db push`, or run
-   them in the SQL editor in order):
+2. Apply the migrations, in this order. With the Supabase CLI (v3), production commands need `--remote`
+   (the default target is the local stack): `npx supabase login`, `npx supabase link --project-ref <ref>`,
+   `npx supabase db push --remote --dry-run`, `npx supabase db push --remote`, then
+   `npx supabase migration list --remote` (the database password is entered at the prompt, never on the command
+   line or in chat). Alternatively run the files in the SQL editor in this order:
 
    ```
    supabase/migrations/20261128000000_init.sql
@@ -38,10 +41,19 @@ This is an independent recruitment challenge submission, not an official Vaatun 
 4. **Storage:** confirm the bucket `policies` is private (the migration enforces `public = false`).
 5. **Connection strings:** use the **connection pooler** URI (Render and most home networks are IPv4-only) and
    append `?sslmode=require`. The API uses it for `DATABASE_URL`; the worker uses it too.
-6. **Keys:** project URL; the publishable (anon) key → Vercel only; the service-role/secret key → Render API and the
-   worker only. New projects verify user tokens with the project's JWKS; set `SUPABASE_JWT_SECRET` only for a
-   legacy HS256 project.
-7. **Reviewer accounts** (invite-only):
+6. **Keys** (Project Settings → API Keys): the project URL; the **publishable** key → Vercel only
+   (`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`); the **legacy `service_role`** key (JWT, "Legacy API keys" tab) →
+   Render API and worker only (`SUPABASE_SERVICE_ROLE_KEY`). The backend sends this key as both `apikey` and
+   `Authorization: Bearer` to Storage; the newer `sb_secret_…` keys have not been tested with it.
+   **Legacy key retirement:** Supabase has announced the retirement of the legacy JWT-based API keys (`anon`,
+   `service_role`); this project's research (2026-11-28) recorded them as available until early 2027. Check the
+   dashboard notice for the exact date and, before it, switch to an `sb_secret_…` key and re-test uploads and signed
+   PDF links.
+7. **User-token verification:** Project Settings → JWT Keys. With an asymmetric signing key (**ECC P-256**, the
+   current key of this project) the API verifies tokens through the project's JWKS
+   (`/auth/v1/.well-known/jwks.json`, ES256) and `SUPABASE_JWT_SECRET` stays **unset**. Only a project still on the
+   legacy HS256 shared secret needs `SUPABASE_JWT_SECRET`.
+8. **Reviewer accounts** (invite-only):
    1. Authentication → Add user (email + strong password).
    2. `update public.profiles set approved = true where email = '<reviewer email>';`
    3. Only if the owner authorises processing of reviewer PDFs: `update public.profiles set
@@ -49,6 +61,8 @@ This is an independent recruitment challenge submission, not an official Vaatun 
       on the API. Until then reviewer PDFs are stored but not sent to Groq ("processing is not authorised"); the
       challenge sample policies are always processed.
    4. Send credentials privately (never in the repository).
+   5. **Source access (AGPL-3.0):** give each reviewer read access to the private GitHub repository (or another
+      no-charge way to obtain the exact deployed source); the app's public `/license` page points to it.
 
 ## 2. Render (API)
 
@@ -101,6 +115,7 @@ Import the repository, set **Root Directory** to `web`, framework Next.js (defau
 | `NEXT_PUBLIC_SUPABASE_URL` | `https://<ref>.supabase.co` |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | publishable (anon) key |
 | `NEXT_PUBLIC_API_BASE_URL` | `https://<service>.onrender.com` |
+| `NEXT_PUBLIC_SOURCE_CODE_URL` | the repository URL shown on the public `/license` page (AGPL source offer) |
 
 After the first deployment, put the production URL into Render `CORS_ORIGINS` and the Supabase Site URL. Uploads go
 straight from the browser to the Render API, so Vercel's request-size limits do not apply.

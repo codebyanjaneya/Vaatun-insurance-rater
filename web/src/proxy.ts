@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { env } from "@/lib/env";
 
-const PUBLIC_PATHS = ["/login"];
+const PUBLIC_PATHS = ["/login", "/license"];
 
 // Refreshes the Supabase session cookie on every navigation and does the optimistic redirect. The authoritative
 // check is in the protected layout (getUser) and, for data, in the backend API (token + invite + RLS).
@@ -34,7 +34,7 @@ export async function proxy(request: NextRequest) {
     url.search = path === "/" ? "" : `?next=${encodeURIComponent(path)}`;
     return NextResponse.redirect(url);
   }
-  if (user && isPublic) {
+  if (user && (path === "/login" || path.startsWith("/login/"))) {   // /license stays reachable when signed in
     const url = request.nextUrl.clone();
     url.pathname = "/";
     url.search = "";

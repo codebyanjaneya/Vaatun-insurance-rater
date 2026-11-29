@@ -17,7 +17,9 @@ question. It does not guess.
 > **Status: release candidate, not yet hosted.** Everything below has been verified on a local stack
 > (see [docs/VALIDATION.md](docs/VALIDATION.md)). Hosted deployment and acceptance testing are pending; see
 > [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). In the planned deployment the processing worker runs on the owner's
-> computer (see [Deployment](#deployment)). Third-party licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+> computer (see [Deployment](#deployment)). Licence: the independently developed source is **AGPL-3.0-only** ([LICENSE](LICENSE)); third-party
+> dependencies and the supplied challenge material are not covered by it ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+> The running application links to its source code (`/license` page).
 
 ## Key capabilities
 
@@ -259,3 +261,13 @@ the queue, the policy page says so, and processing starts automatically when the
 
 Required services, build and start commands, migration order, health checks, reviewer provisioning, rollback and
 the hosted acceptance checklist are in **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+
+## Licence
+
+The independently developed source code is licensed under the **GNU Affero General Public License v3.0 only**
+([LICENSE](LICENSE)). If you run a modified version as a network service, the AGPL requires you to offer its source
+to its users. The running application links to its source on the `/license` page.
+
+Third-party dependencies keep their own licences, and the supplied challenge material (grids, sample policies,
+challenge text and manifest) is not part of this repository and not licensed by this project; excerpts cited in the
+documentation and tests remain the property of their owners. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

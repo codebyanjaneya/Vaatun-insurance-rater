@@ -1,7 +1,7 @@
 """Rating-engine fixture tests for the four supplied policies.
 
 Inputs are manually verified policy facts (tests/fixtures/policies), NOT extractor output. Expected values were
-re-checked against the original grid cells when the adapters were written (see docs/SOURCE_AUDIT.md §3)."""
+re-checked against the original grid cells when the adapters were written."""
 from decimal import Decimal
 
 import pytest

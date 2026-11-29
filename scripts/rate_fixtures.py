@@ -1,4 +1,4 @@
-"""Dev-only: rate the manually verified sample facts and write full results to docs/sample-results/.
+"""Dev-only: rate the manually verified sample facts and write full results to runtime/sample-results/ (git-ignored).
 
 These are rating-engine outputs from hand-transcribed facts, not end-to-end PDF extraction results.
 Usage: python scripts/rate_fixtures.py
@@ -13,7 +13,7 @@ from conftest import SAMPLES, load_facts  # noqa: E402
 from rater import rate_policy  # noqa: E402
 from rater.normalize import fmt_pct  # noqa: E402
 
-out = ROOT / "docs" / "sample-results"
+out = ROOT / "runtime" / "sample-results"
 out.mkdir(parents=True, exist_ok=True)
 for name in SAMPLES:
     r = rate_policy(load_facts(name))

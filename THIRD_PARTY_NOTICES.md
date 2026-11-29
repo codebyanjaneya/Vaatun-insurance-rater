@@ -1,7 +1,27 @@
-# Third-party notices
+# Licensing and third-party notices
 
 This project is an **independent submission to the Vaatun "Insurance Rater Agent" recruitment challenge**. It is not
 an official Vaatun product and is not endorsed by Vaatun or by any insurer named in the challenge material.
+
+## What is licensed under the AGPL
+
+The independently developed application source in this repository (backend, worker, extraction, rating engine,
+frontend, scripts, migrations, tests and documentation written for this project) is licensed under the
+**GNU Affero General Public License v3.0 only** ([`LICENSE`](LICENSE), SPDX `AGPL-3.0-only`).
+
+Not covered by that licence:
+
+- **Third-party dependencies** (below): each keeps its own licence.
+- **Supplied challenge material**: the insurer commission grids, the synthetic sample policy PDFs, the challenge
+  text and the bundle manifest. They are not in this repository, are provided to deployments separately, and are
+  not owned or licensed by this project.
+- **Excerpts of that material that appear in the repository**, solely to document and test results for the
+  challenge evaluation: grid locations, labels, footnote wording and rate values cited in
+  `docs/sample-analyses/`, in test expectations and fixtures (`tests/fixtures/`, test assertions), and in short
+  quoted strings that the grid adapters match (`rater/insurers/`); facts and short quotes from the synthetic sample
+  policies in the same places. Rights in these excerpts remain with their owners. This project claims no ownership of
+  them and can grant no rights in them; the AGPL grant covers this project's own work only and places no
+  additional restriction on it.
 
 ## Vendored file
 

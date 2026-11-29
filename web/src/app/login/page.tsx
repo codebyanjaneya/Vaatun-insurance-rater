@@ -25,7 +25,8 @@ export default function LoginPage() {
         <p className="mt-6 text-center text-xs text-muted-foreground">
           Access is by invitation only. Contact your administrator if you need an account.
           <br />
-          Independent recruitment challenge submission; not an official Vaatun product.
+          Independent recruitment challenge submission; not an official Vaatun product.{" "}
+          <a href="/license" className="underline">Source code &amp; licence (AGPL-3.0)</a>
         </p>
       </div>
     </main>

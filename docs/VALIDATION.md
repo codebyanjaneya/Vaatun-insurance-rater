@@ -124,6 +124,13 @@ readiness, "Why this rate?", versions, report export (A4 PDF, all pages inspecte
 samples are verified offline (saved-results E2E and re-rating of the validated facts, outcomes unchanged); their
 live browser check in the account that holds the validated replayed analyses is pending (owner action).
 
+## 6c. Source analysis disclosure
+
+Before the adapters were written, the supplied grids and sample policies were analysed by hand; image-only pages
+of the sample policies were rendered locally and read visually with AI assistance (AI-assisted transcription) to
+build the verified fixture facts in `tests/fixtures/`. Those working notes are not published because they
+reproduced supplied grid content; the fixtures are checked against the grids by the test suite.
+
 ## 7. Pending before release
 
 - Hosted deployment and the hosted acceptance checklist ([DEPLOYMENT.md](DEPLOYMENT.md) §10), including redeploy

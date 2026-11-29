@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
-import { ChevronsUpDown, FileUp, History, LayoutDashboard, Loader2, LogOut, Menu, ShieldCheck, type LucideIcon } from "lucide-react";
+import { ChevronsUpDown, FileCode, FileUp, History, LayoutDashboard, Loader2, LogOut, Menu, ShieldCheck, type LucideIcon } from "lucide-react";
 
 import {
   DropdownMenu,
@@ -121,6 +121,10 @@ function AccountMenu({ email, compact = false }: { email: string | null; compact
           <DropdownMenuLabel className="truncate font-normal text-muted-foreground">{email}</DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={() => router.push("/license")}>
+          <FileCode aria-hidden />
+          Source code &amp; licence
+        </DropdownMenuItem>
         <DropdownMenuItem onClick={signOut} disabled={signingOut}>
           <LogOut aria-hidden />
           {signingOut ? "Signing out…" : "Sign out"}
@@ -153,6 +157,9 @@ export function AppShell({ email, children }: { email: string | null; children: 
         </div>
         <div className="border-t border-sidebar-border px-2 pt-3">
           <AccountMenu email={email} />
+          <Link href="/license" className="mt-2 block px-3 text-[11px] text-muted-foreground hover:text-primary hover:underline">
+            Source code &amp; licence (AGPL-3.0)
+          </Link>
         </div>
       </aside>
 
