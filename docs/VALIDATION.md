@@ -280,3 +280,39 @@ in-lock re-read fail with `PermissionError` once the ledger had entries); the PD
 when a load was superseded (a newer load destroyed the older pdf.js task and the older failure overwrote the view); two
 stale web test assertions after the sample analyses were regenerated. Tests: pytest 468 passed, 12 skipped; web 30/30;
 lint, typecheck and production build clean.
+
+## 12. Hosted release audit of 33aa7ed (2026-11-30)
+
+**Deployed version.** EC2: `/opt/vaatun/app/DEPLOYED_COMMIT` = `33aa7ed`; `claude_provider.py`, `engine.py` and `api.py`
+on the server are byte-identical to the commit (SHA-256). Previous tree kept as `/opt/vaatun/app.prev-*` plus a tarball.
+Vercel: production deployment `dpl_DvBswLh3f5QFgER9h8q7Yf34mhfE`, aliased to the app URL, metadata
+`githubCommitSha=33aa7ed0136e…`, `githubCommitRef=main`. Configuration (`/etc/vaatun/*.env`), the spend ledger
+(`/var/lib/vaatun`, append-only attribute set) and the grid bundle (`/opt/vaatun/challenge`) are outside the app
+directory and were not touched. Worker startup checks: all `[ok]` in production mode (mock/replay/fallback off, TLS
+database, bundle checksums, schema up to date).
+
+**Fresh hosted checks** (two temporary approved accounts created for the audit and deleted afterwards; the test PDF left
+in Storage by the account deletion was removed; final counts equal the starting counts: 6 documents, 16 analyses,
+6 stored objects):
+
+| Check | Result |
+|---|---|
+| `/health`, `/ready`, HTTPS certificate | PASS |
+| Public sign-up | PASS: disabled (`signup_disabled`, 422) |
+| No / garbage token | PASS: 401 |
+| CORS | PASS: app origin allowed, foreign origin 400 |
+| Invalid uploads | PASS: empty and non-PDF 415, corrupted 422, encrypted 422, missing consent 422 |
+| Fresh unseen synthetic policy (Reliance, Kolkata, diesel) | PASS: resolved, OD 10% (`D16`), TP not payable (`H2`), page 1 cited, 15 trace steps, Claude `claude-opus-5-5`, 4,217 / 1,630 tokens, $0.049, 18.8 s pipeline (32 s to completed) |
+| Non-policy PDF | PASS: outcome `not_a_policy`, no rate, $0.019 |
+| Duplicate upload | PASS: 200, same document |
+| Reprocess (confirmed) | PASS: version 2, same result, $0.047 |
+| Isolation (8 cross-account calls, plus `scripts/acceptance_hosted.py` 18/18) | PASS: 404 everywhere |
+| Signed file link / unsigned storage URL | PASS: PDF returned / 400 |
+| Browser: wrong password, sign-in, dashboard, history and filters, policy page, PDF render, citation click, zoom, export report, inline delete confirmation, sign-out, sign-in again (history intact) | PASS |
+| Worker status | online |
+| Spend ledger after audit | $1.84 of $5 lifetime, $2/24 h, $0.75/document limits active |
+
+Not re-tested on the hosted system in this audit (evidence elsewhere): the four samples (sections 8 and 11), clarification
+(section 11, local), restart and redeploy persistence (sections 8 and 10; this release's redeploy kept all 6 documents and
+16 analyses). Known operator-side limitation found: deleting a Supabase **user** cascades the database rows but leaves
+that user's stored PDFs in Storage (deleting a **document** through the app removes its PDF).

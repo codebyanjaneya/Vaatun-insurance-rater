@@ -81,7 +81,12 @@ expensive).
 - Applicability: a grid whose only period evidence is a consistent label is confirmed with medium confidence and a visible
   caveat; an inconsistent or missing period withholds the rate (see `docs/ARCHITECTURE.md`).
 
-## 6. Work in this repository that is NOT yet deployed
+## 6. Release 33aa7ed (deployed 2026-11-30; see VALIDATION.md section 12)
+
+Deployed to EC2 (API and worker) and Vercel on 2026-11-30, including the review pass below and the fixes of
+VALIDATION.md section 11. The notes below describe the review pass as it was before deployment.
+
+### Review pass contents (originally listed as not deployed)
 
 The latest commit contains a review pass over the rating, evidence and trace paths. It passes the Python test suite
 but is **not deployed** to the server or Vercel, and the web (TypeScript) side of it is not done:

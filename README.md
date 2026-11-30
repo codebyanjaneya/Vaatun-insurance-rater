@@ -14,10 +14,11 @@ starter bundle, which is not included in this repository; see [Challenge bundle]
 conflicting or ambiguous, the app returns `ambiguous` or `unsupported` with the reason, or asks a clarifying
 question. It does not guess.
 
-> **Status: release candidate, not yet hosted.** Everything below has been verified on a local stack
-> (see [docs/VALIDATION.md](docs/VALIDATION.md)). Hosted deployment and acceptance testing are pending; see
-> [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). In the planned deployment the processing worker runs on the owner's
-> computer (see [Deployment](#deployment)). Licence: the independently developed source is **AGPL-3.0-only** ([LICENSE](LICENSE)); third-party
+> **Status: hosted.** Frontend on Vercel (https://vaatun-insurance-rater-gamma.vercel.app); API and worker on one AWS
+> EC2 instance; Supabase for Postgres, Auth and private Storage; extraction with Claude `claude-opus-5-5`. Hosted and
+> local acceptance results are in [docs/VALIDATION.md](docs/VALIDATION.md); the deployment record is in
+> [docs/DEPLOYMENT_HISTORY.md](docs/DEPLOYMENT_HISTORY.md) and the how-to in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+> Reviewer accounts are invite-only; credentials are provided privately. Licence: the independently developed source is **AGPL-3.0-only** ([LICENSE](LICENSE)); third-party
 > dependencies and the supplied challenge material are not covered by it ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 > The running application links to its source code (`/license` page).
 
@@ -56,7 +57,7 @@ question. It does not guess.
 | Frontend | Next.js 16 (App Router, `proxy.ts`), React 19, Tailwind CSS 4, shadcn/ui (Base UI), pdf.js, `@supabase/ssr` |
 | API | Python ≥ 3.11, FastAPI, psycopg 3 (pool), PyJWT (Supabase access tokens) |
 | Worker | Python process using the same packages: durable job queue in Postgres |
-| Extraction | PyMuPDF, pdfplumber, RapidOCR (ONNX Runtime), OpenCV, Groq SDK, pydantic v2 |
+| Extraction | PyMuPDF, pdfplumber, RapidOCR (ONNX Runtime), OpenCV, Anthropic SDK (hosted) or Groq SDK, pydantic v2 |
 | Rating | Pure Python + openpyxl, reading the supplied grids from `insurance-rater-agent-challenge/raters/` |
 | Data | Supabase Postgres (RLS), Supabase Auth (invite-only), Supabase Storage (private bucket `policies`) |
 
@@ -68,7 +69,7 @@ Browser (Next.js) ──HTTPS──▶ FastAPI API ──▶ Supabase Postgres (
       │                           └──▶ Supabase Storage (private PDFs, short-lived signed URLs)
       │                                             ▲
       └── polls job status        Worker ───────────┘ claim job (SKIP LOCKED, lease) → OCR → redact
-                                    │                   → Groq (redacted pages only) → validate → rate → store
+                                    │                   → Claude (redacted pages only) → validate → rate → store
                                     └──▶ rater/ (deterministic) + insurer grids
 ```
 
