@@ -247,3 +247,36 @@ the speed targets were not demonstrated beyond the measured hosted gain on Relia
 unverified.
 
 **Account isolation (hosted).** Account isolation (hosted, `scripts/acceptance_hosted.py`, two real accounts): 22 of 22 checks passed: no/garbage token 401; the other account gets 404 (never 403) for document, file link, job and analysis of every document; CORS allows only the app origin
+
+## 11. Local live acceptance of commit 03838d6 + fixes (2026-11-30, Claude `claude-opus-5-5`)
+
+Local stack: Next.js dev server, FastAPI, worker, local Supabase (Auth, Postgres with RLS, Storage); all migrations
+applied including `20261201000000_document_consents.sql`. Provider `claude` live; mock, replay, OCR cache and checkpoint
+fallback disabled; limits $0.75 per document / $2 per 24 h / $3 lifetime on a separate local ledger. Uploads through the
+real API by a fresh approved account; nothing reused from earlier runs.
+
+| PDF | Result | Cells | Calls | Tokens in / out | Cost | Pipeline time (OCR) |
+|---|---|---|---|---|---|---|
+| Go Digit SATP (sample) | resolved, TP 29.5%, OD not applicable, medium | `4W SATP!E293` | 3 | 15,799 / 2,369 | $0.111 | 45 s (21 s) |
+| Tata AIG SATP (sample) | resolved, TP 38%, OD not applicable, medium (base-commission warning) | `Pvtcar!V511`, `F2` | 2 | 19,850 / 2,827 | $0.136 | 115 s (78 s) |
+| HDFC ERGO comprehensive (sample) | ambiguous, low: 5 candidates (OD 15% / 17.5%, package vs OD-only basis, broker aggregate undeterminable) | - | 1 | 9,925 / 1,712 | $0.074 | 200 s (180 s) |
+| Reliance comprehensive (sample) | ambiguous, low: fuel question; 7 candidates (petrol 17.5% / 21.375%, diesel 5% / 9.5% by `H3` reading; TP not payable `H2`) | - | 3 | 35,483 / 5,090 | $0.244 | 165 s (91 s) |
+| Synthetic unseen Tata AIG SATP, Pune (new) | resolved, TP 38%, OD not applicable | `Pvtcar!AP513`, `F2` | 1 | 4,217 / 1,296 | $0.043 | 12 s |
+| Synthetic unseen Reliance comprehensive, Kolkata, diesel (new) | resolved, OD 10%, TP not payable | `D16`, `H2` | 1 | 4,217 / 1,537 | $0.048 | 15 s |
+
+Both unseen results equal the expectations computed independently from the workbook cells. All four samples equal the
+hosted results of section 8. Total spend (ledger): **$0.655**, 11 calls. Times are on the 4-core development laptop with
+six jobs queued at once (one worker, sequential); local OCR dominates on the long scanned samples.
+
+Other checks (all passed): clarification (Reliance fuel = petrol becomes a user-labelled fact; OD 17.5% / 21.375% stays
+ambiguous on the `H3` wording, as designed); account isolation, 8 of 8 (another account gets 404 for the document, file
+link, analysis, job, delete, confirmed reprocess and clarification; unauthenticated 401); owner file link; delete (document,
+analyses, jobs, checkpoints and the stored object all removed); persistence across an API and worker restart (5 documents,
+6 analyses); browser: sign-in/out, dashboard, history, policy page (rates, cited cells, page citations, trace, PDF), upload
+with the three consent statements and duplicate detection. Reprocess was not re-run live (unit tested; avoids a paid call).
+
+Fixes found by this run: the Windows spend-ledger lock (`extraction/claude_provider.py`: the lock on byte 0 made the
+in-lock re-read fail with `PermissionError` once the ledger had entries); the PDF viewer showed "could not be displayed"
+when a load was superseded (a newer load destroyed the older pdf.js task and the older failure overwrote the view); two
+stale web test assertions after the sample analyses were regenerated. Tests: pytest 468 passed, 12 skipped; web 30/30;
+lint, typecheck and production build clean.

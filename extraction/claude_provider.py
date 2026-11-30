@@ -63,12 +63,16 @@ try:                                   # cross-process lock for the shared ledge
 except ImportError:                    # pragma: no cover - Windows development machines
     import msvcrt
 
+    # Windows locks are mandatory: locking byte 0 made the in-lock re-read of the ledger fail with PermissionError.
+    # Lock a sentinel byte far past any real content instead ("a+" writes still append at the end).
+    _LOCK_AT = 1 << 30
+
     def _lock(fh):
-        fh.seek(0)
+        fh.seek(_LOCK_AT)
         msvcrt.locking(fh.fileno(), msvcrt.LK_LOCK, 1)
 
     def _unlock(fh):
-        fh.seek(0)
+        fh.seek(_LOCK_AT)
         msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
 
 

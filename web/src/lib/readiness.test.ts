@@ -20,11 +20,13 @@ test("Go Digit resolved TP: ready; unknown vehicle age is non-blocking; CPA disc
   assert.deepEqual(r.next, ["ready"]);
   assert.equal(cat(r, "age"), "missing_nonblocking");
   assert.equal(cat(r, "business_type"), "derived");
-  assert.equal(cat(r, "rto_code"), "policy");
+  assert.equal(cat(r, "rto_code"), "derived");   // derived from the printed registration (UP-78), cited to page 1
+  assert.equal(cat(r, "cc"), "policy");
   assert.equal(r.counts!.required, 6);
   assert.equal(r.counts!.blocking, 0);
   assert.equal(r.counts!.available, 5);
-  assert.ok(r.otherFacts.notUsedMissing.includes("Compulsory PA opted"), "missing CPA listed as not needed by this grid");
+  assert.ok(!r.inputs!.some((i) => i.key === "cpa_opted"), "CPA is not a rating input for this grid");
+  assert.ok(r.otherFacts.notUsedFound > 0, "facts found but not needed by this grid are counted");
   assert.ok(r.inputs!.find((i) => i.key === "cc")!.citations.length > 0, "policy facts link to PDF evidence");
 });
 

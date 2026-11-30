@@ -54,7 +54,9 @@ export function PdfViewer({ documentId, filename, pageCount, page, onPageChange,
   const canvas = useRef<HTMLCanvasElement>(null);
   const pages = doc?.numPages ?? pageCount;
 
+  const loads = useRef(0);
   const load = useCallback(async () => {
+    const id = ++loads.current;   // a newer load (Try again, React dev double effect) supersedes this one
     setError(null);
     setDoc(null);
     setPhase({ step: "link" });
@@ -87,9 +89,12 @@ export function PdfViewer({ documentId, filename, pageCount, page, onPageChange,
       // pdf.js transfers the buffer to its worker: give it a copy so the original stays available for download
       void task.current?.destroy();
       task.current = lib.getDocument({ data: data.slice() });
-      setDoc(await task.current.promise);
+      const opened = await task.current.promise;
+      if (id !== loads.current) return;
+      setDoc(opened);
       setPhase(null);
     } catch (e) {
+      if (id !== loads.current) return;   // superseded: its pdf.js task was destroyed on purpose
       setPhase(null);
       if (stage === "link") {
         setError(e instanceof ApiError && e.status === 401 ? "Your session has ended. Sign in again to view the document."
