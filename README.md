@@ -210,6 +210,11 @@ The UI shows the active mode. With `APP_ENV=production`, mock and replay refuse 
 | Documents, consents, jobs, checkpoints, analyses, clarifications | Supabase Postgres (`supabase/migrations/`) | Managed database; every analysis row holds the complete result JSON |
 | App/worker container disk | Scratch only | Nothing durable is written there |
 
+Deletion: deleting a document (in the app) or a whole account (Supabase Auth) removes its database rows; a database
+trigger queues each deleted document's PDF path in `storage_orphans`, and the worker deletes those objects, retrying
+until Storage confirms (migration `20261202000000_document_storage_cleanup.sql`). Only the deleted rows' own paths are
+queued, so other accounts' files are never touched.
+
 ## Tests
 
 ```bash
@@ -221,14 +226,15 @@ python scripts/make_sample_analyses.py                 # regenerate docs/sample-
 cd web && npm test && npx tsc --noEmit && npm run lint && npm run build
 ```
 
-Latest results (local, 2026-11-29; details in [docs/VALIDATION.md](docs/VALIDATION.md)):
+Latest results (2026-11-30; details, hosted checks and live runs in [docs/VALIDATION.md](docs/VALIDATION.md)
+sections 11-13):
 
-- **Main suite:** 326 passed, 12 skipped. The skipped tests are 8 live-extraction E2E tests (they need an approved
-  provider and quota) and 4 Supabase-stack tests, which run separately.
+- **Main suite:** see VALIDATION.md section 13 for the exact counts of the released commit. The only skips are the
+  8 live-extraction E2E tests (they need an approved provider and spend; the same flows were run live instead).
 - **Local Supabase integration:** 4/4 passed.
-- **Artifact E2E:** 7/8 passed. The one failure is a documented discrepancy: the Go Digit policy prints a bare dash
-  for owner-driver CPA, which the strict rule keeps as *unknown*. It does not affect the rating.
-- **Frontend:** `npm test` 4/4 passed; TypeScript, ESLint and the production build are clean.
+- **Failure drill** (real worker and Claude client against a fake API on the local stack): outage, connection
+  refused, timeout, rate limit, daily cap, per-document cap, killed worker and Retry: 8/8 handled, no rate shown.
+- **Frontend:** `npm test` 30/30 passed; TypeScript, ESLint and the production build are clean.
 
 Sample outputs and decision traces for all four supplied policies:
 **[docs/sample-analyses/](docs/sample-analyses/README.md)**.
@@ -242,7 +248,12 @@ Sample outputs and decision traces for all four supplied policies:
 
 ## Known limitations
 
-- **Not yet deployed.** Hosted acceptance, redeploy persistence and reviewer authorisation are pending.
+- **Spend limits shape availability:** Claude calls are capped at $0.75 per document, $2 per rolling 24 hours and
+  $5 lifetime. A call is reserved at its worst case before it is sent, and a timeout is counted at its worst case
+  (it may have been billed), so repeated timeouts can stop one document early. When the 24-hour cap is reached,
+  uploads are accepted and wait as "Waiting for quota" until older spend leaves the window.
+- **A queued or processing upload cannot be deleted from the UI** until processing finishes (Delete is on the
+  result page).
 - **Extraction is not perfect:**
   - the model misreads some vehicle model names (for example "I20" read as "120"). Identity checks correct this
     only when the printed text supports a unique correction; otherwise the value is left missing;
@@ -255,7 +266,8 @@ Sample outputs and decision traces for all four supplied policies:
 - **External processing:** non-sample uploads are processed externally only when the operator enables it, and the
   data-retention settings of the provider are an owner action and are provider-specific: Groq Zero Data Retention does
   **not** carry over to Anthropic, whose ZDR is an agreement per organization (not the default) that must be confirmed
-  separately.
+  separately. **Anthropic ZDR is not verified for this deployment**; only synthetic or de-identified PDFs may be
+  uploaded (the upload consent says so).
 - **Accessibility:** keyboard navigation, labels and contrast were checked on the main screens. A full WCAG audit
   and screen-reader testing were not done.
 - Free-tier Groq limits (requests and tokens per minute and per day) bound throughput. Jobs pause and resume

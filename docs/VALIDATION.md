@@ -316,3 +316,55 @@ Not re-tested on the hosted system in this audit (evidence elsewhere): the four 
 (section 11, local), restart and redeploy persistence (sections 8 and 10; this release's redeploy kept all 6 documents and
 16 analyses). Known operator-side limitation found: deleting a Supabase **user** cascades the database rows but leaves
 that user's stored PDFs in Storage (deleting a **document** through the app removes its PDF).
+
+## 13. Final release: remaining limitations (2026-11-30)
+
+**Tata AIG (no change; conclusion with evidence).** `Pvtcar!F1` "applicable from 1st Nov'25 policies" (no end date);
+`Pvtcar!F2` and `General Guidelines!C7` "SATP % on Net Premium"; `Pvtcar` is saved with an AutoFilter on column J =
+"Package" that hides 308 rows (all SATP and SAOD rows), which still hold explicit rates; the policy's row
+(Renewal / CNG / SATP, DELHI column) is `Pvtcar!V511` = 0.38, and every vehicle type in that combination is 0.38.
+Eligibility notes checked: `General Guidelines!C9` excludes long-term TP (LTTP) from slabs and payout (the sample is a
+one-year SATP), `C11:C17` say policy-, fleet-, PAN- or code-specific grids take precedence and every other producer falls
+under the standard grid (none is supplied, so the standard grid is the supported answer), `Pvtcar!F3` / `C5` add a
+GWP-based incremental commission that a single policy cannot evaluate (shown as a warning). Result: **resolved, TP 38%
+on net premium, OD not applicable, base commission only**. The public page's "TP-only coverage gap" expectation is not
+supported by the workbook unless the AutoFilter view is mistaken for missing data.
+
+**Failure handling (local stack; real worker, real `ClaudeProvider` and anthropic SDK against a fake API).**
+
+| Scenario | Result | User-facing state |
+|---|---|---|
+| Provider outage (HTTP 529) | failed after 3 jobs x 4 calls; no analysis | "No facts could be extracted" + Retry |
+| Connection refused | same, 0 requests reached | same |
+| Timeout (3 s) | stopped after 4 timeouts: each counted at worst case ($0.185) until the $0.75 per-document cap | same |
+| Rate limit (HTTP 429) | failed after retries | same |
+| 24-hour cap | refused before sending (0 requests), job `quota_blocked`, queue paused until room returns | "Waiting for the extraction provider's quota … will start automatically after about HH:MM" (also seen on the hosted app) |
+| Per-document cap | refused before sending (0 requests), failed | "No facts could be extracted" + Retry |
+| Worker process killed mid-request | lease expiry simulated; a new worker resumed and completed with real Claude: resolved OD 10%, TP not payable | normal result |
+| Retry after the outage | Retry endpoint 202, completed with real Claude | normal result |
+
+In no scenario was a rate shown without a completed extraction.
+
+**Account deletion and stored PDFs (fixed).** New migration `20261202000000_document_storage_cleanup.sql`: an AFTER
+DELETE trigger on `documents` queues the row's own `storage_path` in `storage_orphans`; the worker deletes queued
+objects (now also while the provider quota is paused) and keeps a row until Storage confirms. Tests
+(`backend/tests/test_account_deletion.py`): another account's PDF is untouched; a Storage failure stays queued and is
+retried; cleanup runs during a quota pause. Hosted: migration applied (and the earlier `20261201000000` recorded,
+it had been created by hand); deleting a temporary account on production queued its PDF for removal.
+
+**Frontend (hosted, temporary account).** 375 / 768 / 1440 px: dashboard, history, upload and licence pages have no
+horizontal overflow; the mobile menu navigates; drag-and-drop of a PDF selects it, a `.txt` drop shows "Only PDF files
+can be uploaded."; upload stays disabled until the three statements are accepted; the queued page shows the quota
+message. Policy workspace at 375 / 768 px (local, same frontend build): Analysis / Document tabs, PDF rendered,
+a page-2 citation moves the viewer to "Page 2 of 4".
+
+**Reviewer account `demo.reviewer@gmail.com` (hosted).** Password reset by the owner's authorisation (stored only in a
+user-only local file). Sign-in 200; token role `authenticated`, no admin metadata; approved and external processing
+enabled; its own Reliance sample (ambiguous, 7 trace steps) and GJ13 synthetic (TP 47.5%, `4W SATP!E93`) and their PDFs
+open; 41 API requests against the owner's documents, files, analyses and jobs all 404; direct database access sees only
+its own 2 documents and cannot change profiles or delete rows (403); Storage reads/deletes of the owner's PDF fail;
+Auth admin API 403. A fresh upload was accepted and queued ("Waiting for quota": today's audits used the $2 / 24 h
+cap) and was then deleted. Owner account `anjaneyatiwarii@gmail.com`: approved, external processing off, unchanged.
+
+**Tests.** pytest 475 passed, 8 skipped (the 8 live-extraction E2E tests; local Supabase tests included and passing);
+web 30/30; TypeScript, ESLint and production build clean.

@@ -44,9 +44,11 @@ class Worker:
     def run_once(self) -> bool:
         """Claim and process one due job. Returns False when there was nothing to do (or the provider is blocked)."""
         with self.db.service_tx() as cur:
-            if queue.provider_blocked_until(cur, getattr(self.provider, "name", "provider")):
-                return False                       # quota known to be exhausted: do not burn attempts
-            job = queue.claim(cur, self.id, self.settings.lease_s)
+            blocked = queue.provider_blocked_until(cur, getattr(self.provider, "name", "provider"))
+            job = None if blocked else queue.claim(cur, self.id, self.settings.lease_s)
+        if blocked:
+            self.sweep_orphans()                   # deletions must not wait for the provider quota
+            return False                           # quota known to be exhausted: do not burn attempts
         if not job:
             self.sweep_orphans()
             return False
