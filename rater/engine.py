@@ -77,8 +77,15 @@ class Ctx:
         vals = fact.distinct()
         if not vals:
             return [Option(v, "unknown") for v in domain] if domain else [Option(None, "unknown")]
-        prov = "fact" if len(vals) == 1 else "conflict"
+        prov = self._prov(fact, len(vals))
         return [Option(fn(ev.value) if fn else ev.value, prov, tuple(ev.citations)) for ev in vals]
+
+    @staticmethod
+    def _prov(fact: Fact, n_values: int) -> str:
+        """Where an input came from: the policy text, the user's clarification answer, or a derivation."""
+        if n_values > 1:
+            return "conflict"
+        return {"user": "user", "derived": "derived"}.get(fact.source, "fact")
 
     def flag(self, name: str, test: Callable[[Any], bool]) -> list[Option]:
         """Boolean dimension derived from a fact; unknown -> both branches."""
@@ -88,11 +95,12 @@ class Ctx:
         out: dict[bool, list[Citation]] = {}
         for ev in vals:
             out.setdefault(bool(test(ev.value)), []).extend(ev.citations)
-        prov = "fact" if len(out) == 1 else "conflict"
+        prov = self._prov(getattr(self.facts, name), len(out))
         return [Option(k, prov, tuple(v)) for k, v in out.items()]
 
     def rto_codes(self) -> list[Option]:
-        fact = self.facts.rto_code.distinct() or self.facts.registration_number.distinct()
+        src = self.facts.rto_code if self.facts.rto_code.distinct() else self.facts.registration_number
+        fact = src.distinct()
         if not fact:
             return [Option(None, "unknown")]
         codes: dict[str, list[Citation]] = {}
@@ -102,7 +110,7 @@ class Ctx:
                 codes.setdefault(c, []).extend(ev.citations)
         if not codes:
             return [Option(None, "unknown")]
-        prov = "fact" if len(codes) == 1 else "conflict"
+        prov = self._prov(src, len(codes))
         return [Option(k, prov, tuple(v)) for k, v in sorted(codes.items())]
 
     def ages(self) -> list[Option]:
@@ -116,6 +124,8 @@ class Ctx:
             for a in N.possible_ages(s.value, y.value, months[0] if len(months) == 1 else None):
                 ages.setdefault(a, []).extend(s.citations + y.citations)
         prov = "fact" if len(ages) == 1 else "derived"
+        if any(getattr(self.facts, n).source == "user" for n in ("mfg_year", "mfg_month")):
+            prov = "user"
         return [Option(a, prov, tuple(c)) for a, c in sorted(ages.items())]
 
 
@@ -199,7 +209,7 @@ def _na(note: str | None = None) -> ComponentRate:
 
 
 def _finish(facts, status, od, tp, trace, *, insurer_id=None, grid=None, ga=None, candidates=(), issues=(),
-            decisive=(), clar=(), warnings=(), confidence=None, unresolved=()) -> RatingResult:
+            decisive=(), clar=(), warnings=(), confidence=None, unresolved=(), conditions=()) -> RatingResult:
     for i, s in enumerate(trace, 1):
         s.order = i
     return RatingResult(
@@ -207,7 +217,7 @@ def _finish(facts, status, od, tp, trace, *, insurer_id=None, grid=None, ga=None
         grid_source=grid.source if grid else None, status=status, od=od, tp=tp, grid_applicability=ga,
         candidates=list(candidates), fact_issues=list(issues), decisive_unknowns=list(decisive),
         clarifications=list(clar), unresolved_interpretations=list(unresolved), warnings=sorted(set(warnings)),
-        confidence=confidence, trace=trace)
+        conditions=list(conditions), confidence=confidence, trace=trace)
 
 
 CLARIFY = {
@@ -224,6 +234,44 @@ CLARIFY = {
     "policy_type": "What type of policy is this: comprehensive (package, OD + TP), stand-alone third party, or "
                    "stand-alone own damage?",
 }
+
+
+INPUT_LABELS = {"fuel": "fuel type", "cc": "engine capacity", "rto_code": "RTO code", "cpa_opted": "compulsory PA cover",
+                "addons": "add-on covers", "age": "vehicle age", "business_type": "business type",
+                "policy_type": "policy type", "hdfc_zone": "registration city"}
+
+
+def _input_label(k: str) -> str:
+    return INPUT_LABELS.get(k, k.replace("_", " "))
+
+
+def _normalization_step(names, dims) -> TraceStep | None:
+    """Policy text -> normalized value for every decisive input that is known, with where it came from."""
+    lines, data = [], {}
+    for k in names:
+        opts = dims[k]
+        if k.startswith("interp_") or len(opts) != 1 or opts[0].provenance in ("unknown", "conflict") or opts[0].value is None:
+            continue
+        o = opts[0]
+        pol = [c for c in o.citations if c.kind == "policy" and c.quote]
+        pages = ", ".join(str(p) for p in sorted({c.page for c in pol if c.page}))
+        raw = f"{pol[0].field + ': ' if pol[0].field else ''}'{pol[0].quote[:90]}' (p.{pages})" if pol else None
+        origin = {"user": "provided by you", "derived": "derived"}.get(o.provenance, "stated in the policy")
+        shown = ", ".join(map(str, o.value)) if isinstance(o.value, (tuple, list)) else o.text()
+        lines.append(f"{_input_label(k)} = {shown} [{origin}{' - policy shows ' + raw if raw else ''}]")
+        data[k] = {"value": shown, "origin": origin, "policy_text": raw, "pages": pages or None}
+    cites = [c for k in names for o in dims[k] if len(dims[k]) == 1 for c in o.citations]
+    return step("normalization", "Decisive inputs: " + " | ".join(lines), cites[:40], inputs=data) if lines else None
+
+
+def _common_prefix(step_lists: list[list[TraceStep]]) -> list[TraceStep]:
+    """Steps every candidate outcome shares (RTO mapping, row selection...): shown once in the main trace."""
+    out = []
+    for group in zip(*step_lists):
+        if len({(s.stage, s.description) for s in group}) != 1:
+            break
+        out.append(group[0].model_copy())
+    return out
 
 
 def rate_policy(facts: PolicyFacts, registry=None) -> RatingResult:
@@ -283,6 +331,13 @@ def rate_policy(facts: PolicyFacts, registry=None) -> RatingResult:
     dims["business_type"] = business_type_options(facts)
     dims.update(adapter.dimensions(ctx))
     names = sorted(dims)
+    conditions = [f"{_input_label(k)} = {dims[k][0].text()} (provided by you; the policy does not state it)"
+                  for k in names if len(dims[k]) == 1 and dims[k][0].provenance == "user"]
+    user_conditions = list(conditions)
+    if ga.status not in RESOLVABLE:
+        conditions.append(f"the grid's applicability to this policy's dates is not established ({ga.status}): {ga.detail}")
+    if (norm := _normalization_step(names, dims)):
+        trace.append(norm)
     n = 1
     for k in names:
         n *= len(dims[k])
@@ -311,7 +366,7 @@ def rate_policy(facts: PolicyFacts, registry=None) -> RatingResult:
                                           for g in ordered)] if len(ordered) > 1 else []
     candidates = [Candidate(outcome=o.kind, od=o.od, tp=o.tp, reason=o.reason,
                             assumptions=[{k: s[k].text() for k in (decisive or varying)} for s in scs][:50],
-                            trace=_number(o.steps)) for o, scs in ordered]
+                            conditions=list(conditions), trace=_number(o.steps)) for o, scs in ordered]
     warnings = sorted({w for o, _ in ordered for w in o.warnings})
     conf_notes: list[str] = []
 
@@ -328,6 +383,7 @@ def rate_policy(facts: PolicyFacts, registry=None) -> RatingResult:
         od, tp = out.od, out.tp
     else:
         status = Status.unsupported if all(o.kind == "unsupported" for o, _ in ordered) else Status.ambiguous
+        trace.extend(_common_prefix([o.steps for o, _ in ordered]))
         trace.append(step("ambiguity", f"{len(ordered)} distinct outcomes depending on {N.names(decisive or varying)}",
                           candidates=[{"outcome": o.kind, "od": N.fmt_pct(o.od.rate_pct),
                                        "tp": N.fmt_pct(o.tp.rate_pct), "reason": o.reason,
@@ -337,9 +393,10 @@ def rate_policy(facts: PolicyFacts, registry=None) -> RatingResult:
     if status == Status.resolved and ga.status not in RESOLVABLE:
         status = Status.ambiguous
         trace.append(step("grid_validity", "Rates found, but the grid's applicability to this policy's dates is "
-                          f"unresolved ({ga.status}); not reported as resolved", [w.citation for w in ga.windows]))
-        od = od.model_copy(update={"note": "rate found; grid period does not demonstrably cover the policy"})
-        tp = tp.model_copy(update={"note": "rate found; grid period does not demonstrably cover the policy"})
+                          f"unresolved ({ga.status}); the rate is withheld, not confirmed", [w.citation for w in ga.windows]))
+        # the rate is withheld, not confirmed: it survives only as a conditional candidate (condition: grid period)
+        held = f"rate withheld: the grid's applicability to the policy dates is not established ({ga.status})"
+        od, tp = _na(held), _na(held)
 
     prov = {k: {o.provenance for o in dims[k]} for k in decisive}
     missing = [k for k in decisive if "unknown" in prov[k]]
@@ -356,18 +413,22 @@ def rate_policy(facts: PolicyFacts, registry=None) -> RatingResult:
                  f"({', '.join(o.text() for o in dims[k])}); no clarification question is available for it"
                  for k in decisive if "unknown" in prov[k] and k not in CLARIFY]
 
-    confidence = _confidence(status, ga, facts, warnings, conf_notes, decisive, prov, ordered, issues)
+    confidence = _confidence(status, ga, facts, warnings, conf_notes, decisive, prov, ordered, issues, user_conditions)
     trace.append(step("result", f"Status {status.value}: OD {od.applicability.value} {N.fmt_pct(od.rate_pct)}, "
                       f"TP {tp.applicability.value} {N.fmt_pct(tp.rate_pct)}", od.citations + tp.citations))
     return _finish(facts, status, od, tp, trace, insurer_id=iid, grid=grid, ga=ga, candidates=candidates,
                    issues=issues, decisive=decisive, clar=clar, warnings=warnings, confidence=confidence,
-                   unresolved=unresolved)
+                   unresolved=unresolved, conditions=conditions)
 
 
 def business_type_options(f: PolicyFacts) -> list[Option]:
     new = f.brand_new.distinct()
     if any(e.value for e in new):
         return [Option("new", "fact", tuple(c for e in new for c in e.citations))]
+    stated = f.business_type.distinct()
+    if stated:                                   # derived from the two insurers (both pages cited) or user-provided
+        prov = "conflict" if len(stated) > 1 else ("user" if f.business_type.source == "user" else "derived")
+        return [Option(e.value, prov, tuple(e.citations), label=e.value) for e in stated]
     prev, cur = f.previous_insurer.distinct(), f.insurer.distinct()
     if not prev or not cur:
         return [Option(v, "unknown") for v in ("new", "renewal", "rollover")]
@@ -379,7 +440,7 @@ def business_type_options(f: PolicyFacts) -> list[Option]:
     return [Option(k, prov, tuple(v), label=k) for k, v in out.items()]
 
 
-def _confidence(status, ga, facts, warnings, notes, decisive, prov, ordered, issues) -> Confidence:
+def _confidence(status, ga, facts, warnings, notes, decisive, prov, ordered, issues, user_conditions=()) -> Confidence:
     if status == Status.unsupported:
         reasons = sorted({o.reason for o, _ in ordered if o.reason})
         return Confidence(level="high", explanation=["grid evidence does not cover this policy: " + "; ".join(reasons)])
@@ -390,6 +451,9 @@ def _confidence(status, ga, facts, warnings, notes, decisive, prov, ordered, iss
             exp.append(f"grid applicability {ga.status}: {ga.detail}")
         return Confidence(level="low", explanation=exp or ["evidence does not determine a single rate"])
     exp, level = list(notes), "high"
+    if user_conditions:
+        level, exp = "medium", exp + ["the rate depends on input(s) you provided, not on the policy: "
+                                      + "; ".join(user_conditions)]
     low_conf = [n for n in PolicyFacts.model_fields if n != "document"
                 and getattr(facts, n).values and getattr(facts, n).confidence != "high"]
     if low_conf:

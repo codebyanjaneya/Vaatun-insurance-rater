@@ -170,6 +170,7 @@ class Adapter:
                 if isinstance(trig, str):
                     return undetermined(f"{fn.id}: {trig}", steps, [fn.citation])
                 if not trig:
+                    steps.append(step("footnote", f"{fn.id} checked, not applied: {self._why_not(m, s, pt)}", [fn.citation]))
                     continue
                 new = rate + delta if s[f"interp_{m}"] == "percentage_points" else rate * (1 + delta / 100)
                 new = new.quantize(N.QUANT)
@@ -178,6 +179,10 @@ class Adapter:
                 rate, cites = new, cites + [fn.citation]
             if rate < 0:
                 return undetermined(f"adjustments take the rate below zero ({rate})", steps)
+            steps.append(step("footnote", f"{TC}!A44:A48 (hygiene guidelines) can reduce the payout for events the policy "
+                              "does not show (late premium receipt, risk-attribute discrepancies, falsified NCB); they "
+                              "cannot be evaluated from the policy and are not applied",
+                              [xcite(SOURCE, TC, "A44:A48", "HYGIENE GUIDELINES")]))
         elif pt != "satp":
             steps.append(step("footnote", "base rate is 0%; T&C adjustments not applied", []))
 
@@ -194,6 +199,13 @@ class Adapter:
                                 citations=[h2], note="grid pays only on OD premium")
                   if pt == "comprehensive" else na.model_copy(update={"note": "stand-alone OD has no TP component"}))
         return Outcome("rate", od, tp, steps=steps)
+
+    @staticmethod
+    def _why_not(m, s, pt) -> str:
+        return {"H3": f"engine capacity {s['cc']} cc is not below 1000 cc",
+                "H4": "not a stand-alone OD policy" if pt != "saod" else "no zero-depreciation add-on",
+                "H6": "the Tyre and RTI add-on bundle is not present" if pt != "satp" else "stand-alone TP policy",
+                "A47": "compulsory PA cover is included"}.get(m, "condition not met")
 
     @staticmethod
     def _trigger(m, s, pt):

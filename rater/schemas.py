@@ -10,7 +10,9 @@ from decimal import Decimal
 from enum import Enum
 from typing import Any, Generic, Literal, TypeVar
 
-from pydantic import BaseModel, ConfigDict, Field
+import re
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 T = TypeVar("T")
 
@@ -112,6 +114,63 @@ class PolicyFacts(_Model):
     od_term_years: Fact[int] = Fact()
     addons: Fact[list[str]] = Fact()
     cpa_opted: Fact[bool] = Fact()
+    business_type: Fact[str] = Fact()             # renewal / rollover: DERIVED from the two insurers (or user-provided)
+
+    @model_validator(mode="after")
+    def _merge_and_derive(self):
+        """Two deterministic clean-ups that apply to every route (extraction, clarification, stored facts):
+        add-on lists that agree (one a subset of the other) are one fact, not a conflict; business type is derived
+        from the current and previous insurer when both are known."""
+        self.addons = merge_compatible_addons(self.addons)
+        if not self.business_type.values or self.business_type.source == "derived":
+            # a derived value is always recomputed from the insurers as they are NOW (never left stale)
+            self.business_type = _derive_business_type(self) or Fact()
+        return self
+
+
+_ADDON_NOISE = {"cover", "covers", "coverage", "add", "on", "addon", "addons", "the", "of", "for"}
+
+
+def _addon_tokens(s: str) -> frozenset:
+    return frozenset(w for w in re.findall(r"[a-z0-9]+", str(s).casefold()) if w not in _ADDON_NOISE)
+
+
+def merge_compatible_addons(fact: Fact) -> Fact:
+    """'Nil Depreciation Cover' (one page) agrees with a schedule listing 'Nil Depreciation' next to other add-ons:
+    partial evidence that is contained in a fuller list is merged into it (all citations kept). Lists that are
+    not contained in one another remain separate values, i.e. a real conflict."""
+    vals = fact.distinct()
+    if len(vals) < 2:
+        return fact
+    kept: list = []
+    for v in sorted(vals, key=lambda e: -len(e.value)):
+        home = next((k for k in kept if all(_addon_tokens(a) and any(_addon_tokens(a) <= _addon_tokens(b) for b in k.value)
+                                            for a in v.value) and v.value), None)
+        if home is None:
+            kept.append(v)
+        else:
+            home.citations.extend(c for c in v.citations if c not in home.citations)
+    return fact if len(kept) == len(fact.values) else fact.model_copy(update={"values": kept})
+
+
+def _derive_business_type(f: "PolicyFacts") -> Fact | None:
+    from . import normalize as N
+    if any(e.value for e in f.brand_new.distinct()):
+        return None
+    cur, prev = f.insurer.distinct(), f.previous_insurer.distinct()
+    if not cur or not prev:
+        return None
+    if len({N.insurer_id(e.value) for e in cur}) != 1 or len({N.insurer_id(e.value) for e in prev}) != 1:
+        return None
+    bt = N.business_type(cur[0].value, prev[0].value)
+    cites = [c for e in [*prev, *cur] for c in e.citations]
+    pages = sorted({c.page for c in cites if c.kind == "policy" and c.page})
+    rank = {"high": 2, "medium": 1, "low": 0}
+    conf = min((f.insurer.confidence, f.previous_insurer.confidence), key=rank.get)
+    why = "same insurer after normalization" if bt == "renewal" else "different insurers"
+    return Fact(values=[Evidence(value=bt, citations=cites)], source="derived", confidence=conf,
+                note=f"derived: current insurer '{cur[0].value}' and previous insurer '{prev[0].value}' "
+                     f"({why}; policy pages {', '.join(map(str, pages)) or '?'})")
 
 
 # --------------------------------------------------------------------------- normalised grids
@@ -232,6 +291,7 @@ class Candidate(_Model):
     tp: ComponentRate
     reason: str | None = None
     assumptions: list[dict[str, str]]              # the scenarios (decisive values) producing this outcome
+    conditions: list[str] = Field(default_factory=list)   # standing conditions: user-provided inputs, grid period
     trace: list[TraceStep]
 
 
@@ -268,6 +328,7 @@ class RatingResult(_Model):
     decisive_unknowns: list[str]                  # dimensions whose unknown/conflicting value changes the outcome
     clarifications: list[str]                     # questions about policy facts only
     unresolved_interpretations: list[str] = Field(default_factory=list)   # grid wording the source leaves open
+    conditions: list[str] = Field(default_factory=list)   # what any rate shown here depends on beyond the policy text
     warnings: list[str]
     confidence: Confidence
     trace: list[TraceStep]

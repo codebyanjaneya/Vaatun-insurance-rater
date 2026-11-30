@@ -39,7 +39,7 @@ def test_policy_outside_grid_period_is_not_resolved():
     r = rel(policy_start=date(2025, 12, 23), issue_date=date(2025, 12, 12))
     assert r.status == Status.ambiguous
     assert r.grid_applicability.status == "label_conflict"
-    assert "grid period" in r.od.note
+    assert "withheld" in r.od.note and "applicability" in r.od.note
 
 
 def test_under_1000cc_both_readings_kept():

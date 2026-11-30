@@ -44,7 +44,9 @@ def test_zero_rate_cluster_reports_zero_with_warning():
 def test_policy_before_effective_date_is_not_resolved():
     r = tata(policy_start=date(2025, 10, 1))
     assert r.status == Status.ambiguous and r.grid_applicability.status == "not_covered"
-    assert r.tp.rate_pct == D("38")                          # rate shown, applicability flagged
+    assert r.tp.rate_pct is None and "withheld" in r.tp.note       # the confirmed rate is withheld ...
+    [cand] = r.candidates                                          # ... and survives only as a conditional candidate
+    assert cand.tp.rate_pct == D("38") and any("applicability" in c for c in cand.conditions)
 
 
 def test_every_tata_rate_carries_the_base_commission_warning_and_the_rate_is_unchanged():
