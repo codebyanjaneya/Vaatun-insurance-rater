@@ -226,7 +226,7 @@ CPU count (it was 4 on a 2-vCPU host). A 30-50% reduction is not achievable safe
 the lever is the instance size. Independent extraction batches could run concurrently (saves ~10 s on Tata AIG and
 ~15-20 s on Reliance) at the cost of a more complex retry/budget path; not done.
 
-## 10. Final hosted release checks (commit 6297e8d, 2026-11-29/30)
+## 10. Final hosted release checks (commit fa7fb53, 2026-11-29/30)
 
 Provider `claude-opus-5-5`, application-level budget $0.75 per document / $2 per 24 h / $5 lifetime. Total spent by the
 whole project on the Anthropic API, from the append-only ledger: **$1.45** (including the $0.73 seeded for pre-ledger
